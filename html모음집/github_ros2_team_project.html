@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROS2 로봇 제어 패키지 - 3인 GitHub 협업 실습 프로젝트</title>
+  <style>
+    :root {
+      --bg: #f6f8fa; --card: #fff; --ink: #1f2328; --muted: #656d76; --line: #d0d7de;
+      --accent: #0969da; --accent-soft: #ddf4ff; --green: #1a7f37; --green-soft: #dafbe1;
+      --orange: #9a6700; --orange-soft: #fff8c5; --red: #cf222e; --red-soft: #ffebe9;
+      --purple: #8250df; --purple-soft: #fbefff; --code-bg: #24292f; --code-ink: #e6edf3;
+      --teal: #0f766e; --teal-soft: #e6fcf7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,sans-serif; color: var(--ink); background: var(--bg); line-height: 1.7; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 20px 64px; }
+    .hero { background: linear-gradient(135deg, #1b3a2d 0%, #1a7f37 45%, #0969da 100%); color: #fff; padding: 40px 32px; border-radius: 20px; margin-bottom: 28px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+    .hero h1 { margin: 0 0 10px; font-size: 2.1rem; line-height: 1.3; }
+    .hero p { margin: 0; color: #dceee5; font-size: 1.05rem; max-width: 900px; }
+    .hero .pill-row { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill { padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25); font-size: 0.9rem; }
+    .toc { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; margin-bottom: 28px; }
+    .toc h2 { margin: 0 0 10px; font-size: 1.1rem; }
+    .toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 30px; }
+    .toc li { margin: 6px 0; }
+    .toc a { color: var(--accent); text-decoration: none; }
+    section.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; margin-bottom: 24px; }
+    h2 { margin: 0 0 10px; font-size: 1.5rem; }
+    h3 { margin: 22px 0 10px; font-size: 1.12rem; }
+    .num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: var(--green-soft); color: var(--green); font-size: 0.95rem; margin-right: 10px; vertical-align: middle; }
+    p { margin: 10px 0; }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.92rem; }
+    pre { background: var(--code-bg); color: var(--code-ink); padding: 16px 18px; border-radius: 10px; overflow-x: auto; font-size: 0.88rem; line-height: 1.7; margin: 10px 0; }
+    code { font-family: "JetBrains Mono","D2Coding","Consolas",monospace; }
+    p code, li code, td code { background: #eff2f5; color: #24292f; padding: 2px 6px; border-radius: 5px; font-size: 0.9em; }
+    .note { padding: 14px 16px; border-radius: 10px; margin: 14px 0; border-left: 5px solid; }
+    .note.blue { background: var(--accent-soft); border-color: var(--accent); }
+    .note.green { background: var(--green-soft); border-color: var(--green); }
+    .note.orange { background: var(--orange-soft); border-color: #bf8700; }
+    .note.red { background: var(--red-soft); border-color: var(--red); }
+    .note.purple { background: var(--purple-soft); border-color: var(--purple); }
+    .note strong { display: block; margin-bottom: 4px; }
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    @media (max-width: 980px) { .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } .toc ol { columns: 1; } .hero h1 { font-size: 1.7rem; } }
+    .mini { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: #fbfcfd; }
+    .mini h4 { margin: 0 0 6px; font-size: 1rem; }
+    .mini p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+    .role { border-radius: 14px; padding: 18px; border: 2px solid; }
+    .role-a { border-color: #0969da; background: #f5faff; }
+    .role-b { border-color: #1a7f37; background: #f6fff8; }
+    .role-c { border-color: #8250df; background: #faf7ff; }
+    .role .role-badge { display: inline-block; font-weight: 800; font-size: 0.85rem; padding: 4px 10px; border-radius: 8px; color: #fff; margin-bottom: 8px; }
+    .role-a .role-badge { background: #0969da; }
+    .role-b .role-badge { background: #1a7f37; }
+    .role-c .role-badge { background: #8250df; }
+    .role h4 { margin: 0 0 6px; font-size: 1.05rem; }
+    .role ul { margin: 8px 0 0; padding-left: 18px; color: #444; font-size: 0.94rem; }
+    .role li { margin: 4px 0; }
+    .step { border: 1px solid #d8e8da; background: #f8fcf9; border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+    .step .step-title { font-weight: 700; color: #116329; margin-bottom: 8px; font-size: 1.02rem; }
+    .cmd-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.93rem; }
+    .cmd-table th, .cmd-table td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    .cmd-table th { background: #f6f8fa; }
+    .tag { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-bottom: 8px; }
+    .tag.blue { background: var(--accent-soft); color: var(--accent); }
+    .tag.green { background: var(--green-soft); color: var(--green); }
+    .tag.orange { background: var(--orange-soft); color: var(--orange); }
+    .tag.purple { background: var(--purple-soft); color: var(--purple); }
+    .tag.red { background: var(--red-soft); color: var(--red); }
+    .file-tree { background: #f6f8fa; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font-family: "JetBrains Mono","D2Coding","Consolas",monospace; font-size: 0.88rem; line-height: 1.8; overflow-x: auto; white-space: pre; }
+    .mission { border-left: 6px solid; border-radius: 0 12px 12px 0; padding: 18px 20px; margin: 18px 0; background: #fff; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .mission.a { border-left-color: #0969da; }
+    .mission.b { border-left-color: #1a7f37; }
+    .mission.c { border-left-color: #8250df; }
+    .mission h4 { margin: 0 0 8px; font-size: 1.05rem; }
+    .checklist { list-style: none; padding: 0; margin: 10px 0; }
+    .checklist li { padding: 8px 0 8px 32px; position: relative; border-bottom: 1px dashed #e5e9ee; }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist li::before { content: "☐"; position: absolute; left: 4px; color: #1a7f37; font-size: 1.1rem; }
+    .timeline { margin: 10px 0; }
+    .tl-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px dashed #e5e9ee; }
+    .tl-item:last-child { border-bottom: none; }
+    .tl-who { min-width: 70px; font-weight: 800; font-size: 0.85rem; padding-top: 2px; }
+    .tl-who.a { color: #0969da; } .tl-who.b { color: #1a7f37; } .tl-who.c { color: #8250df; } .tl-who.all { color: #9a6700; }
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 20px 0 10px; }
+    a { color: var(--accent); }
+    .kbd { font-family: inherit; font-size: 0.85em; background: #f6f8fa; border: 1px solid #c9d1d9; border-bottom-width: 2px; padding: 1px 6px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>ROS2 로봇 제어 패키지 · 3인 GitHub 협업 실습</h1>
+      <p>초보자 3명이 역할을 나눠 <strong>ROS2 로봇 제어 패키지</strong>를 함께 만드는 시나리오로, GitHub 협업의 실제 흐름(브랜치, PR, 리뷰, 충돌 해결, 이슈 관리)을 끝까지 따라 해보는 프로젝트입니다.</p>
+      <div class="pill-row">
+        <span class="pill">3인 역할 분담</span>
+        <span class="pill">ROS2 패키지 실전 구조</span>
+        <span class="pill">브랜치 → PR → 리뷰 → 머지</span>
+        <span class="pill">충돌 해결 포함</span>
+        <span class="pill">혼자서도 역할극 가능</span>
+      </div>
+    </header>
+
+    <nav class="toc">
+      <h2>프로젝트 진행 순서</h2>
+      <ol>
+        <li><a href="#overview">프로젝트 개요와 목표</a></li>
+        <li><a href="#roles">역할 분담 (A/B/C)</a></li>
+        <li><a href="#repo">저장소 준비 (리더 1명)</a></li>
+        <li><a href="#structure">만들 패키지 구조 이해</a></li>
+        <li><a href="#mission0">Mission 0: 공통 준비 (전원)</a></li>
+        <li><a href="#mission1">Mission 1: 각자 브랜치에서 첫 작업 + PR</a></li>
+        <li><a href="#mission2">Mission 2: 리뷰하고 머지하기</a></li>
+        <li><a href="#mission3">Mission 3: 충돌 상황 만들고 해결하기</a></li>
+        <li><a href="#mission4">Mission 4: 이슈 기반으로 기능 추가</a></li>
+        <li><a href="#mission5">Mission 5: 릴리스/정리</a></li>
+        <li><a href="#solo">혼자서 3역할로 연습하는 방법</a></li>
+        <li><a href="#extra">추가로 수행할 점 (도전 과제)</a></li>
+        <li><a href="#check">최종 체크리스트</a></li>
+      </ol>
+    </nav>
+    <section class="card" id="overview">
+      <h2><span class="num">1</span>프로젝트 개요와 목표</h2>
+      <p>우리가 만들 것은 <strong><code>rokey_robot_control</code></strong> 이라는 ROS2 Python 패키지입니다. 로봇에 보내는 속도 명령(<code>/cmd_vel</code>)을 안전하게 제한/중지하는 간단한 제어 노드를 3명이 나눠 만듭니다.</p>
+
+      <div class="note blue">
+        <strong>이 실습의 진짜 목표</strong>
+        ROS2를 완벽하게 만드는 것이 아니라, <strong>3명이 하나의 저장소에서 브랜치 → PR → 리뷰 → 충돌 해결 → 머지</strong>를 실제처럼 경험하는 것입니다. ROS2가 설치되어 있지 않아도 Git 협업 실습은 100% 완료할 수 있습니다. (ROS2 빌드는 선택 보너스)
+      </div>
+
+      <div class="grid grid-2">
+        <div class="mini">
+          <span class="tag green">완성하면 얻게 되는 것</span>
+          <h4>협업 경험</h4>
+          <p>역할 분담, 브랜치 전략, PR 작성/리뷰, 충돌 해결, 이슈 기반 작업, 릴리스 태그까지 실무 흐름을 한 번 끝까지 돌려본 경험.</p>
+        </div>
+        <div class="mini">
+          <span class="tag blue">완성 결과물</span>
+          <h4>ROS2 패키지 뼈대</h4>
+          <p>속도 제한 노드, 안전 정지 노드, launch 파일, 파라미터 YAML, README가 갖춰진 협업 산출물.</p>
+        </div>
+      </div>
+
+      <h3>프로젝트 시나리오</h3>
+      <p>팀은 소형 이동 로봇의 기본 제어 패키지를 만들기로 했습니다. 요구사항은 단순합니다:</p>
+      <ul>
+        <li>로봇 속도 명령에 <strong>최대 속도 제한</strong>을 건다 (안전)</li>
+        <li>필요할 때 <strong>즉시 정지</strong> 명령을 낼 수 있다</li>
+        <li>실행은 launch 파일로 한 번에 한다</li>
+        <li>파라미터는 YAML로 관리한다</li>
+        <li>누가 받아도 실행 방법을 알 수 있게 README를 쓴다</li>
+      </ul>
+    </section>
+
+    <section class="card" id="roles">
+      <h2><span class="num">2</span>역할 분담 (A/B/C)</h2>
+      <p>실무에서는 "누가 어떤 파일/기능을 맡는지"를 먼저 정합니다. 그래야 충돌도 줄고 책임도 명확합니다.</p>
+
+      <div class="grid grid-3">
+        <div class="role role-a">
+          <div class="role-badge">A (문서/통합)</div>
+          <h4>문서 & 패키지 기본 담당</h4>
+          <ul>
+            <li>README.md 작성/정리</li>
+            <li>package.xml / setup.py 메타정보 보완</li>
+            <li>이슈 정리, PR 리뷰 참여</li>
+            <li>최종 릴리스 태그/정리</li>
+          </ul>
+          <p class="muted small" style="margin-top:10px;">브랜치 예: <code>docs/readme</code>, <code>chore/package-meta</code></p>
+        </div>
+        <div class="role role-b">
+          <div class="role-badge">B (제어 로직)</div>
+          <h4>안전 제어 노드 담당</h4>
+          <ul>
+            <li>속도 제한 노드(<code>velocity_limiter.py</code>)</li>
+            <li>안전 정지 노드(<code>emergency_stop.py</code>)</li>
+            <li>노드 동작 파라미터 정의</li>
+            <li>간단한 테스트 아이디어 제안</li>
+          </ul>
+          <p class="muted small" style="margin-top:10px;">브랜치 예: <code>feature/velocity-limiter</code>, <code>feature/emergency-stop</code></p>
+        </div>
+        <div class="role role-c">
+          <div class="role-badge">C (실행/설정)</div>
+          <h4>launch / 파라미터 담당</h4>
+          <ul>
+            <li>launch 파일 작성</li>
+            <li>params YAML 작성</li>
+            <li>.gitignore / 실행 스크립트 정리</li>
+            <li>통합 확인 및 PR 리뷰 참여</li>
+          </ul>
+          <p class="muted small" style="margin-top:10px;">브랜치 예: <code>feature/launch</code>, <code>chore/gitignore</code></p>
+        </div>
+      </div>
+
+      <div class="note orange" style="margin-top:18px;">
+        <strong>혼자 연습하는 경우</strong>
+        3명이 없어도 됩니다. 터미널 창 3개(또는 폴더 3개)를 A/B/C 역할로 나눠서 번갈아 수행하면 됩니다. 자세한 방법은 아래 <a href="#solo">"혼자서 3역할로 연습하는 방법"</a>을 보세요.
+      </div>
+    </section>
+    <section class="card" id="repo">
+      <h2><span class="num">3</span>저장소 준비 (리더 1명 = A가 수행)</h2>
+      <p>팀당 저장소는 1개입니다. A가 저장소를 만들고 초기 구조를 올린 뒤, B/C를 협업자로 초대합니다.</p>
+
+      <div class="step">
+        <div class="step-title">Step 3-1. GitHub에서 저장소 만들기 (A)</div>
+        <ol>
+          <li>GitHub에서 <strong>New repository</strong> 생성</li>
+          <li>이름: <code>rokey-robot-control</code> (예시)</li>
+          <li><strong>Add a README file</strong> 체크 (이번엔 켜도 됨, 초기 커밋이 있으면 편함)</li>
+          <li><strong>Add .gitignore</strong>는 "Python" 선택 (선택사항)</li>
+          <li>Create repository</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Step 3-2. B, C를 협업자로 초대 (A)</div>
+        <ol>
+          <li>저장소 &gt; <strong>Settings</strong> &gt; <strong>Collaborators</strong> (또는 Collaborators and teams)</li>
+          <li><strong>Add people</strong>로 B, C의 GitHub 아이디/이메일 초대</li>
+          <li>B, C는 이메일/알림에서 초대 수락</li>
+        </ol>
+        <p class="muted small">비공개 저장소라면 초대를 수락해야 clone/push가 가능합니다.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Step 3-3. 초기 패키지 뼈대 만들고 push (A)</div>
+        <p>A가 로컬에 clone한 뒤, ROS2 Python 패키지의 기본 뼈대를 만들어 첫 커밋으로 올립니다.</p>
+        <pre><code>git clone https://github.com/&lt;A아이디&gt;/rokey-robot-control.git
+cd rokey-robot-control
+
+# ROS2 패키지 기본 구조 만들기
+mkdir -p rokey_robot_control launch config resource test
+
+# 필수 마커 파일 (ament_python 패키지용)
+touch resource/rokey_robot_control
+touch rokey_robot_control/__init__.py
+
+# 기본 .gitignore
+cat > .gitignore << 'EOF'
+build/
+install/
+log/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.DS_Store
+*.swp
+EOF
+
+# 기본 README (빈 틀)
+cat > README.md << 'EOF'
+# rokey_robot_control
+
+ROS2 기반 로봇 제어 패키지 (3인 협업 실습 프로젝트)
+
+## 목표
+- /cmd_vel 속도 제한
+- 안전 정지 기능
+- launch로 손쉽게 실행
+
+## 실행 방법
+(작성 예정)
+
+## 팀원
+- A: 문서/통합
+- B: 제어 로직
+- C: launch/설정
+EOF
+
+git add .
+git commit -m "chore: ROS2 패키지 초기 구조 생성"
+git push origin main</code></pre>
+        <div class="expect" style="background:#f0f7ff; border:1px solid #c8ddf5; border-radius:10px; padding:12px 14px; margin:10px 0;">
+          <div style="font-weight:700; color:#0969da; font-size:0.9rem; margin-bottom:4px;">기대 결과</div>
+          GitHub에 기본 폴더 구조가 올라갑니다. 이제 B와 C가 clone해서 작업을 시작할 수 있습니다.
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Step 3-4. B, C가 clone (각자)</div>
+        <pre><code>git clone https://github.com/&lt;A아이디&gt;/rokey-robot-control.git
+cd rokey-robot-control
+git log --oneline
+ls</code></pre>
+        <p class="muted small">여기까지 되면 3명 모두 같은 출발선에 섰습니다.</p>
+      </div>
+    </section>
+
+    <section class="card" id="structure">
+      <h2><span class="num">4</span>만들 패키지 구조 이해</h2>
+      <p>최종적으로 아래와 같은 구조를 목표로 합니다. 각자 어느 파일을 주로 건드리는지 확인하세요.</p>
+
+      <div class="file-tree">rokey-robot-control/
+├── README.md                         <span style="color:#0969da;">← A 담당</span>
+├── .gitignore                        <span style="color:#8250df;">← C 담당</span>
+├── package.xml                       <span style="color:#0969da;">← A 담당</span>
+├── setup.py                          <span style="color:#0969da;">← A 담당</span>
+├── setup.cfg                         <span style="color:#0969da;">← A 담당</span>
+├── resource/
+│   └── rokey_robot_control
+├── rokey_robot_control/
+│   ├── __init__.py
+│   ├── velocity_limiter.py           <span style="color:#1a7f37;">← B 담당 (핵심)</span>
+│   └── emergency_stop.py             <span style="color:#1a7f37;">← B 담당</span>
+├── launch/
+│   └── robot_control.launch.py       <span style="color:#8250df;">← C 담당</span>
+├── config/
+│   └── params.yaml                   <span style="color:#8250df;">← C 담당</span>
+└── test/
+    └── test_basic.py                 <span style="color:#1a7f37;">← B 담당 (선택)</span></div>
+
+      <div class="note green">
+        <strong>왜 역할을 파일 기준으로 나누나?</strong>
+        같은 파일을 동시에 고치면 충돌이 납니다. 초보 팀은 "누가 어떤 파일을 주로 맡는지"를 나누면 협업이 훨씬 편해집니다. (물론 나중에 의도적으로 충돌도 경험해 볼 겁니다.)
+      </div>
+    </section>
+    <section class="card" id="mission0">
+      <h2><span class="num">5</span>Mission 0: 공통 준비 (전원)</h2>
+      <p>각자 자신의 작업 브랜치를 만들기 전에, 공통 규칙을 정하고 자기 환경을 확인합니다.</p>
+
+      <div class="step">
+        <div class="step-title">Step 0-1. (전원) main 최신 상태 확인</div>
+        <pre><code>git switch main
+git pull origin main
+git status
+git log --oneline -5</code></pre>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Step 0-2. 팀 규칙 합의 (한 번만 정하면 됨)</div>
+        <table class="cmd-table">
+          <tr><th>항목</th><th>우리 팀 규칙 (예시)</th></tr>
+          <tr><td>기본 브랜치</td><td><code>main</code> (직접 push 금지, PR로만 합치기)</td></tr>
+          <tr><td>브랜치 이름</td><td><code>feature/...</code>, <code>fix/...</code>, <code>docs/...</code>, <code>chore/...</code></td></tr>
+          <tr><td>커밋 메시지</td><td><code>feat:</code> <code>fix:</code> <code>docs:</code> <code>chore:</code> 접두어 사용</td></tr>
+          <tr><td>PR 규칙</td><td>최소 1명 리뷰 후 머지, 본인 PR은 본인이 머지하지 않기(가능하면)</td></tr>
+          <tr><td>머지 방식</td><td>Squash and merge (히스토리 깔끔하게)</td></tr>
+        </table>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Step 0-3. (선택) 이슈 3개 만들기 (A가 GitHub에서)</div>
+        <p>GitHub 저장소의 <strong>Issues</strong> 탭에서 아래 이슈를 미리 만들어 두면 실무 느낌이 납니다.</p>
+        <ul>
+          <li>Issue #1: <code>[docs] README에 실행 방법과 팀 역할 정리</code> → 담당 A</li>
+          <li>Issue #2: <code>[feat] cmd_vel 속도 제한 노드 구현</code> → 담당 B</li>
+          <li>Issue #3: <code>[feat] launch 및 params 설정 추가</code> → 담당 C</li>
+        </ul>
+        <p class="muted small">이슈 번호(#1, #2, #3)는 나중에 PR/커밋에서 "Closes #2"처럼 연결할 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="card" id="mission1">
+      <h2><span class="num">6</span>Mission 1: 각자 브랜치에서 첫 작업 + PR</h2>
+      <p>이제부터 각자 자기 브랜치에서 작업합니다. <strong>서로 다른 파일</strong>을 건드리므로 충돌 없이 진행됩니다.</p>
+
+      <!-- A -->
+      <div class="mission a">
+        <h4>🔵 Mission 1-A: README 작성 (담당 A)</h4>
+        <div class="step">
+          <div class="step-title">A-1. 브랜치 만들기</div>
+          <pre><code>git switch main
+git pull origin main
+git switch -c docs/readme</code></pre>
+        </div>
+        <div class="step">
+          <div class="step-title">A-2. README.md 수정</div>
+          <pre><code>cat > README.md << 'EOF'
+# rokey_robot_control
+
+ROS2 기반 로봇 제어 패키지 (3인 협업 실습 프로젝트)
+
+## 프로젝트 소개
+`rokey_robot_control`은 이동 로봇의 `/cmd_vel` 속도 명령을 안전하게 제한하고,
+필요 시 긴급 정지할 수 있는 간단한 ROS2 Python 패키지입니다.
+
+## 주요 기능
+- 속도 제한 노드 (`velocity_limiter`): 최대 선속도/각속도를 넘지 않도록 제한
+- 긴급 정지 노드 (`emergency_stop`): 정지 명령 토픽 수신 시 0 속도 publish
+- launch 파일로 한 번에 실행
+- YAML 파라미터로 속도 제한 값 설정
+
+## 패키지 구조
+```text
+rokey_robot_control/
+├── rokey_robot_control/
+│   ├── velocity_limiter.py
+│   └── emergency_stop.py
+├── launch/robot_control.launch.py
+├── config/params.yaml
+├── package.xml
+├── setup.py
+└── setup.cfg
+```
+
+## 실행 방법 (ROS2 Humble 기준 예시)
+```bash
+# 워크스페이스에서
+colcon build --packages-select rokey_robot_control
+source install/setup.bash
+ros2 launch rokey_robot_control robot_control.launch.py
+```
+
+## 파라미터
+- `max_linear` (float): 최대 선속도 (m/s), 기본 0.22
+- `max_angular` (float): 최대 각속도 (rad/s), 기본 2.84
+
+## 팀원 역할
+- A: 문서/통합
+- B: 제어 로직 노드
+- C: launch/파라미터/설정
+
+## 라이선스
+Apache-2.0 (학습용)
+EOF</code></pre>
+        </div>
+        <div class="step">
+          <div class="step-title">A-3. 커밋 & push & PR 생성</div>
+          <pre><code>git add README.md
+git commit -m "docs: 프로젝트 README 작성 (#1)"
+git push -u origin docs/readme</code></pre>
+          <p>GitHub에서 PR 생성: base <code>main</code> ← compare <code>docs/readme</code></p>
+          <p class="muted small">PR 본문 예시: "README에 프로젝트 소개/실행 방법/팀 역할을 정리했습니다. Closes #1"</p>
+        </div>
+      </div>
+
+      <!-- B -->
+      <div class="mission b">
+        <h4>🟢 Mission 1-B: 속도 제한 노드 작성 (담당 B)</h4>
+        <div class="step">
+          <div class="step-title">B-1. 브랜치 만들기</div>
+          <pre><code>git switch main
+git pull origin main
+git switch -c feature/velocity-limiter</code></pre>
+        </div>
+        <div class="step">
+          <div class="step-title">B-2. velocity_limiter.py 작성</div>
+          <pre><code>cat > rokey_robot_control/velocity_limiter.py << 'PY'
+#!/usr/bin/env python3
+"""cmd_vel 속도 제한 노드.
+
+입력:  /cmd_vel_in  (geometry_msgs/Twist)
+출력:  /cmd_vel      (geometry_msgs/Twist) - 제한된 속도
+"""
+
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import Twist
+
+
+def clamp(value: float, limit: float) -> float:
+    """value를 [-limit, limit] 범위로 제한한다."""
+    limit = abs(limit)
+    return max(-limit, min(limit, value))
+
+
+class VelocityLimiter(Node):
+    def __init__(self) -> None:
+        super().__init__('velocity_limiter')
+
+        # 파라미터 선언 (config/params.yaml에서 덮어쓸 수 있음)
+        self.declare_parameter('max_linear', 0.22)   # m/s
+        self.declare_parameter('max_angular', 2.84)  # rad/s
+
+        self.max_linear = float(self.get_parameter('max_linear').value)
+        self.max_angular = float(self.get_parameter('max_angular').value)
+
+        self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.sub = self.create_subscription(Twist, '/cmd_vel_in', self.on_cmd, 10)
+
+        self.get_logger().info(
+            f'VelocityLimiter started (max_linear={self.max_linear}, max_angular={self.max_angular})'
+        )
+
+    def on_cmd(self, msg: Twist) -> None:
+        out = Twist()
+        out.linear.x = clamp(msg.linear.x, self.max_linear)
+        out.linear.y = clamp(msg.linear.y, self.max_linear)
+        out.linear.z = clamp(msg.linear.z, self.max_linear)
+        out.angular.x = clamp(msg.angular.x, self.max_angular)
+        out.angular.y = clamp(msg.angular.y, self.max_angular)
+        out.angular.z = clamp(msg.angular.z, self.max_angular)
+        self.pub.publish(out)
+
+
+def main(args=None) -> None:
+    rclpy.init(args=args)
+    node = VelocityLimiter()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()
+PY</code></pre>
+        </div>
+        <div class="step">
+          <div class="step-title">B-3. 커밋 & push & PR 생성</div>
+          <pre><code>git add rokey_robot_control/velocity_limiter.py
+git commit -m "feat: cmd_vel 속도 제한 노드 추가 (#2)"
+git push -u origin feature/velocity-limiter</code></pre>
+          <p>GitHub에서 PR 생성. 본문에 "속도 제한 노드를 추가했습니다. Closes #2" 처럼 적기.</p>
+        </div>
+      </div>
+
+      <!-- C -->
+      <div class="mission c">
+        <h4>🟣 Mission 1-C: launch & params 작성 (담당 C)</h4>
+        <div class="step">
+          <div class="step-title">C-1. 브랜치 만들기</div>
+          <pre><code>git switch main
+git pull origin main
+git switch -c feature/launch-config</code></pre>
+        </div>
+        <div class="step">
+          <div class="step-title">C-2. params.yaml 작성</div>
+          <pre><code>cat > config/params.yaml << 'YAML'
+velocity_limiter:
+  ros__parameters:
+    max_linear: 0.22
+    max_angular: 2.84
+
+emergency_stop:
+  ros__parameters:
+    stop_timeout_sec: 0.5
+YAML</code></pre>
+        </div>
+        <div class="step">
+          <div class="step-title">C-3. launch 파일 작성 (처음에는 velocity_limiter만)</div>
+          <pre><code>cat > launch/robot_control.launch.py << 'PY'
+from launch import LaunchDescription
+from launch_ros.actions import Node
+from ament_index_python.packages import get_package_share_directory
+import os
+
+
+def generate_launch_description():
+    pkg_share = get_package_share_directory('rokey_robot_control')
+    params = os.path.join(pkg_share, 'config', 'params.yaml')
+
+    return LaunchDescription([
+        Node(
+            package='rokey_robot_control',
+            executable='velocity_limiter',
+            name='velocity_limiter',
+            output='screen',
+            parameters=[params],
+        ),
+        # emergency_stop 노드는 Mission 4에서 추가한 뒤 여기에 등록합니다.
+    ])
+PY</code></pre>
+          <p class="muted small">포인트: 아직 없는 노드를 launch에 넣으면 실행 시 에러가 납니다. 그래서 <strong>노드가 추가되면 launch도 함께 갱신</strong>하는 흐름을 연습합니다.</p>
+        </div>
+        <div class="step">
+          <div class="step-title">C-4. 커밋 & push & PR 생성</div>
+          <pre><code>git add config/params.yaml launch/robot_control.launch.py
+git commit -m "feat: launch 및 기본 파라미터 설정 추가 (#3)"
+git push -u origin feature/launch-config</code></pre>
+          <p>GitHub에서 PR 생성. "launch와 params를 추가했습니다. Closes #3"</p>
+        </div>
+      </div>
+
+      <div class="note blue">
+        <strong>Mission 1 포인트</strong>
+        3명이 동시에 각자 브랜치에서 작업했지만, 건드린 파일이 달라서 충돌이 없습니다. 이것이 "역할 분담 + 브랜치 분리"의 힘입니다.
+      </div>
+    </section>
+    <section class="card" id="mission2">
+      <h2><span class="num">7</span>Mission 2: 리뷰하고 머지하기</h2>
+      <p>3개의 PR이 올라왔습니다. 이제 실무처럼 서로 확인하고 머지합니다.</p>
+
+      <div class="step">
+        <div class="step-title">Step 2-1. GitHub에서 PR 리뷰하기 (전원 참여)</div>
+        <ol>
+          <li>GitHub 저장소 &gt; <strong>Pull requests</strong> 탭에서 열린 PR 3개를 확인합니다.</li>
+          <li>각 PR을 클릭 → <strong>Files changed</strong> 탭에서 변경 내용을 읽습니다.</li>
+          <li>궁금한 점/칭찬/수정 요청을 줄 단위로 코멘트할 수 있습니다. (라인 위에 마우스 올리면 <strong>+</strong> 버튼)</li>
+          <li>오른쪽 위 <strong>Review changes</strong> → <code>Comment</code> / <code>Approve</code> / <code>Request changes</code> 선택.</li>
+        </ol>
+        <div class="note green">
+          <strong>리뷰 예시 (서로에게 남겨볼 코멘트)</strong>
+          <ul class="check" style="margin:6px 0 0; padding-left:20px;">
+            <li>A의 PR에: "실행 방법이 명확해서 좋아요. 나중에 실제 빌드 결과 스크린샷도 추가하면 좋겠어요."</li>
+            <li>B의 PR에: "clamp 함수 분리한 거 깔끔해요. max_linear 기본값 0.22가 어떤 로봇 기준인지 주석 있으면 더 좋을 것 같아요."</li>
+            <li>C의 PR에: "launch에서 params를 같이 넘기는 구조 좋아요. emergency_stop 실행 파일 이름이 setup.py와 일치하는지 나중에 확인 필요!"</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Step 2-2. 머지 순서 정하고 머지하기</div>
+        <p>Mission 1에서는 서로 다른 파일을 수정했기 때문에 순서는 상관없습니다. 연습 삼아 아래 순서로 머지해 봅니다.</p>
+        <ol>
+          <li><strong>A의 PR</strong> (<code>docs/readme</code>) → 리뷰 1명 이상 → <strong>Squash and merge</strong> → Delete branch</li>
+          <li><strong>B의 PR</strong> (<code>feature/velocity-limiter</code>) → 같은 방식으로 머지</li>
+          <li><strong>C의 PR</strong> (<code>feature/launch-config</code>) → 같은 방식으로 머지</li>
+        </ol>
+        <p class="muted small">팁: "Squash and merge"를 선택하면 PR 안의 커밋들이 1개로 합쳐져 main 히스토리가 깔끔해집니다.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Step 2-3. (전원) 로컬 main 동기화</div>
+        <p>머지가 끝났으면 <strong>모든 팀원</strong>이 자기 로컬을 최신으로 맞춥니다. 이걸 안 하면 다음 작업이 옛날 코드 기준으로 시작됩니다.</p>
+        <pre><code>git switch main
+git pull origin main
+git log --oneline --graph -10
+
+# 내 로컬 작업 브랜치도 정리 (머지된 브랜치)
+git branch -d docs/readme              # A가 실행
+# git branch -d feature/velocity-limiter  # B가 실행
+# git branch -d feature/launch-config     # C가 실행</code></pre>
+        <div class="expect" style="background:#f0f7ff; border:1px solid #c8ddf5; border-radius:10px; padding:12px 14px; margin:10px 0;">
+          <div style="font-weight:700; color:#0969da; font-size:0.9rem; margin-bottom:4px;">기대 결과</div>
+          <code>git log</code>에 A, B, C의 작업이 모두 main에 들어와 있습니다. README.md, velocity_limiter.py, launch, params 파일이 내 로컬에도 보입니다.
+        </div>
+      </div>
+
+      <div class="note orange">
+        <strong>실무 습관</strong>
+        PR이 머지된 후에는 "내 브랜치 정리 + main pull"을 루틴으로 하세요. 안 그러면 다음 브랜치가 오래된 main에서 갈라져 나와 충돌이 커집니다.
+      </div>
+    </section>
+    <section class="card" id="mission3">
+      <h2><span class="num">8</span>Mission 3: 충돌 상황 만들고 해결하기</h2>
+      <p>실무에서 충돌은 피할 수 없습니다. 중요한 건 "당황하지 않고 해결하는 것"입니다. <strong>일부러 충돌을 만들어</strong> 안전하게 연습합니다.</p>
+
+      <div class="note red">
+        <strong>충돌 시나리오</strong>
+        A와 B가 동시에 <code>package.xml</code>의 같은 부분(설명/의존성)을 서로 다르게 수정합니다. A가 먼저 머지되고, B가 나중에 머지하려 하면 충돌이 납니다.
+      </div>
+
+      <div class="mission a">
+        <h4>🔵 Mission 3-A: A가 package.xml 정리 (먼저 머지)</h4>
+        <div class="step">
+          <div class="step-title">A-1. 브랜치 생성</div>
+          <pre><code>git switch main
+git pull origin main
+git switch -c chore/package-meta-a</code></pre>
+        </div>
+        <div class="step">
+          <div class="step-title">A-2. package.xml 작성</div>
+          <pre><code>cat > package.xml << 'XML'
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>rokey_robot_control</name>
+  <version>0.1.0</version>
+  <description>ROS2 robot velocity limiter and emergency stop control package.</description>
+  <maintainer email="team@example.com">Rokey Team</maintainer>
+  <license>Apache-2.0</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+
+  <test_depend>pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
+XML</code></pre>
+        </div>
+        <div class="step">
+          <div class="step-title">A-3. 커밋, push, PR → 머지</div>
+          <pre><code>git add package.xml
+git commit -m "chore: package.xml 기본 메타정보 작성"
+git push -u origin chore/package-meta-a</code></pre>
+          <p>PR 만들고 리뷰 후 <strong>먼저 머지</strong>합니다. (A PR이 main에 들어간 상태를 만듭니다)</p>
+        </div>
+      </div>
+
+      <div class="mission b">
+        <h4>🟢 Mission 3-B: B도 package.xml을 다르게 수정 (충돌 발생)</h4>
+        <div class="step">
+          <div class="step-title">B-1. (A가 머지되기 전 시점 기준으로) 브랜치 생성</div>
+          <p class="muted small">연습을 위해 B는 A의 변경을 모른 채(또는 pull 전에) 같은 파일을 수정했다고 가정합니다.</p>
+          <pre><code>git switch main
+# 일부러 pull을 안 했다고 가정해도 됨. 이미 pull 했다면
+# 이전 커밋 기준으로 브랜치를 만들어도 연습 가능.
+git switch -c chore/package-meta-b</code></pre>
+        </div>
+        <div class="step">
+          <div class="step-title">B-2. package.xml을 B 방식으로 작성</div>
+          <pre><code>cat > package.xml << 'XML'
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>rokey_robot_control</name>
+  <version>0.0.1</version>
+  <description>Safe cmd_vel control nodes for Rokey robot project.</description>
+  <maintainer email="dev@example.com">Rokey Dev</maintainer>
+  <license>Apache-2.0</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
+XML</code></pre>
+        </div>
+        <div class="step">
+          <div class="step-title">B-3. 커밋, push, PR 생성</div>
+          <pre><code>git add package.xml
+git commit -m "chore: package.xml 의존성 및 설명 업데이트"
+git push -u origin chore/package-meta-b</code></pre>
+          <p>PR을 만들면 GitHub에서 <strong>"This branch has conflicts that must be resolved"</strong> 같은 메시지가 보일 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="mission b">
+        <h4>🟢 Mission 3-B 계속: 충돌 해결</h4>
+        <div class="step">
+          <div class="step-title">B-4. main의 최신 내용을 내 브랜치로 가져와 충돌 해결</div>
+          <pre><code># B의 브랜치에서
+git switch chore/package-meta-b
+git fetch origin
+git merge origin/main
+# 또는: git pull origin main</code></pre>
+          <div class="expect" style="background:#fff8f7; border:1px solid #f0c9c6; border-radius:10px; padding:12px 14px; margin:10px 0;">
+            <div style="font-weight:700; color:#cf222e; font-size:0.9rem; margin-bottom:4px;">예상 결과</div>
+            <code>CONFLICT (content): Merge conflict in package.xml</code> 발생. 당황하지 말고 아래로 진행.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-title">B-5. 충돌 파일을 열어 직접 합치기</div>
+          <p><code>package.xml</code>을 열면 <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> / <code>=======</code> / <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> 표시가 있습니다. 두 버전의 장점을 합쳐 최종본을 만듭니다.</p>
+          <pre><code># 최종본 예시 (A의 구조 + B가 추가한 std_msgs를 합침)
+cat > package.xml << 'XML'
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>rokey_robot_control</name>
+  <version>0.1.0</version>
+  <description>Safe cmd_vel control nodes for Rokey robot project (velocity limit + emergency stop).</description>
+  <maintainer email="team@example.com">Rokey Team</maintainer>
+  <license>Apache-2.0</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+
+  <test_depend>pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
+XML</code></pre>
+        </div>
+        <div class="step">
+          <div class="step-title">B-6. 해결 완료 → add → commit → push</div>
+          <pre><code>git add package.xml
+git status
+git commit -m "merge: package.xml 충돌 해결 (A/B 변경 통합)"
+git push</code></pre>
+          <p>PR 화면으로 돌아가면 충돌이 해결되어 머지 가능한 상태로 바뀝니다. 리뷰 후 머지합니다.</p>
+        </div>
+      </div>
+
+      <div class="note green">
+        <strong>Mission 3에서 배운 것</strong>
+        충돌은 "누가 틀렸다"가 아니라 "같은 곳을 다르게 고쳐서 Git이 자동 결정 못한 것"입니다. 내용을 보고 사람이 최종본을 정한 뒤 <code>add → commit</code>하면 됩니다.
+      </div>
+    </section>
+    <section class="card" id="mission4">
+      <h2><span class="num">9</span>Mission 4: 이슈 기반으로 기능 추가 (실무 흐름)</h2>
+      <p>이제 "이슈 등록 → 브랜치 생성 → 구현 → PR에서 이슈 연결 → 머지"라는 실무 루프를 돌립니다.</p>
+
+      <div class="step">
+        <div class="step-title">Step 4-1. 이슈 만들기 (누구나)</div>
+        <p>GitHub Issues에 아래 이슈를 등록합니다.</p>
+        <ul>
+          <li>Issue #4: <code>[feat] emergency_stop 노드 추가</code> (담당 B)</li>
+          <li>Issue #5: <code>[chore] setup.py / setup.cfg 엔트리포인트 정리</code> (담당 A)</li>
+          <li>Issue #6: <code>[docs] README에 토픽/노드 설명 보강</code> (담당 C 또는 A)</li>
+        </ul>
+      </div>
+
+      <div class="mission b">
+        <h4>🟢 Mission 4-B: emergency_stop 노드 추가 (B)</h4>
+        <div class="step">
+          <div class="step-title">B-1. 최신 main에서 브랜치 생성</div>
+          <pre><code>git switch main
+git pull origin main
+git switch -c feature/emergency-stop</code></pre>
+        </div>
+        <div class="step">
+          <div class="step-title">B-2. emergency_stop.py 작성</div>
+          <pre><code>cat > rokey_robot_control/emergency_stop.py << 'PY'
+#!/usr/bin/env python3
+"""긴급 정지 노드.
+
+구독: /emergency_stop (std_msgs/Bool) - True 수신 시 정지 래치 활성화
+발행: /cmd_vel        (geometry_msgs/Twist) - 0 속도 publish
+"""
+
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import Twist
+from std_msgs.msg import Bool
+
+
+class EmergencyStop(Node):
+    def __init__(self) -> None:
+        super().__init__('emergency_stop')
+        self.declare_parameter('stop_timeout_sec', 0.5)
+        self.timeout = float(self.get_parameter('stop_timeout_sec').value)
+
+        self.is_stopped = False
+        self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.sub = self.create_subscription(Bool, '/emergency_stop', self.on_stop, 10)
+        self.timer = self.create_timer(self.timeout, self.publish_stop_if_needed)
+
+        self.get_logger().info('EmergencyStop node started (waiting for /emergency_stop)')
+
+    def on_stop(self, msg: Bool) -> None:
+        self.is_stopped = bool(msg.data)
+        if self.is_stopped:
+            self.get_logger().warn('EMERGENCY STOP ACTIVATED! Publishing zero velocity.')
+            self.publish_zero()
+        else:
+            self.get_logger().info('Emergency stop released.')
+
+    def publish_zero(self) -> None:
+        self.pub.publish(Twist())  # 모든 필드 0
+
+    def publish_stop_if_needed(self) -> None:
+        if self.is_stopped:
+            self.publish_zero()
+
+
+def main(args=None) -> None:
+    rclpy.init(args=args)
+    node = EmergencyStop()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()
+PY</code></pre>
+        </div>
+        <div class="step">
+          <div class="step-title">B-3. 커밋 & push & PR (이슈 연결)</div>
+          <pre><code>git add rokey_robot_control/emergency_stop.py
+git commit -m "feat: 긴급 정지 노드 추가 (#4)"
+git push -u origin feature/emergency-stop</code></pre>
+          <p>PR 본문에 <code>Closes #4</code>를 적으면 PR이 머지될 때 이슈 #4가 자동으로 닫힙니다.</p>
+        </div>
+      </div>
+
+      <div class="mission a">
+        <h4>🔵 Mission 4-A: setup.py / setup.cfg 정리 (A)</h4>
+        <div class="step">
+          <div class="step-title">A-1. 브랜치 생성</div>
+          <pre><code>git switch main
+git pull origin main
+git switch -c chore/setup-entrypoints</code></pre>
+        </div>
+        <div class="step">
+          <div class="step-title">A-2. setup.py 작성</div>
+          <pre><code>cat > setup.py << 'PY'
+from setuptools import find_packages, setup
+import os
+from glob import glob
+
+package_name = 'rokey_robot_control'
+
+setup(
+    name=package_name,
+    version='0.1.0',
+    packages=find_packages(exclude=['test']),
+    data_files=[
+        ('share/ament_index/resource_index/packages', ['resource/' + package_name]),
+        ('share/' + package_name, ['package.xml']),
+        (os.path.join('share', package_name, 'launch'), glob('launch/*.launch.py')),
+        (os.path.join('share', package_name, 'config'), glob('config/*.yaml')),
+    ],
+    install_requires=['setuptools'],
+    zip_safe=True,
+    maintainer='Rokey Team',
+    maintainer_email='team@example.com',
+    description='Safe cmd_vel control nodes for robot project',
+    license='Apache-2.0',
+    tests_require=['pytest'],
+    entry_points={
+        'console_scripts': [
+            'velocity_limiter = rokey_robot_control.velocity_limiter:main',
+            'emergency_stop = rokey_robot_control.emergency_stop:main',
+        ],
+    },
+)
+PY</code></pre>
+        </div>
+        <div class="step">
+          <div class="step-title">A-3. setup.cfg 작성</div>
+          <pre><code>cat > setup.cfg << 'CFG'
+[develop]
+script_dir=$base/lib/rokey_robot_control
+[install]
+install_scripts=$base/lib/rokey_robot_control
+CFG</code></pre>
+        </div>
+        <div class="step">
+          <div class="step-title">A-4. 커밋 & push & PR</div>
+          <pre><code>git add setup.py setup.cfg
+git commit -m "chore: setup.py/setup.cfg 엔트리포인트 정리 (#5)"
+git push -u origin chore/setup-entrypoints</code></pre>
+          <p>PR 본문에 <code>Closes #5</code>. B/C에게 리뷰 요청.</p>
+        </div>
+      </div>
+
+      <div class="mission c">
+        <h4>🟣 Mission 4-C: README에 노드/토픽 설명 보강 (C)</h4>
+        <div class="step">
+          <div class="step-title">C-1. 최신 main에서 브랜치 생성 & README에 섹션 추가</div>
+          <pre><code>git switch main
+git pull origin main
+git switch -c docs/node-topic-info</code></pre>
+          <p>README.md 아래쪽에 다음 섹션을 추가합니다 (파일을 열어 아래 내용을 붙여넣기):</p>
+          <pre><code>## 노드 / 토픽
+
+### velocity_limiter
+- 구독: `/cmd_vel_in` (geometry_msgs/Twist)
+- 발행: `/cmd_vel` (geometry_msgs/Twist)
+- 파라미터: `max_linear`, `max_angular`
+
+### emergency_stop
+- 구독: `/emergency_stop` (std_msgs/Bool)
+- 발행: `/cmd_vel` (geometry_msgs/Twist, 0 속도)
+- 파라미터: `stop_timeout_sec`</code></pre>
+          <pre><code>git add README.md
+git commit -m "docs: 노드/토픽 사용법 README에 추가 (#6)"
+git push -u origin docs/node-topic-info</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Step 4-2. PR 리뷰 & 순서대로 머지</div>
+        <p>세 PR을 리뷰 후 머지합니다. 이때도 서로 다른 파일 위주라 충돌이 적습니다. 혹시 충돌이 나면 Mission 3처럼 해결하면 됩니다.</p>
+        <p class="muted small">머지 후 전원 <code>git switch main && git pull origin main</code> 잊지 않기.</p>
+      </div>
+    </section>
+    <section class="card" id="mission5">
+      <h2><span class="num">10</span>Mission 5: 릴리스/정리</h2>
+      <p>기능이 어느 정도 모였으면 버전을 표시하고 마무리합니다. 실무에서 "배포/기준점"을 만드는 단계입니다.</p>
+
+      <div class="step">
+        <div class="step-title">Step 5-1. (A) launch 파일에 emergency_stop 노드 등록</div>
+        <p>Mission 4에서 emergency_stop 노드를 추가했으니 launch에도 등록합니다. (작은 후속 PR 연습)</p>
+        <pre><code>git switch main
+git pull origin main
+git switch -c chore/launch-add-estop
+
+# launch/robot_control.launch.py를 열어 주석을 지우고 아래 노드를 추가
+# Node(
+#     package='rokey_robot_control',
+#     executable='emergency_stop',
+#     name='emergency_stop',
+#     output='screen',
+#     parameters=[params],
+# ),
+
+git add launch/robot_control.launch.py
+git commit -m "chore: launch에 emergency_stop 노드 등록"
+git push -u origin chore/launch-add-estop
+# PR 생성 → 리뷰 → 머지</code></pre>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Step 5-2. (A) 버전 태그 달기</div>
+        <pre><code>git switch main
+git pull origin main
+git tag -a v0.1.0 -m "v0.1.0: 속도 제한 + 긴급 정지 기본 기능"
+git push origin v0.1.0</code></pre>
+        <p class="muted small">GitHub의 Releases 페이지에서 태그 기반 릴리스 노트를 작성할 수도 있습니다.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Step 5-3. (전원) 최종 동기화 &amp; 브랜치 청소</div>
+        <pre><code>git switch main
+git pull origin main
+git branch --list
+# 머지 끝난 로컬 브랜치 삭제
+git branch -d &lt;브랜치명&gt;
+
+# 원격에서 삭제된 브랜치 참조 정리
+git fetch --prune</code></pre>
+      </div>
+
+      <div class="note blue">
+        <strong>실무 팁</strong>
+        브랜치를 머지 후 바로 지우는 습관을 들이세요. 오래된 브랜치가 쌓이면 지금 뭐가 진행 중인지 헷갈립니다. GitHub PR에서 "Delete branch" 버튼을 누르는 것도 같은 효과입니다.
+      </div>
+    </section>
+
+    <section class="card" id="solo">
+      <h2><span class="num">11</span>혼자서 3역할로 연습하는 방법</h2>
+      <p>팀원이 없어도 혼자서 전 과정을 연습할 수 있습니다. "역할을 바꿔가며" 하면 됩니다.</p>
+
+      <div class="grid grid-2">
+        <div class="mini">
+          <span class="tag blue">방법 1: 폴더 2~3개로 흉내 (가장 현실적)</span>
+          <h4>clone을 여러 번 해서 A/B/C 폴더 만들기</h4>
+          <p>같은 저장소를 서로 다른 폴더에 clone하면 "다른 컴퓨터의 다른 사람"처럼 연습할 수 있습니다.</p>
+          <pre><code>git clone &lt;URL&gt; rokey-A
+git clone &lt;URL&gt; rokey-B
+git clone &lt;URL&gt; rokey-C</code></pre>
+          <p class="muted small">rokey-A 폴더에서는 A 역할만, rokey-B에서는 B 역할만 수행. push/pull이 실제 협업처럼 동작합니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag green">방법 2: 한 폴더에서 브랜치만 바꿔가며</span>
+          <h4>혼자 빠르게 흐름 익히기</h4>
+          <p>한 폴더에서 브랜치를 A/B/C처럼 번갈아 만들어 작업합니다. PR 생성/머지는 GitHub 웹에서 직접 수행.</p>
+          <p class="muted small">충돌/동기화 감각은 방법 1보다 약하지만, 흐름을 빠르게 익히기엔 좋습니다.</p>
+        </div>
+      </div>
+
+      <div class="step" style="margin-top:16px;">
+        <div class="step-title">방법 1 추천 진행 순서 (혼자 연습용)</div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-who a">A 폴더</div><div>저장소 만들고 초기 구조 push (Mission 0, 3단계)</div></div>
+          <div class="tl-item"><div class="tl-who b">B 폴더</div><div><code>git pull</code> → feature/velocity-limiter 브랜치 작업 → push → PR 생성</div></div>
+          <div class="tl-item"><div class="tl-who c">C 폴더</div><div><code>git pull</code> → feature/launch-config 브랜치 작업 → push → PR 생성</div></div>
+          <div class="tl-item"><div class="tl-who a">A 폴더</div><div>docs/readme 브랜치 작업 → push → PR 생성</div></div>
+          <div class="tl-item"><div class="tl-who all">GitHub</div><div>PR 3개를 직접 리뷰 코멘트 남기고 순서대로 머지</div></div>
+          <div class="tl-item"><div class="tl-who all">전 폴더</div><div>각 폴더에서 <code>git switch main && git pull</code></div></div>
+          <div class="tl-item"><div class="tl-who a">A/B 폴더</div><div>Mission 3 충돌 시나리오 재현 (A 먼저 머지, B가 나중에 해결)</div></div>
+        </div>
+      </div>
+
+      <div class="note orange">
+        <strong>혼자 할 때도 꼭 해볼 것</strong>
+        PR을 "그냥 만들고 바로 머지"하지 말고, Files changed 탭에서 스스로 코멘트를 한 줄이라도 남겨보세요. 리뷰 습관이 실무 품질을 만듭니다.
+      </div>
+    </section>
+    <section class="card" id="extra">
+      <h2><span class="num">12</span>추가로 수행할 점 (도전 과제)</h2>
+      <p>기본 프로젝트를 끝냈다면, 아래 과제를 하나씩 해보세요. 실무에서 자주 마주치는 상황을 더 익힐 수 있습니다.</p>
+
+      <div class="grid grid-2">
+        <div class="mini">
+          <span class="tag orange">도전 1</span>
+          <h4>PR 템플릿 만들기</h4>
+          <p><code>.github/pull_request_template.md</code>를 추가해 PR 본문 형식을 통일해 보세요. (무엇/왜/테스트/리뷰포인트)</p>
+          <pre><code>mkdir -p .github
+# .github/pull_request_template.md 작성 후 PR 올리기</code></pre>
+        </div>
+        <div class="mini">
+          <span class="tag orange">도전 2</span>
+          <h4>이슈 템플릿 만들기</h4>
+          <p><code>.github/ISSUE_TEMPLATE/bug_report.md</code>, <code>feature_request.md</code>를 만들어 이슈 품질을 통일합니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag blue">도전 3</span>
+          <h4>main 브랜치 보호 규칙 걸기</h4>
+          <p>GitHub Settings &gt; Branches &gt; Add rule에서 <code>main</code>에 "Require a pull request before merging"을 설정해 보세요. 직접 push가 막히는 것을 확인합니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag blue">도전 4</span>
+          <h4>GitHub Actions CI 붙이기</h4>
+          <p><code>.github/workflows/ci.yml</code>을 만들어 PR마다 파이썬 문법 검사(<code>python -m py_compile</code>)를 자동 실행해 보세요.</p>
+          <pre><code># 예: .github/workflows/ci.yml
+name: CI
+on: [pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.10' }
+      - run: python -m py_compile rokey_robot_control/velocity_limiter.py rokey_robot_control/emergency_stop.py</code></pre>
+        </div>
+        <div class="mini">
+          <span class="tag green">도전 5</span>
+          <h4>의도적 충돌 한 번 더 (3명 동시)</h4>
+          <p>세 명이 동시에 <code>README.md</code>의 "팀원 역할" 섹션을 각자 다르게 수정해 PR을 올려보세요. 마지막 사람은 충돌을 해결해야 합니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag green">도전 6</span>
+          <h4>기능 개선 PR: 파라미터 검증</h4>
+          <p><code>velocity_limiter.py</code>에서 <code>max_linear</code>가 0 이하이면 경고 로그를 남기고 기본값으로 되돌리는 로직을 추가해 보세요. (브랜치 → PR → 리뷰)</p>
+        </div>
+        <div class="mini">
+          <span class="tag purple">도전 7</span>
+          <h4>실제 ROS2 빌드/실행 (환경이 있을 때)</h4>
+          <p>ROS2 Humble 환경에서 실제로 빌드해 봅니다.</p>
+          <pre><code># 워크스페이스 src 아래에 클론했다고 가정
+cd ~/ros2_ws
+colcon build --packages-select rokey_robot_control
+source install/setup.bash
+ros2 launch rokey_robot_control robot_control.launch.py
+
+# 다른 터미널에서 테스트
+ros2 topic pub /cmd_vel_in geometry_msgs/msg/Twist "{linear: {x: 1.0}, angular: {z: 0.0}}"
+ros2 topic echo /cmd_vel</code></pre>
+        </div>
+        <div class="mini">
+          <span class="tag purple">도전 8</span>
+          <h4>git blame / reflog 써보기</h4>
+          <p><code>git blame README.md</code>로 누가 어떤 줄을 바꿨는지 확인하고, 실수로 커밋을 되돌린 뒤 <code>git reflog</code>로 복구해 보는 연습을 해보세요.</p>
+        </div>
+        <div class="mini">
+          <span class="tag red">도전 9</span>
+          <h4>버그 리포트 → 수정 흐름</h4>
+          <p>일부러 버그 이슈를 하나 등록합니다(예: "angular.z 제한이 안 됨"). 담당자가 <code>fix/...</code> 브랜치로 수정하고 PR에 <code>Closes #번호</code>를 연결해 닫아보세요.</p>
+        </div>
+        <div class="mini">
+          <span class="tag red">도전 10</span>
+          <h4>릴리스 노트 작성</h4>
+          <p>GitHub Releases에서 <code>v0.1.0</code> 릴리스를 만들고, 변경 사항(Added/Fixed/Docs)을 정리해 보세요. 팀 프로젝트의 "배포 기록" 습관을 익힙니다.</p>
+        </div>
+      </div>
+
+      <div class="note green" style="margin-top:18px;">
+        <strong>도전 과제를 팀으로 나눠서 해도 좋습니다</strong>
+        예: A는 PR/이슈 템플릿, B는 CI, C는 README 보강 + 릴리스 노트. 이렇게 나누면 다시 한 번 자연스럽게 브랜치/PR 협업을 반복하게 됩니다.
+      </div>
+    </section>
+
+    <section class="card" id="check">
+      <h2><span class="num">13</span>최종 체크리스트</h2>
+      <p>아래 항목을 모두 체크했다면, 3인 GitHub 협업의 핵심 흐름을 실제로 완주한 것입니다.</p>
+
+      <h3>Git/GitHub 협업</h3>
+      <ul class="checklist">
+        <li>공용 GitHub 저장소를 만들고 팀원을 Collaborator로 초대했다</li>
+        <li>각자 <code>git clone</code>으로 로컬에 저장소를 받았다</li>
+        <li>브랜치 이름 규칙(<code>feature/</code>, <code>docs/</code>, <code>chore/</code>)을 지켜 브랜치를 만들었다</li>
+        <li>의미 있는 커밋 메시지(<code>feat:</code>, <code>docs:</code> 등)로 커밋했다</li>
+        <li>브랜치를 push하고 GitHub에서 PR을 만들었다</li>
+        <li>다른 사람의 PR을 Files changed에서 읽고 코멘트/승인했다</li>
+        <li>PR을 머지하고 브랜치를 정리했다</li>
+        <li>머지 후 <code>git switch main && git pull</code>로 동기화했다</li>
+        <li>충돌(conflict)을 일부러 만들고 직접 해결했다</li>
+        <li>이슈를 만들고 PR에서 <code>Closes #번호</code>로 연결했다</li>
+        <li>태그(<code>v0.1.0</code>)를 만들어 버전 기준점을 찍었다</li>
+      </ul>
+
+      <h3>프로젝트 산출물</h3>
+      <ul class="checklist">
+        <li><code>README.md</code>에 프로젝트 설명/실행 방법/팀 역할이 정리되어 있다</li>
+        <li><code>rokey_robot_control/velocity_limiter.py</code>가 있다</li>
+        <li><code>rokey_robot_control/emergency_stop.py</code>가 있다</li>
+        <li><code>launch/robot_control.launch.py</code>가 있다</li>
+        <li><code>config/params.yaml</code>가 있다</li>
+        <li><code>package.xml</code>, <code>setup.py</code>, <code>setup.cfg</code>가 정리되어 있다</li>
+        <li><code>.gitignore</code>가 있어 build/install/log가 제외된다</li>
+      </ul>
+
+      <div class="grid grid-2" style="margin-top:18px;">
+        <div class="mini">
+          <span class="tag blue">개념 복습</span>
+          <h4><a href="github_guide.html" style="color:var(--accent); text-decoration:none;">GitHub 실무 가이드로 돌아가기</a></h4>
+          <p>명령어/용어/실무 팁을 다시 확인할 수 있습니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag green">개인 기본기</span>
+          <h4><a href="github_practice.html" style="color:var(--green); text-decoration:none;">실전 따라하기 워크북</a></h4>
+          <p>기본 루틴이 헷갈리면 워크북으로 다시 연습하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>ROS2 3인 GitHub 협업 실습 프로젝트 · <a href="github_guide.html">가이드</a> · <a href="github_practice.html">실전 워크북</a></p>
+      <p class="muted">이 문서는 학습용 시나리오입니다. ROS2 실행은 Humble 등 ROS2 환경이 준비된 경우에 가능합니다. 환경이 없어도 Git/GitHub 협업 실습은 전체 수행 가능합니다.</p>
+    </footer>
+  </div>
+</body>
+</html>

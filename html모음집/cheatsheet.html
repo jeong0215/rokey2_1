@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ubuntu × ROS 2 × Python 치트시트</title>
+<style>
+  :root{
+    --bg:#f5f6fa; --surface:#ffffff; --surface-2:#eef1f8; --text:#191c26; --muted:#5b6172;
+    --border:#e1e5ef; --accent:#4f46e5; --accent-2:#0ea5e9; --accent-soft:#eef0ff;
+    --code:#1e2233; --code-text:#e8eaff; --ok:#0f9d58; --warn:#b45309;
+    --shadow:0 1px 2px rgba(16,24,40,.06), 0 10px 28px rgba(16,24,40,.07);
+    --radius:14px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0e1016; --surface:#161923; --surface-2:#1d2130; --text:#e8eaf2; --muted:#9aa1b5;
+    --border:#2a2f42; --accent:#8b8cf8; --accent-2:#38bdf8; --accent-soft:#222543;
+    --code:#0b0d13; --code-text:#c9ceff; --ok:#34d399; --warn:#fbbf24;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 34px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; color-scheme:light}
+  html[data-theme="dark"]{color-scheme:dark}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration:none}
+  code,pre{
+    font-family:"JetBrains Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:13px;
+  }
+  button{font:inherit; cursor:pointer}
+  .topbar{
+    position:sticky; top:0; z-index:50; display:flex; align-items:center; gap:14px;
+    padding:10px 22px; background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:blur(12px); border-bottom:1px solid var(--border);
+  }
+  .brand{display:flex; align-items:center; gap:9px; font-weight:800; color:var(--text); white-space:nowrap}
+  .brand .logo{
+    width:30px; height:30px; border-radius:9px; display:grid; place-items:center; color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2)); font-size:15px;
+  }
+  .brand small{font-weight:600; color:var(--muted); font-size:12px}
+  .search{position:relative; flex:1; max-width:460px; margin-left:auto}
+  .search input{
+    width:100%; padding:9px 34px 9px 36px; border-radius:10px; border:1px solid var(--border);
+    background:var(--surface); color:var(--text); outline:none; font-size:14px;
+  }
+  .search input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .search .ico{position:absolute; left:12px; top:50%; transform:translateY(-50%); opacity:.55; font-size:14px}
+  .search .count{position:absolute; right:38px; top:50%; transform:translateY(-50%); font-size:11px; color:var(--muted); white-space:nowrap}
+  .search .clear{position:absolute; right:6px; top:50%; transform:translateY(-50%); border:0; background:none; color:var(--muted); font-size:16px; padding:2px 6px; border-radius:6px}
+  .search .clear:hover{background:var(--surface-2)}
+  .top-actions{display:flex; gap:8px; align-items:center}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    padding:8px 14px; border-radius:10px; border:1px solid var(--border);
+    background:var(--surface); color:var(--text); font-size:13.5px; font-weight:600;
+    transition:transform .12s ease, background .12s ease, border-color .12s ease;
+  }
+  .btn:hover{border-color:var(--accent); color:var(--accent); transform:translateY(-1px)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.primary:hover{background:color-mix(in srgb,var(--accent) 86%, #000); color:#fff}
+  .icon-btn{width:36px; height:36px; padding:0; font-size:15px}
+  .layout{display:grid; grid-template-columns:236px minmax(0,1fr); gap:34px; max-width:1320px; margin:0 auto; padding:26px 26px 80px}
+  .sidebar{position:sticky; top:78px; align-self:start; max-height:calc(100vh - 100px); overflow:auto; padding-right:4px}
+  .sidebar h2{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 10px 10px}
+  .toc{display:flex; flex-direction:column; gap:2px}
+  .toc a{display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:8px; color:var(--muted); font-size:13px; font-weight:600}
+  .toc a span.n{font-size:10px; opacity:.6; min-width:16px}
+  .toc a:hover{background:var(--surface-2); color:var(--text)}
+  .toc a.active{background:var(--accent-soft); color:var(--accent)}
+  .toc a.dim{opacity:.35}
+  .side-note{margin-top:18px; padding:12px; border-radius:12px; background:var(--surface); border:1px solid var(--border); font-size:12px; color:var(--muted)}
+  .side-note strong{color:var(--text)}
+  .hero{
+    position:relative; overflow:hidden; border-radius:20px; padding:30px 32px; color:#fff;
+    background:linear-gradient(120deg,#4338ca 0%,#4f46e5 42%,#0284c7 100%);
+    box-shadow:var(--shadow);
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0; opacity:.18; pointer-events:none;
+    background-image:radial-gradient(circle at 1px 1px, #fff 1px, transparent 0);
+    background-size:22px 22px;
+  }
+  .hero > *{position:relative; z-index:1}
+  .eyebrow{font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-weight:800; opacity:.8; margin:0 0 8px}
+  .hero h1{margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.25; letter-spacing:-.02em}
+  .hero p{margin:0; max-width:720px; opacity:.92; font-size:14.5px}
+  .badges{display:flex; flex-wrap:wrap; gap:7px; margin-top:16px}
+  .badge{padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25); font-size:11.5px; font-weight:700}
+  .hero-cta{display:flex; gap:10px; margin-top:20px; flex-wrap:wrap}
+  .hero-cta .btn{background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.34); color:#fff}
+  .hero-cta .btn:hover{background:#fff; color:#4338ca}
+  .hero-cta .btn.solid{background:#fff; color:#4338ca; border-color:#fff}
+  .hero-cta .btn.solid:hover{background:#eef2ff}
+  main{min-width:0}
+  .section{margin-top:34px; scroll-margin-top:80px}
+  .section.hidden, .item.hidden{display:none !important}
+  .sec-head{display:flex; align-items:center; gap:11px; margin:0 0 4px; flex-wrap:wrap}
+  .sec-num{
+    display:inline-grid; place-items:center; min-width:30px; height:30px; padding:0 7px;
+    border-radius:9px; background:var(--accent-soft); color:var(--accent);
+    font-size:12px; font-weight:800; letter-spacing:.02em;
+  }
+  .sec-head h2{margin:0; font-size:21px; letter-spacing:-.02em}
+  .sec-count{font-size:11px; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:2px 8px}
+  .lead{margin:6px 0 14px; color:var(--muted); font-size:13.5px}
+  .note{
+    display:flex; gap:10px; margin:0 0 14px; padding:11px 14px; border-radius:11px;
+    background:var(--accent-soft); border:1px solid color-mix(in srgb,var(--accent) 22%, transparent);
+    font-size:13px; color:var(--text);
+  }
+  .note .ni{flex:0 0 auto}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:10px}
+  .item{
+    padding:11px 13px; background:var(--surface); border:1px solid var(--border);
+    border-radius:12px; transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+  .item:hover{border-color:color-mix(in srgb,var(--accent) 45%, var(--border)); box-shadow:var(--shadow); transform:translateY(-1px)}
+  .cmdrow{display:flex; align-items:flex-start; gap:8px}
+  .item code{
+    flex:1; min-width:0; color:var(--accent); font-weight:600; line-height:1.5;
+    overflow-wrap:anywhere; white-space:pre-wrap;
+  }
+  .copy{
+    flex:0 0 auto; border:1px solid var(--border); background:var(--surface-2); color:var(--muted);
+    border-radius:7px; padding:2px 7px; font-size:10.5px; font-weight:700; opacity:.72;
+    transition:all .12s ease;
+  }
+  .item:hover .copy{opacity:1}
+  .copy:hover{color:var(--accent); border-color:var(--accent)}
+  .copy.done{color:#fff; background:var(--ok); border-color:var(--ok)}
+  .item p.desc{margin:5px 0 0; color:var(--muted); font-size:12.5px; line-height:1.45}
+  .empty{
+    margin:40px 0; padding:34px; text-align:center; border:1.5px dashed var(--border);
+    border-radius:16px; color:var(--muted); background:var(--surface);
+  }
+  .empty strong{display:block; color:var(--text); font-size:16px; margin-bottom:4px}
+  #toast{
+    position:fixed; left:50%; bottom:28px; transform:translate(-50%,16px); z-index:100;
+    padding:9px 16px; border-radius:999px; background:var(--text); color:var(--bg);
+    font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:all .18s ease;
+    box-shadow:var(--shadow);
+  }
+  #toast.show{opacity:1; transform:translate(-50%,0)}
+  kbd{font-family:inherit; font-size:.92em; background:var(--surface-2); border:1px solid var(--border); border-bottom-width:2px; border-radius:5px; padding:0 5px}
+  @media (max-width:960px){
+    .layout{display:block; padding:18px 16px 60px}
+    .sidebar{position:static; max-height:none; overflow:visible; padding:0; margin-bottom:16px}
+    .sidebar h2{display:none}
+    .toc{flex-direction:row; overflow-x:auto; gap:6px; padding-bottom:4px}
+    .toc a{white-space:nowrap; background:var(--surface); border:1px solid var(--border)}
+    .side-note{display:none}
+    .topbar{padding:9px 12px; gap:8px; flex-wrap:wrap}
+    .brand small{display:none}
+    .search{order:3; flex-basis:100%; max-width:none; margin:0}
+    .hero{padding:24px 20px}
+    .grid{grid-template-columns:1fr}
+  }
+  @media print{
+    .topbar,.sidebar,#toast,.copy,.hero-cta{display:none !important}
+    .layout{display:block; max-width:none; padding:0}
+    .hero{box-shadow:none; border-radius:0; padding:18px; background:#4338ca !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .section{margin-top:22px; page-break-inside:avoid}
+    .grid{grid-template-columns:1fr 1fr; gap:6px}
+    .item{box-shadow:none; break-inside:avoid}
+    body{background:#fff; color:#111}
+    .item code{color:#312e81}
+    .note{background:#eef2ff; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top"><span class="logo">⌘</span> Ubuntu <small>× ROS 2 × Python</small></a>
+  <div class="search">
+    <span class="ico">⌕</span>
+    <input id="search" type="search" placeholder="명령어 검색  ( / )" autocomplete="off" aria-label="명령어 검색">
+    <span class="count" id="searchCount"></span>
+    <button class="clear" id="clearSearch" type="button" aria-label="검색어 지우기" hidden>×</button>
+  </div>
+  <div class="top-actions">
+    <a class="btn primary" href="quiz.html">테스트 보기</a>
+    <button class="btn icon-btn" id="themeBtn" type="button" aria-label="테마 전환" title="테마 전환">☾</button>
+  </div>
+</header>
+
+<div class="layout" id="top">
+  <aside class="sidebar">
+    <h2>목차</h2>
+    <nav class="toc" id="toc" aria-label="목차"></nav>
+    <div class="side-note">
+      <strong>Ubuntu 24.04 LTS 기준</strong><br>
+      ROS 2 <b>Jazzy</b> · Python 3.12<br><br>
+      ROS 1(Noetic)을 쓴다면 <code>ros2</code>를 <code>ros</code>로, <code>colcon</code> 대신 <code>catkin_make</code>를 참고하세요.
+    </div>
+  </aside>
+  <main id="content">
+    <section class="hero">
+      <p class="eyebrow">Field Cheat Sheet</p>
+      <h1>Ubuntu 명령어, ROS 2와 Python 개발에 필요한 것만.</h1>
+      <p>터미널 기초부터 워크스페이스 빌드, 토픽 디버깅까지 — 실제 로봇·ROS 개발에서 매일 쓰는 명령을 한 페이지에 모았습니다. 명령을 복사하고, 아래 테스트로 기억을 확인하세요.</p>
+      <div class="badges">
+        <span class="badge">Ubuntu 24.04</span>
+        <span class="badge">ROS 2 Jazzy</span>
+        <span class="badge">Python 3.12</span>
+        <span class="badge">colcon</span>
+        <span class="badge">Git</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn solid" href="quiz.html">실력 테스트 시작 →</a>
+        <a class="btn" href="#quick">빠른 시작 보기</a>
+      </div>
+    </section>
+    <div id="sections"></div>
+    <div class="empty" id="emptyState" hidden>
+      <strong>검색 결과가 없습니다</strong>
+      다른 키워드로 검색해 보세요. 예: <code>topic</code>, <code>venv</code>, <code>colcon</code>
+    </div>
+  </main>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// 섹션 데이터는 아래에 이어서 작성됩니다.
+const SECTIONS = [
+{
+  id:'quick', nav:'빠른 시작', num:'★',
+  title:'빠른 시작 — 매일 쓰는 8줄',
+  lead:'ROS 2 작업의 기본 리듬: 환경 불러오기 → 빌드 → 실행 → 확인.',
+  note:'새 터미널을 열 때마다 ROS 환경을 다시 불러와야 합니다. ~/.bashrc에 source 줄을 넣으면 자동화됩니다.',
+  items:[
+    ['source /opt/ros/jazzy/setup.bash','ROS 2 Jazzy 기본 환경 불러오기'],
+    ['source ~/ros2_ws/install/setup.bash','내 워크스페이스 환경 불러오기 (빌드 후)'],
+    ['colcon build --symlink-install','워크스페이스 전체 빌드 (Python 수정 자동 반영)'],
+    ['ros2 run my_pkg my_node','패키지의 실행 파일 실행'],
+    ['ros2 topic list -t','토픽 목록과 메시지 타입 확인'],
+    ['ros2 topic echo /scan','토픽 데이터 실시간 확인'],
+    ['python3 -m venv .venv && source .venv/bin/activate','파이썬 가상환경 생성 + 활성화'],
+    ['ros2 doctor --report','ROS 2 설치·네트워크 상태 진단']
+  ]
+},
+{
+  id:'basics', nav:'터미널 기초',
+  title:'터미널 기초',
+  lead:'위치 확인, 이동, 히스토리, 단축키. 터미널이 처음이면 이 묶음부터 익히세요.',
+  items:[
+    ['pwd','현재 작업 디렉토리의 절대 경로 출력'],
+    ['ls -al','숨김 파일 포함, 상세 목록으로 보기'],
+    ['ls -lh','파일 크기를 KB·MB 단위로 보기'],
+    ['cd ~','홈 디렉토리로 이동'],
+    ['cd -','직전에 있던 디렉토리로 돌아가기'],
+    ['cd ..','상위 디렉토리로 이동'],
+    ['tree -L 2','2단계 깊이까지 디렉토리 구조 보기 (sudo apt install tree)'],
+    ['clear','터미널 화면 지우기 (Ctrl + L)'],
+    ['history | grep ros2','히스토리에서 ros2 명령만 검색'],
+    ['Ctrl + R','입력한 키워드로 이전 명령 역검색'],
+    ['!!','마지막 명령 다시 실행'],
+    ['sudo !!','마지막 명령을 sudo로 다시 실행'],
+    ['!$','마지막 명령의 마지막 인자 재사용'],
+    ['Ctrl + C','실행 중인 명령 중단'],
+    ['Ctrl + Z  →  fg','일시정지 후 포그라운드로 복귀 (bg는 백그라운드 재개)'],
+    ['Tab','파일·경로·명령 자동완성 (두 번 누르면 후보 목록)'],
+    ['man ros2','명령 매뉴얼 페이지 보기 (q로 종료)'],
+    ['ros2 topic --help','하위 명령의 도움말 보기']
+  ]
+},
+{
+  id:'files', nav:'파일·디렉토리',
+  title:'파일과 디렉토리',
+  lead:'워크스페이스와 소스를 다루는 기본기. 삭제 명령은 특히 주의하세요.',
+  note:'rm -rf는 확인 없이 즉시 삭제합니다. build·install·log처럼 다시 만들 수 있는 것만 지우는 습관을 들이세요.',
+  items:[
+    ['mkdir -p ~/ros2_ws/src','중간 경로까지 한 번에 생성'],
+    ['cp -r src backup/','디렉토리 전체를 backup/ 안으로 복사'],
+    ['mv old.py new.py','이름 변경 (같은 명령으로 위치 이동도 가능)'],
+    ['touch note.txt','빈 파일 생성 / 수정 시간 갱신'],
+    ['rm -rf build install log','빌드 산출물 삭제 (경로를 꼭 확인할 것)'],
+    ['ln -s ~/ros2_ws/src ~/src_link','심볼릭 링크 만들기 (원본 → 링크)'],
+    ['tar -czf ros2_ws.tar.gz ros2_ws/','폴더를 tar.gz로 압축'],
+    ['tar -xzf ros2_ws.tar.gz','tar.gz 압축 풀기'],
+    ['head -n 30 log.txt','파일 앞부분 30줄 보기'],
+    ['tail -f log.txt','로그 끝부분을 실시간으로 따라가기 (Ctrl + C 종료)'],
+    ['less log.txt','파일을 페이지 단위로 보기 (/검색, q종료)'],
+    ['nano ~/.bashrc','간단한 터미널 편집기로 열기 (Ctrl + O 저장, Ctrl + X 종료)'],
+    ['code .','현재 폴더를 VS Code로 열기'],
+    ['xdg-open .','현재 폴더를 파일 관리자로 열기']
+  ]
+},
+{
+  id:'search', nav:'검색·텍스트',
+  title:'검색과 텍스트 처리',
+  lead:'코드베이스에서 파일 찾기, 문자열 찾기, 출력 저장·연결하기.',
+  items:[
+    ['find . -name "*.py"','현재 디렉토리 아래 모든 Python 파일 찾기'],
+    ['find . -type f -mmin -60','최근 60분 안에 수정된 파일 찾기'],
+    ['find . -name "*.py" | wc -l','찾은 파일 개수 세기'],
+    ['grep -rn "TODO" .','하위 디렉토리 전체에서 문자열을 줄 번호와 함께 검색'],
+    ['grep -rn --include="*.py" "def main" .','Python 파일로 범위를 좁혀 검색'],
+    ['grep -i "error" log.txt','대소문자 무시하고 검색'],
+    ['grep -c "error" log.txt','일치하는 줄 개수만 출력'],
+    ['ros2 topic list | grep scan','명령 출력에서 특정 문자열만 골라내기 (파이프)'],
+    ['cmd > out.txt 2>&1','표준 출력과 에러를 파일로 저장 (덮어쓰기)'],
+    ['cmd >> out.txt','출력을 파일 끝에 이어쓰기'],
+    ["sed -n '10,20p' file.py",'파일의 10~20번째 줄만 출력'],
+    ['diff a.py b.py','두 파일의 차이 비교'],
+    ['wc -l file.py','파일 줄 수 세기']
+  ]
+},
+{
+  id:'perm', nav:'권한·사용자',
+  title:'권한과 사용자',
+  lead:'스크립트 실행 권한, 소유권, sudo, 시리얼 포트 접근 권한까지.',
+  note:'시리얼 장치(USB 카메라·아두이노·LiDAR)는 dialout 그룹 권한이 필요합니다. usermod 후에는 로그아웃/로그인해야 적용됩니다.',
+  items:[
+    ['chmod +x run.sh','스크립트에 실행 권한 추가'],
+    ['chmod 755 run.sh','소유자 rwx, 나머지 r-x로 권한 지정'],
+    ['chmod 644 file.txt','소유자 rw-, 나머지 r--로 권한 지정'],
+    ['chown -R $USER:$USER ~/ros2_ws','워크스페이스 소유자를 내 계정으로 되돌리기'],
+    ['sudo usermod -aG dialout $USER','시리얼 포트 접근 권한 부여 (재로그인 필요)'],
+    ['groups','내 계정이 속한 그룹 확인'],
+    ['sudo -i','root 셸로 전환 (exit로 복귀)'],
+    ['whoami','현재 사용자 이름'],
+    ['id','사용자 ID와 그룹 정보']
+  ]
+},
+{
+  id:'system', nav:'프로세스·시스템',
+  title:'프로세스·시스템·네트워크',
+  lead:'노드가 안 죽을 때, GPU·디스크·포트 상태를 확인할 때 쓰는 명령.',
+  items:[
+    ['ps aux | grep ros2','실행 중인 ros2 관련 프로세스 확인'],
+    ['top','CPU·메모리 사용량 실시간 보기 (q 종료, htop 권장)'],
+    ['kill 1234','PID 1234 프로세스에 정상 종료 요청'],
+    ['kill -9 1234','강제 종료 — 마지막 수단으로만 사용'],
+    ['pkill -f talker','명령줄에 talker가 포함된 프로세스 모두 종료'],
+    ['df -h','디스크 여유 공간 확인'],
+    ['du -sh * | sort -h','현재 폴더 항목별 용량을 정렬해서 보기'],
+    ['free -h','RAM·swap 사용량 확인'],
+    ['nvidia-smi','GPU 사용률·메모리·드라이버 확인'],
+    ['watch -n 1 nvidia-smi','1초마다 GPU 상태 갱신'],
+    ['ip -brief addr','네트워크 인터페이스와 IP 확인'],
+    ['ping -c 4 8.8.8.8','네트워크 연결 확인 (4번만)'],
+    ['ss -tulpn','열려 있는 TCP/UDP 포트와 프로세스 확인'],
+    ['sudo lsof -i :8000','8000번 포트를 쓰는 프로세스 찾기'],
+    ['journalctl -u ssh -n 50 --no-pager','systemd 서비스의 최근 로그 50줄'],
+    ['journalctl -f','시스템 로그 실시간 추적'],
+    ['dmesg | tail -n 30','커널 메시지(장치 인식 오류 등) 최근 30줄'],
+    ['systemctl status ssh','서비스 상태 확인'],
+    ['sudo systemctl restart ssh','서비스 재시작'],
+    ['uname -r','커널 버전 확인'],
+    ['lsb_release -a','Ubuntu 버전 확인'],
+    ['lsusb','연결된 USB 장치 목록'],
+    ['ls /dev/ttyUSB*','USB 시리얼 장치 확인']
+  ]
+},
+{
+  id:'apt', nav:'패키지 관리',
+  title:'패키지 관리 (apt)',
+  lead:'Ubuntu 패키지 설치·검색·제거와 ROS 개발 도구 설치.',
+  note:'ROS 2 패키지는 별도의 ROS apt 저장소를 등록해야 설치할 수 있습니다. 저장소 설정 없이 ros-jazzy-*를 설치하면 패키지를 찾지 못합니다.',
+  items:[
+    ['sudo apt update','설치 가능한 패키지 목록 갱신 (설치는 아님)'],
+    ['sudo apt upgrade -y','설치된 패키지 업그레이드'],
+    ['apt search opencv','패키지 검색'],
+    ['apt show ros-jazzy-turtlesim','패키지 정보·의존성 확인'],
+    ['sudo apt install -y python3-pip python3-venv','Python 개발 도구 설치'],
+    ['sudo apt install ros-jazzy-desktop','ROS 2 Jazzy 데스크톱 설치 (저장소 등록 후)'],
+    ['sudo apt install ros-dev-tools','colcon·rosdep 등 ROS 개발 도구'],
+    ['sudo apt install build-essential cmake git','C++ 빌드 도구와 Git 설치'],
+    ['sudo apt remove --purge mypkg','패키지와 설정 파일까지 제거'],
+    ['sudo apt autoremove','더 이상 필요 없는 의존성 정리'],
+    ['dpkg -l | grep ros','설치된 패키지 중 ros 관련 항목 확인'],
+    ['sudo apt install ./package.deb','다운로드한 .deb 파일 설치'],
+    ['sudo add-apt-repository universe','universe 저장소 활성화'],
+    ['sudo rosdep init','rosdep 초기화 (최초 1회)'],
+    ['rosdep update','rosdep 데이터베이스 갱신 (sudo 없이)']
+  ]
+},
+{
+  id:'python', nav:'Python 개발',
+  title:'Python 개발',
+  lead:'가상환경, 패키지 관리, 테스트, 디버깅, 포매팅까지.',
+  note:'Ubuntu에서 pip를 시스템 전역에 설치하면 충돌이 잦습니다. 프로젝트마다 venv를 만들고, 활성화된 상태에서 pip를 쓰는 습관을 권장합니다.',
+  items:[
+    ['python3 --version','Python 버전 확인'],
+    ['which python3','사용 중인 Python 실행 파일 경로 확인'],
+    ['python3 -m venv .venv','현재 폴더에 .venv 가상환경 생성'],
+    ['source .venv/bin/activate','가상환경 활성화 (프롬프트에 (.venv) 표시)'],
+    ['deactivate','가상환경 비활성화'],
+    ['python3 -m pip install -U pip','pip 자체를 최신으로 업그레이드'],
+    ['pip install -r requirements.txt','의존성 파일로 패키지 설치'],
+    ['pip freeze > requirements.txt','현재 환경의 패키지 목록 저장'],
+    ['pip install -e .','현재 프로젝트를 편집 가능(editable) 모드로 설치'],
+    ['pip list','설치된 패키지 목록'],
+    ['python3 script.py','스크립트 실행'],
+    ['python3 -m my_pkg.my_node','모듈을 스크립트처럼 실행'],
+    ['python3 -i script.py','실행 후 대화형 셸로 진입'],
+    ['python3 -m http.server 8000','현재 폴더를 8000번 포트 HTTP 서버로 공유'],
+    ['python3 -m pytest -q','테스트 실행 (간결한 출력)'],
+    ['pytest -x','첫 실패에서 즉시 중단'],
+    ['pytest --lf','마지막으로 실패한 테스트만 재실행'],
+    ['pytest -k "topic and not slow"','이름 패턴으로 테스트 선택'],
+    ['pytest -s','테스트 중 print 출력 보기'],
+    ['python3 -m pdb script.py','pdb 디버거로 실행'],
+    ['breakpoint()','코드 중간에 디버거 중단점 삽입 (Python 3.7+)'],
+    ['black .','현재 폴더 코드 자동 포매팅'],
+    ['ruff check . --fix','린트 검사 후 자동 수정'],
+    ['mypy src','타입 힌트 정적 검사'],
+    ['ipython','자동완성·매직 명령이 편한 대화형 셸'],
+    ['python3 -c "import sys; print(sys.executable)"','현재 사용 중인 Python 확인 (venv 점검)'],
+    ['python3 -m json.tool data.json','JSON을 보기 좋게 출력·검증']
+  ]
+},
+{
+  id:'ros-basic', nav:'ROS 2 기본',
+  title:'ROS 2 기본 — 환경과 노드',
+  lead:'ROS 2 Jazzy 기준. 환경 변수와 패키지·노드 확인은 모든 작업의 출발점입니다.',
+  note:'source는 현재 셸에만 적용됩니다. 터미널 탭을 새로 열면 다시 실행하거나 ~/.bashrc에 등록하세요.',
+  items:[
+    ['echo $ROS_DISTRO','현재 활성화된 ROS 배포판 확인'],
+    ['source /opt/ros/jazzy/setup.bash','ROS 2 기본 환경 불러오기'],
+    ['source install/setup.bash','내 워크스페이스 환경 불러오기 (ws 루트에서)'],
+    ['echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc','새 터미널마다 자동으로 불러오기'],
+    ['printenv | grep -i ros','ROS 관련 환경 변수 확인'],
+    ['ros2 doctor --report','설치·RMW·네트워크 종합 진단'],
+    ['ros2 pkg list','설치된 ROS 2 패키지 목록'],
+    ['ros2 pkg executables turtlesim','패키지에 등록된 실행 파일 목록'],
+    ['ros2 pkg prefix my_pkg','패키지가 설치된 경로 확인'],
+    ['ros2 run turtlesim turtlesim_node','패키지의 실행 파일 실행'],
+    ['ros2 run demo_nodes_cpp talker','예제 토커 노드 실행'],
+    ['ros2 node list','실행 중인 노드 목록'],
+    ['ros2 node info /talker','노드의 발행·구독·서비스 정보']
+  ]
+},
+{
+  id:'ros-comm', nav:'토픽·서비스·액션',
+  title:'ROS 2 통신 — 토픽·서비스·액션',
+  lead:'데이터가 흐르는지 확인하고, 직접 발행·호출해 보는 명령.',
+  note:'구독 QoS가 발행 QoS보다 엄격하면 데이터가 보이지 않을 수 있습니다. best_effort 발행이면 echo에도 --qos-reliability best_effort를 붙여 보세요.',
+  items:[
+    ['ros2 topic list -t','토픽 목록 + 메시지 타입'],
+    ['ros2 topic info /turtle1/pose -v','타입·QoS·발행자·구독자까지 상세 확인'],
+    ['ros2 topic echo /turtle1/pose','토픽 데이터 실시간 출력'],
+    ['ros2 topic echo /scan --qos-reliability best_effort','best_effort 센서 토픽 구독'],
+    ['ros2 topic hz /turtle1/pose','발행 주기(Hz) 측정'],
+    ['ros2 topic bw /scan','토픽 대역폭 측정'],
+    ['ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 1.0}, angular: {z: 0.5}}"','메시지를 한 번 발행'],
+    ['ros2 interface list','사용 가능한 메시지·서비스·액션 타입 목록'],
+    ['ros2 interface show geometry_msgs/msg/Twist','메시지 필드 정의 확인'],
+    ['ros2 service list -t','서비스 목록 + 타입'],
+    ['ros2 service type /spawn','특정 서비스의 타입 확인'],
+    ['ros2 service call /spawn turtlesim/srv/Spawn "{x: 2.0, y: 2.0, theta: 0.0, name: \'turtle2\'}"','서비스 호출'],
+    ['ros2 action list -t','액션 목록 + 타입'],
+    ['ros2 action info /turtle1/rotate_absolute','액션의 서버·클라이언트 정보'],
+    ['ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute "{theta: 1.57}" --feedback','액션 목표 전송 + 피드백'],
+    ['ros2 lifecycle nodes','라이프사이클 노드 목록'],
+    ['ros2 lifecycle get /node','노드의 현재 라이프사이클 상태'],
+    ['ros2 component list','컴포넌트 컨테이너와 로드된 컴포넌트']
+  ]
+},
+{
+  id:'ros-tools', nav:'파라미터·bag·launch',
+  title:'ROS 2 도구 — 파라미터·bag·launch·GUI',
+  lead:'실행 중인 시스템을 설정하고, 기록하고, 한 번에 띄우는 도구들.',
+  items:[
+    ['ros2 param list','노드들의 파라미터 목록'],
+    ['ros2 param get /turtlesim background_g','파라미터 현재 값 읽기'],
+    ['ros2 param set /turtlesim background_g 200','파라미터 값 변경'],
+    ['ros2 param dump /turtlesim','노드 파라미터를 YAML로 출력'],
+    ['ros2 param dump /turtlesim > turtlesim.yaml','파라미터를 파일로 저장'],
+    ['ros2 param load /turtlesim turtlesim.yaml','YAML에서 파라미터 불러오기'],
+    ['ros2 bag record -a','모든 토픽을 bag으로 기록'],
+    ['ros2 bag record -o my_bag /scan /odom','선택한 토픽만 my_bag에 기록'],
+    ['ros2 bag info my_bag','bag의 토픽·길이·메시지 수 확인'],
+    ['ros2 bag play my_bag','bag 재생'],
+    ['ros2 launch turtlesim multisim.launch.py','launch 파일로 여러 노드 실행'],
+    ['ros2 launch my_pkg bringup.launch.py use_sim_time:=true','launch 인자 전달'],
+    ['ros2 launch my_pkg bringup.launch.py --show-args','launch 파일이 받는 인자 확인'],
+    ['ros2 run rqt_graph rqt_graph','노드·토픽 연결 그래프 보기'],
+    ['rviz2','RViz 시각화 도구 실행'],
+    ['rqt','rqt 플러그인 모음 실행'],
+    ['ros2 run rqt_console rqt_console','로그를 GUI로 보기'],
+    ['ros2 run rqt_plot rqt_plot','토픽 값을 그래프로 그리기'],
+    ['ros2 run tf2_tools view_frames','TF 트리를 PDF로 생성'],
+    ['ros2 run tf2_ros tf2_echo base_link laser','두 프레임 사이 변환 확인']
+  ]
+},
+{
+  id:'build', nav:'워크스페이스·빌드',
+  title:'워크스페이스와 colcon 빌드',
+  lead:'패키지 생성부터 빌드·테스트·환경 반영까지. 빌드 후에는 반드시 새 환경을 source하세요.',
+  note:'Python 패키지는 --symlink-install을 쓰면 소스를 고쳐도 다시 빌드할 필요가 없습니다. C++ 패키지는 변경 시 재빌드가 필요합니다.',
+  items:[
+    ['mkdir -p ~/ros2_ws/src','표준 워크스페이스 구조 만들기'],
+    ['cd ~/ros2_ws && colcon build --symlink-install','워크스페이스 전체 빌드'],
+    ['ros2 pkg create --build-type ament_python my_py_pkg --dependencies rclpy std_msgs --node-name my_node','Python 패키지 생성'],
+    ['ros2 pkg create --build-type ament_cmake my_cpp_pkg --dependencies rclcpp std_msgs','C++ 패키지 생성'],
+    ['rosdep install --from-paths src --ignore-src -r -y','패키지 의존성 자동 설치 (ws 루트)'],
+    ['colcon build --packages-select my_pkg','특정 패키지만 빌드'],
+    ['colcon build --packages-up-to my_pkg','해당 패키지와 의존 패키지까지 빌드'],
+    ['colcon build --packages-skip my_pkg','특정 패키지를 제외하고 빌드'],
+    ['colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release','CMake 인자를 넘겨 Release 빌드'],
+    ['colcon build --event-handlers console_direct+','빌드 로그를 실시간으로 보기'],
+    ['colcon list','워크스페이스의 패키지 목록'],
+    ['colcon test','테스트 실행'],
+    ['colcon test-result --verbose','테스트 실패 상세 확인'],
+    ['rm -rf build install log','빌드 산출물 삭제 후 깨끗하게 재빌드'],
+    ['touch src/my_pkg/COLCON_IGNORE','해당 패키지를 빌드에서 제외'],
+    ['source install/setup.bash','빌드 결과를 현재 셸에 반영']
+  ]
+},
+{
+  id:'debug', nav:'디버깅',
+  title:'ROS 2 디버깅·트러블슈팅',
+  lead:'노드가 안 보임, 토픽이 안 옴, RViz가 안 뜸 — 자주 겪는 문제의 확인 순서.',
+  note:'노드 발견 문제의 대부분은 ROS_DOMAIN_ID 불일치, 다른 RMW, 방화벽, 잘못된 source 중 하나입니다. printenv | grep -i ros로 먼저 확인하세요.',
+  items:[
+    ['export ROS_DOMAIN_ID=7','같은 네트워크에서 도메인 분리 (모든 터미널 동일 값)'],
+    ['export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp','사용할 미들웨어(RMW) 지정'],
+    ['ros2 daemon stop && ros2 daemon start','CLI 데몬 재시작 (노드 목록 이상 시)'],
+    ['ros2 run my_pkg my_node --ros-args -r __node:=renamed','노드 이름 리맵'],
+    ['ros2 run my_pkg my_node --ros-args -r /chatter:=/my_chatter','토픽 이름 리맵'],
+    ['ros2 run my_pkg my_node --ros-args -p use_sim_time:=true','파라미터 덮어쓰기'],
+    ['ros2 run my_pkg my_node --ros-args --log-level debug','로그 레벨을 debug로'],
+    ['ros2 launch my_pkg bringup.launch.py --debug','launch 디버그 출력'],
+    ['ros2 topic info /tf -v','TF 토픽의 QoS·발행자 확인'],
+    ['ros2 run tf2_ros tf2_echo odom base_link','TF 변환이 실제로 있는지 확인'],
+    ['ls ~/.ros/log/latest/','최근 실행 로그 디렉토리 확인'],
+    ['QT_QPA_PLATFORM=xcb rviz2','Wayland에서 RViz 창 문제 우회']
+  ]
+},
+{
+  id:'git', nav:'Git',
+  title:'Git — 버전 관리',
+  lead:'ROS 워크스페이스에서 자주 쓰는 최소 Git 명령. build/install/log는 반드시 제외하세요.',
+  items:[
+    ['git status -sb','변경 상태를 짧게 확인'],
+    ['git add -A','모든 변경 스테이징'],
+    ['git commit -m "feat: add talker node"','커밋 생성'],
+    ['git log --oneline --graph --all -20','브랜치 그래프를 한 줄씩 보기'],
+    ['git diff','커밋 전 변경 내용 확인'],
+    ['git diff --staged','스테이징된 변경 확인'],
+    ['git switch -c feature/talker','새 브랜치 생성 후 이동'],
+    ['git switch main','main 브랜치로 이동'],
+    ['git pull --rebase','원격 최신 위에 내 커밋 재배치'],
+    ['git push -u origin feature/talker','원격에 브랜치 push + 추적 설정'],
+    ['git stash push -m "wip"','작업 중 변경 임시 보관'],
+    ['git stash pop','보관한 변경 복원'],
+    ['git restore file.py','파일 변경 되돌리기 (주의)'],
+    ['git restore --staged file.py','스테이징만 취소'],
+    ['git clone --recursive URL','서브모듈 포함 저장소 복제'],
+    ['build/\ninstall/\nlog/\n__pycache__/\n.venv/','ROS 워크스페이스 .gitignore 예시'],
+    ['git remote -v','원격 저장소 주소 확인']
+  ]
+},
+{
+  id:'productivity', nav:'생산성',
+  title:'생산성 — alias·tmux·단축키',
+  lead:'반복 입력을 줄이고, 여러 ROS 프로세스를 한 화면에서 관리하기.',
+  items:[
+    ["alias sb='source ~/ros2_ws/install/setup.bash'",'워크스페이스 source 단축 alias'],
+    ["alias cb='colcon build --symlink-install'",'빌드 단축 alias'],
+    ['source ~/.bashrc','수정한 .bashrc 즉시 적용'],
+    ['code ~/.bashrc','VS Code로 .bashrc 편집'],
+    ['tmux new -s ros','ros 세션으로 tmux 시작'],
+    ['tmux attach -t ros','기존 세션에 다시 접속'],
+    ['tmux ls','세션 목록'],
+    ["watch -n 1 'ros2 topic hz /scan'",'1초마다 토픽 주기 갱신'],
+    ['Ctrl + Shift + V','터미널에 붙여넣기 (Ctrl+V 아님)'],
+    ['Ctrl + Shift + T','새 터미널 탭'],
+    ['Alt + .','직전 명령의 마지막 인자 붙여넣기'],
+    ['history | tail -20','최근 명령 20개 보기'],
+    ['Ctrl + A / Ctrl + E','줄 맨 앞 / 맨 끝으로 커서 이동'],
+    ['Ctrl + U / Ctrl + K','커서 앞 / 뒤 내용 삭제'],
+    ['man ros2','ros2 매뉴얼 보기']
+  ]
+}
+
+];
+
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+};
+
+const sectionsRoot = document.getElementById('sections');
+const toc = document.getElementById('toc');
+const searchInput = document.getElementById('search');
+const searchCount = document.getElementById('searchCount');
+const clearBtn = document.getElementById('clearSearch');
+const emptyState = document.getElementById('emptyState');
+const toastEl = document.getElementById('toast');
+let toastTimer = null;
+
+function el(tag, cls, text){
+  const node = document.createElement(tag);
+  if(cls) node.className = cls;
+  if(text != null) node.textContent = text;
+  return node;
+}
+
+SECTIONS.forEach((sec, i) => {
+  const num = sec.num || String(i + 1).padStart(2, '0');
+  const section = el('section', 'section');
+  section.id = sec.id;
+
+  const head = el('div', 'sec-head');
+  head.append(el('span', 'sec-num', num), el('h2', null, sec.title), el('span', 'sec-count', sec.items.length + '개'));
+  section.append(head);
+  if(sec.lead) section.append(el('p', 'lead', sec.lead));
+
+  if(sec.note){
+    const note = el('div', 'note');
+    note.append(el('span', 'ni', '💡'), el('span', null, sec.note));
+    section.append(note);
+  }
+
+  const grid = el('div', 'grid');
+  sec.items.forEach(([cmd, desc]) => {
+    const item = el('div', 'item');
+    const row = el('div', 'cmdrow');
+    const code = el('code', null, cmd);
+    const copy = el('button', 'copy', '복사');
+    copy.type = 'button';
+    copy.setAttribute('aria-label', '명령어 복사');
+    copy.title = '클립보드에 복사';
+    row.append(code, copy);
+    item.append(row, el('p', 'desc', desc));
+    grid.append(item);
+  });
+  section.append(grid);
+  sectionsRoot.append(section);
+
+  const link = el('a');
+  link.href = '#' + sec.id;
+  link.append(el('span', 'n', num), el('span', null, sec.nav));
+  toc.append(link);
+});
+
+const allItems = Array.prototype.slice.call(document.querySelectorAll('.item'));
+const allSections = Array.prototype.slice.call(document.querySelectorAll('.section'));
+const tocLinks = {};
+Array.prototype.forEach.call(toc.querySelectorAll('a'), a => {
+  tocLinks[a.getAttribute('href').slice(1)] = a;
+});
+
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1600);
+}
+
+function applySearch(){
+  const q = searchInput.value.trim().toLowerCase();
+  let visible = 0;
+  allItems.forEach(item => {
+    const hit = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
+    item.classList.toggle('hidden', !hit);
+    if(hit) visible++;
+  });
+  allSections.forEach(sec => {
+    const has = Array.prototype.some.call(sec.querySelectorAll('.item'), it => !it.classList.contains('hidden'));
+    sec.classList.toggle('hidden', !has);
+    const link = tocLinks[sec.id];
+    if(link) link.classList.toggle('dim', !has);
+  });
+  emptyState.hidden = visible !== 0;
+  clearBtn.hidden = q.length === 0;
+  searchCount.textContent = q ? visible + '개' : '';
+  spy();
+}
+
+searchInput.addEventListener('input', applySearch);
+clearBtn.addEventListener('click', () => {
+  searchInput.value = '';
+  applySearch();
+  searchInput.focus();
+});
+
+sectionsRoot.addEventListener('click', async e => {
+  const btn = e.target.closest('.copy');
+  if(!btn) return;
+  const code = btn.closest('.item').querySelector('code').innerText;
+  let ok = false;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try { await navigator.clipboard.writeText(code); ok = true; } catch(err) { ok = false; }
+  }
+  if(!ok){
+    const ta = document.createElement('textarea');
+    ta.value = code;
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand('copy'); } catch(err) { ok = false; }
+    ta.remove();
+  }
+  if(ok){
+    btn.textContent = '복사됨';
+    btn.classList.add('done');
+    toast('클립보드에 복사했습니다');
+    setTimeout(() => {
+      btn.textContent = '복사';
+      btn.classList.remove('done');
+    }, 1200);
+  } else {
+    toast('복사하지 못했습니다. 코드를 직접 선택해 주세요.');
+  }
+});
+
+const rootEl = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+
+function setTheme(theme){
+  rootEl.dataset.theme = theme;
+  themeBtn.textContent = theme === 'dark' ? '☀' : '☾';
+  themeBtn.title = theme === 'dark' ? '라이트 모드' : '다크 모드';
+  store.set('rokey-theme', theme);
+}
+const savedTheme = store.get('rokey-theme');
+const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+setTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+themeBtn.addEventListener('click', () => setTheme(rootEl.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+function spy(){
+  let current = null;
+  allSections.forEach(sec => {
+    if(sec.classList.contains('hidden')) return;
+    if(sec.getBoundingClientRect().top <= 140) current = sec.id;
+  });
+  Object.keys(tocLinks).forEach(id => {
+    tocLinks[id].classList.toggle('active', id === current);
+  });
+}
+let spyTick = false;
+window.addEventListener('scroll', () => {
+  if(!spyTick){
+    spyTick = true;
+    requestAnimationFrame(() => { spyTick = false; spy(); });
+  }
+}, { passive:true });
+window.addEventListener('resize', spy);
+
+document.addEventListener('keydown', e => {
+  const tag = document.activeElement ? document.activeElement.tagName : '';
+  const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+  if(e.key === '/' && !typing){
+    e.preventDefault();
+    searchInput.focus();
+  }
+  if(e.key === 'Escape' && document.activeElement === searchInput){
+    searchInput.value = '';
+    applySearch();
+    searchInput.blur();
+  }
+});
+
+window.addEventListener('beforeprint', () => {
+  if(searchInput.value){
+    searchInput.value = '';
+    applySearch();
+  }
+});
+
+spy();
+</script>
+</body>
+</html>

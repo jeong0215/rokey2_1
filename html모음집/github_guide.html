@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub 실무 가이드 - 큰 흐름부터 실무 팁까지</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --ink: #1f2328;
+      --muted: #656d76;
+      --line: #d0d7de;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --green: #1a7f37;
+      --green-soft: #dafbe1;
+      --orange: #9a6700;
+      --orange-soft: #fff8c5;
+      --red: #cf222e;
+      --red-soft: #ffebe9;
+      --purple: #8250df;
+      --purple-soft: #fbefff;
+      --code-bg: #24292f;
+      --code-ink: #e6edf3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+    .hero {
+      background: linear-gradient(135deg, #0d1117 0%, #1f3a5f 60%, #0969da 100%);
+      color: #fff;
+      padding: 40px 32px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 2.2rem; line-height: 1.25; }
+    .hero p { margin: 0; color: #d7e3f3; font-size: 1.05rem; max-width: 860px; }
+    .hero .pill-row { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); color: #fff; font-size: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .toc {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 20px 24px; margin-bottom: 28px;
+    }
+    .toc h2 { margin: 0 0 10px; font-size: 1.1rem; }
+    .toc ul { margin: 0; padding-left: 20px; columns: 2; column-gap: 30px; }
+    .toc li { margin: 6px 0; }
+    .toc a { color: var(--accent); text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    section.card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 28px; margin-bottom: 24px;
+    }
+    h2 { margin: 0 0 14px; font-size: 1.55rem; line-height: 1.3; }
+    h3 { margin: 24px 0 10px; font-size: 1.15rem; color: #24292f; }
+    h2 .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft);
+      color: var(--accent); font-size: 0.95rem; margin-right: 10px; vertical-align: middle;
+    }
+    p { margin: 10px 0; }
+    .muted { color: var(--muted); }
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 980px) { .grid-4 { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .grid-2, .grid-4 { grid-template-columns: 1fr; } .toc ul { columns: 1; } .hero h1 { font-size: 1.75rem; } }
+    .mini {
+      border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: #fbfcfd;
+    }
+    .mini h4 { margin: 0 0 6px; font-size: 1rem; }
+    .mini p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+    .tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 2px 8px;
+      border-radius: 6px; margin-bottom: 8px; letter-spacing: 0.2px;
+    }
+    .tag.blue { background: var(--accent-soft); color: var(--accent); }
+    .tag.green { background: var(--green-soft); color: var(--green); }
+    .tag.orange { background: var(--orange-soft); color: var(--orange); }
+    .tag.red { background: var(--red-soft); color: var(--red); }
+    .tag.purple { background: var(--purple-soft); color: var(--purple); }
+
+    /* flow diagram */
+    .flow {
+      display: flex; align-items: stretch; gap: 0; margin: 20px 0; flex-wrap: wrap;
+      justify-content: center;
+    }
+    .flow-box {
+      flex: 1; min-width: 170px; padding: 18px 16px; border-radius: 14px; text-align: center;
+      border: 2px solid var(--line); background: #fff; position: relative;
+    }
+    .flow-box .icon { font-size: 1.8rem; margin-bottom: 6px; }
+    .flow-box .label { font-weight: 700; font-size: 1.02rem; margin-bottom: 4px; }
+    .flow-box .desc { font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+    .flow-arrow {
+      display: flex; align-items: center; justify-content: center; padding: 0 8px;
+      color: var(--accent); font-weight: 700; font-size: 0.82rem; flex-direction: column;
+      min-width: 90px;
+    }
+    .flow-arrow .arrow { font-size: 1.6rem; line-height: 1; }
+    .flow-arrow .cmd { background: #eef6ff; padding: 2px 8px; border-radius: 6px; margin: 2px 0; white-space: nowrap; }
+    @media (max-width: 900px) {
+      .flow { flex-direction: column; align-items: center; }
+      .flow-arrow { flex-direction: row; gap: 8px; padding: 6px 0; min-width: 0; }
+      .flow-arrow .arrow { transform: rotate(90deg); }
+      .flow-box { width: 100%; max-width: 420px; }
+    }
+    .fb-work { border-color: #9a6700; background: #fffdf0; }
+    .fb-stage { border-color: #0969da; background: #f0f7ff; }
+    .fb-local { border-color: #8250df; background: #faf5ff; }
+    .fb-remote { border-color: #1a7f37; background: #f0fbf3; }
+
+    pre {
+      background: var(--code-bg); color: var(--code-ink); padding: 16px 18px;
+      border-radius: 10px; overflow-x: auto; font-size: 0.92rem; line-height: 1.7; margin: 10px 0;
+    }
+    code {
+      font-family: "JetBrains Mono", "D2Coding", "Consolas", monospace;
+    }
+    p code, li code, td code, .mini code {
+      background: #eff2f5; color: #24292f; padding: 2px 6px; border-radius: 5px; font-size: 0.9em;
+    }
+    .cmd-table { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: 0.95rem; }
+    .cmd-table th, .cmd-table td {
+      border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top;
+    }
+    .cmd-table th { background: #f6f8fa; font-weight: 700; }
+    .cmd-table td:first-child { white-space: nowrap; width: 32%; }
+    .note {
+      padding: 14px 16px; border-radius: 10px; margin: 14px 0; border-left: 5px solid;
+    }
+    .note.blue { background: var(--accent-soft); border-color: var(--accent); }
+    .note.green { background: var(--green-soft); border-color: var(--green); }
+    .note.orange { background: var(--orange-soft); border-color: #bf8700; }
+    .note.red { background: var(--red-soft); border-color: var(--red); }
+    .note strong { display: block; margin-bottom: 4px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+    ul.check { padding-left: 20px; margin: 8px 0; }
+    ul.check li { margin: 6px 0; }
+    .step-list { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+    .step-list li {
+      counter-increment: s; padding: 10px 0 10px 48px; position: relative;
+      border-bottom: 1px dashed #e5e9ee;
+    }
+    .step-list li:last-child { border-bottom: none; }
+    .step-list li::before {
+      content: counter(s); position: absolute; left: 0; top: 10px;
+      width: 30px; height: 30px; border-radius: 50%; background: var(--accent);
+      color: #fff; font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; justify-content: center;
+    }
+    .kbd {
+      font-family: inherit; font-size: 0.85em; background: #f6f8fa; border: 1px solid #c9d1d9;
+      border-bottom-width: 2px; padding: 1px 6px; border-radius: 5px;
+    }
+    .small { font-size: 0.92rem; }
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 20px 0 10px; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0; }
+    @media (max-width: 760px) { .compare { grid-template-columns: 1fr; } }
+    .compare .box { border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .compare .box h4 { margin: 0 0 8px; }
+    .compare .good { border-color: #2da44e; background: #f6ffed; }
+    .compare .bad { border-color: #cf222e; background: #fff8f7; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>GitHub 실무 가이드</h1>
+      <p>처음 배우는 사람도 "큰 흐름"을 잡고, 실무에서 바로 통하는 방식으로 Git/GitHub를 쓸 수 있도록 정리한 안내서입니다. 설치부터 협업(PR, 리뷰, 충돌 해결)까지 한 번에 이해하는 것을 목표로 합니다.</p>
+      <div class="pill-row">
+        <span class="pill">큰 흐름 이해</span>
+        <span class="pill">구조/용어 정리</span>
+        <span class="pill">자주 쓰는 명령어</span>
+        <span class="pill">실무자 팁</span>
+        <span class="pill">따라하는 실습 연결</span>
+      </div>
+    </header>
+    <nav class="toc">
+      <h2>목차</h2>
+      <ul>
+        <li><a href="#big-picture">1. 한눈에 보는 큰 흐름</a></li>
+        <li><a href="#structure">2. Git/GitHub 구조와 핵심 용어</a></li>
+        <li><a href="#commands">3. 자주 쓰는 명령어 모음</a></li>
+        <li><a href="#branch-pr">4. 브랜치 → PR → 머지 흐름</a></li>
+        <li><a href="#collab">5. 실무 협업 방식 (3인 기준)</a></li>
+        <li><a href="#tips">6. 실무자급으로 쓰는 팁</a></li>
+        <li><a href="#trouble">7. 자주 하는 실수와 해결</a></li>
+        <li><a href="#next">8. 다음에 배우면 좋은 것</a></li>
+        <li><a href="#practice">9. 실습으로 바로 따라하기</a></li>
+      </ul>
+    </nav>
+
+    <!-- 1. BIG PICTURE -->
+    <section class="card" id="big-picture">
+      <h2><span class="num">1</span>한눈에 보는 큰 흐름</h2>
+      <p>Git을 어렵게 느끼는 이유는 명령어부터 외우기 때문입니다. 먼저 <strong>"파일이 어디를 거쳐 이동하는지"</strong>만 이해하면 나머지는 자연스럽게 따라옵니다.</p>
+
+      <div class="note blue">
+        <strong>핵심 한 줄 요약</strong>
+        내 컴퓨터에서 작업하고(Working) → 저장 후보로 고르고(Staging) → 내 기록으로 확정하고(Local Repo) → GitHub에 공유한다(Remote Repo).
+      </div>
+
+      <div class="flow">
+        <div class="flow-box fb-work">
+          <div class="icon">📝</div>
+          <div class="label">작업 공간</div>
+          <div class="desc">Working Directory<br/>내가 파일을 만들고 수정하는 곳</div>
+        </div>
+        <div class="flow-arrow">
+          <span class="cmd">git add</span>
+          <span class="arrow">→</span>
+          <span class="desc">올릴 것 선택</span>
+        </div>
+        <div class="flow-box fb-stage">
+          <div class="icon">📦</div>
+          <div class="label">스테이징</div>
+          <div class="desc">Staging Area<br/>"이번에 저장할 변경"을 모아두는 곳</div>
+        </div>
+        <div class="flow-arrow">
+          <span class="cmd">git commit</span>
+          <span class="arrow">→</span>
+          <span class="desc">내 기록 확정</span>
+        </div>
+        <div class="flow-box fb-local">
+          <div class="icon">🗂️</div>
+          <div class="label">로컬 저장소</div>
+          <div class="desc">Local Repository<br/>내 컴퓨터 안의 Git 기록(.git)</div>
+        </div>
+        <div class="flow-arrow">
+          <span class="cmd">git push</span>
+          <span class="arrow">→</span>
+          <span class="cmd">git pull</span>
+          <span class="desc">공유/받기</span>
+        </div>
+        <div class="flow-box fb-remote">
+          <div class="icon">☁️</div>
+          <div class="label">원격 저장소</div>
+          <div class="desc">Remote (GitHub)<br/>팀과 공유하는 온라인 저장소</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:18px;">
+        <div class="mini">
+          <span class="tag blue">Git</span>
+          <h4>내 컴퓨터의 버전 관리 도구</h4>
+          <p>파일의 변경 이력을 "스냅샷(커밋)"으로 기록합니다. 인터넷이 없어도 내 컴퓨터에서 커밋/브랜치/되돌리기가 가능합니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag green">GitHub</span>
+          <h4>Git 저장소를 올려두는 협업 플랫폼</h4>
+          <p>원격 저장소 호스팅 + 협업 기능(PR, 이슈, 리뷰, Actions, 권한 관리)을 제공합니다. Git이 "도구", GitHub가 "공유/협업 공간"입니다.</p>
+        </div>
+      </div>
+
+      <h3>실무에서 매일 반복되는 기본 루틴</h3>
+      <pre><code>git pull                      # 1) 최신 코드 받기
+git switch -c feature/my-task # 2) 내 작업 브랜치 만들기
+# ... 코드 수정 ...
+git status                    # 3) 뭐가 바뀌었는지 확인
+git add .                     # 4) 저장할 변경 고르기
+git commit -m "메시지"        # 5) 내 기록으로 확정
+git push -u origin feature/my-task  # 6) GitHub에 올리기
+# 7) GitHub에서 Pull Request(PR) 생성 → 리뷰 → 병합</code></pre>
+      <p class="muted small">이 루틴 하나만 몸에 익으면, 개인 작업이든 팀 협업이든 대부분의 상황에 대응할 수 있습니다.</p>
+    </section>
+    <!-- 2. STRUCTURE -->
+    <section class="card" id="structure">
+      <h2><span class="num">2</span>Git/GitHub 구조와 핵심 용어</h2>
+      <p>용어가 헷갈리면 명령어도 헷갈립니다. 아래 표를 "지도"처럼 참고하세요.</p>
+
+      <div class="grid grid-3">
+        <div class="mini">
+          <span class="tag purple">Repository (저장소)</span>
+          <h4>프로젝트 상자</h4>
+          <p>코드 + 변경 이력 + 설정이 들어있는 공간. 내 PC에 있으면 <strong>local</strong>, GitHub에 있으면 <strong>remote(origin)</strong>.</p>
+        </div>
+        <div class="mini">
+          <span class="tag blue">Commit (커밋)</span>
+          <h4>저장 지점(스냅샷)</h4>
+          <p>"이 시점의 상태"를 기록한 것. 메시지로 무엇을 왜 바꿨는지 남깁니다. 언제든 이 지점으로 돌아갈 수 있습니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag green">Branch (브랜치)</span>
+          <h4>독립 작업 줄기</h4>
+          <p>main을 건드리지 않고 새 기능/수정을 따로 진행하는 평행선. 작업이 끝나면 main에 합칩니다(merge).</p>
+        </div>
+        <div class="mini">
+          <span class="tag orange">origin / upstream</span>
+          <h4>원격 저장소 별명</h4>
+          <p><code>origin</code>은 보통 내가 push/pull하는 기본 원격 저장소. 포크한 경우 원본은 <code>upstream</code>이라 부르기도 합니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag blue">HEAD</span>
+          <h4>지금 내가 서 있는 위치</h4>
+          <p>현재 체크아웃된 브랜치/커밋을 가리키는 포인터. "내가 지금 어디서 작업 중인지"를 뜻합니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag green">.gitignore</span>
+          <h4>Git이 무시할 파일 목록</h4>
+          <p>빌드 결과물, 로그, 비밀키(.env), IDE 설정처럼 올리면 안 되거나 올릴 필요 없는 파일을 제외합니다.</p>
+        </div>
+      </div>
+
+      <h3>GitHub에서 추가로 알아야 할 협업 용어</h3>
+      <table class="cmd-table">
+        <tr><th>용어</th><th>뜻</th><th>실무에서 하는 말</th></tr>
+        <tr><td><strong>Issue (이슈)</strong></td><td>할 일/버그/요청을 기록하는 티켓</td><td>"이거 이슈로 등록해둘게요"</td></tr>
+        <tr><td><strong>Pull Request (PR)</strong></td><td>내 브랜치 변경을 main에 합쳐달라는 요청</td><td>"PR 올렸어요, 리뷰 부탁해요"</td></tr>
+        <tr><td><strong>Code Review</strong></td><td>동료가 PR의 코드를 확인하고 의견을 남기는 과정</td><td>"코멘트 확인하고 반영해주세요"</td></tr>
+        <tr><td><strong>Merge</strong></td><td>브랜치 변경을 다른 브랜치에 합치기</td><td>"리뷰 끝났으니 머지할게요"</td></tr>
+        <tr><td><strong>Conflict (충돌)</strong></td><td>같은 부분을 서로 다르게 고쳐서 자동 합치기가 안 되는 상태</td><td>"충돌 났으니 제가 해결할게요"</td></tr>
+        <tr><td><strong>Fork</strong></td><td>남의 저장소를 내 계정으로 복사</td><td>오픈소스 기여 시 주로 사용</td></tr>
+        <tr><td><strong>Clone</strong></td><td>원격 저장소를 내 컴퓨터로 복제</td><td>"레포 클론해서 세팅할게요"</td></tr>
+        <tr><td><strong>README.md</strong></td><td>프로젝트 설명서(첫 화면에 보임)</td><td>설치/실행/사용법을 적어둠</td></tr>
+        <tr><td><strong>Actions (CI)</strong></td><td>푸시/PR 시 자동으로 테스트·빌드를 돌리는 자동화</td><td>"CI 깨졌어요, 테스트 확인해주세요"</td></tr>
+      </table>
+
+      <div class="note orange">
+        <strong>헷갈리기 쉬운 것: Fork vs Clone</strong>
+        <code>clone</code>은 "내 컴퓨터로 복사"(위치 이동), <code>fork</code>는 "GitHub 내 내 계정으로 복사"(소유/권한 관점)입니다. 회사 팀 프로젝트는 보통 fork 없이 같은 저장소를 clone해서 브랜치로 협업합니다.
+      </div>
+    </section>
+    <!-- 3. COMMANDS -->
+    <section class="card" id="commands">
+      <h2><span class="num">3</span>자주 쓰는 명령어 모음</h2>
+      <p>명령어를 "상황별"로 묶어서 익히면 훨씬 쉽습니다. 아래는 실무에서 정말 자주 쓰는 것들입니다.</p>
+
+      <h3>A. 처음 한 번 (설치/설정/시작)</h3>
+      <table class="cmd-table">
+        <tr><th>명령어</th><th>언제 쓰나</th></tr>
+        <tr><td><code>git --version</code></td><td>Git 설치 확인</td></tr>
+        <tr><td><code>git config --global user.name "이름"</code></td><td>커밋에 찍힐 이름 설정 (최초 1회)</td></tr>
+        <tr><td><code>git config --global user.email "메일"</code></td><td>커밋에 찍힐 이메일 설정 (GitHub 이메일과 맞추기)</td></tr>
+        <tr><td><code>git init</code></td><td>현재 폴더를 Git 저장소로 만들기 (새 프로젝트 시작)</td></tr>
+        <tr><td><code>git clone &lt;URL&gt;</code></td><td>GitHub에 있는 저장소를 내 컴퓨터로 복제</td></tr>
+        <tr><td><code>git remote -v</code></td><td>연결된 원격 저장소(origin) 확인</td></tr>
+        <tr><td><code>git remote add origin &lt;URL&gt;</code></td><td>로컬 저장소를 GitHub 원격 저장소와 연결</td></tr>
+      </table>
+      <pre><code># 최초 설정 예시 (한 번만)
+git config --global user.name "Hong Gildong"
+git config --global user.email "hong@example.com"
+git config --global init.defaultBranch main</code></pre>
+
+      <h3>B. 매일 쓰는 기본 (상태 확인 → add → commit)</h3>
+      <table class="cmd-table">
+        <tr><th>명령어</th><th>언제 쓰나</th></tr>
+        <tr><td><code>git status</code></td><td><strong>가장 자주 씀.</strong> 무엇이 바뀌었는지/스테이징됐는지 확인</td></tr>
+        <tr><td><code>git diff</code></td><td>변경 내용을 줄 단위로 확인 (커밋 전에 습관적으로)</td></tr>
+        <tr><td><code>git add &lt;파일&gt;</code></td><td>특정 파일만 스테이징 (추천)</td></tr>
+        <tr><td><code>git add .</code></td><td>변경된 파일 전체 스테이징</td></tr>
+        <tr><td><code>git commit -m "메시지"</code></td><td>스테이징된 변경을 하나의 기록으로 확정</td></tr>
+        <tr><td><code>git log --oneline --graph --all</code></td><td>커밋 히스토리를 한눈에 보기 (브랜치 흐름 파악)</td></tr>
+      </table>
+      <div class="note green">
+        <strong>습관: "status → diff → add → status → commit"</strong>
+        커밋 전에 <code>git status</code>와 <code>git diff</code>를 확인하면 실수(엉뚱한 파일 포함, 디버그 코드 남김)를 크게 줄일 수 있습니다.
+      </div>
+
+      <h3>C. 브랜치 작업</h3>
+      <table class="cmd-table">
+        <tr><th>명령어</th><th>언제 쓰나</th></tr>
+        <tr><td><code>git branch</code></td><td>브랜치 목록 보기 (현재 브랜치에 * 표시)</td></tr>
+        <tr><td><code>git switch -c feature/login</code></td><td>새 브랜치를 만들고 바로 이동 (가장 많이 씀)</td></tr>
+        <tr><td><code>git switch main</code></td><td>기존 브랜치로 이동</td></tr>
+        <tr><td><code>git merge feature/login</code></td><td>현재 브랜치에 다른 브랜치를 합치기</td></tr>
+        <tr><td><code>git branch -d feature/login</code></td><td>다 쓴 브랜치 삭제 (병합 완료된 것만)</td></tr>
+      </table>
+      <p class="muted small">참고: 옛날 자료에는 <code>git checkout -b</code>가 많이 나오는데, 최신 Git에서는 <code>git switch -c</code>가 더 직관적입니다. 둘 다 동작합니다.</p>
+
+      <h3>D. 원격(GitHub)과 동기화</h3>
+      <table class="cmd-table">
+        <tr><th>명령어</th><th>언제 쓰나</th></tr>
+        <tr><td><code>git push -u origin &lt;브랜치&gt;</code></td><td>내 브랜치를 GitHub에 처음 올릴 때 (-u는 추적 연결)</td></tr>
+        <tr><td><code>git push</code></td><td>이후 같은 브랜치에서 변경 올리기</td></tr>
+        <tr><td><code>git pull</code></td><td>GitHub의 최신 변경을 가져와서 내 코드에 합치기</td></tr>
+        <tr><td><code>git fetch</code></td><td>원격 변경을 "가져오기만" 하고 합치지는 않음 (안전하게 확인용)</td></tr>
+        <tr><td><code>git pull --rebase</code></td><td>내 커밋을 최신 main 위에 깔끔하게 다시 얹기 (히스토리 정리)</td></tr>
+      </table>
+
+      <h3>E. 되돌리기/임시 저장 (실무에서 꼭 필요)</h3>
+      <table class="cmd-table">
+        <tr><th>명령어</th><th>언제 쓰나</th></tr>
+        <tr><td><code>git restore &lt;파일&gt;</code></td><td>작업 중인 파일 변경을 마지막 커밋 상태로 되돌림 (아직 add 전)</td></tr>
+        <tr><td><code>git restore --staged &lt;파일&gt;</code></td><td>add한 것을 스테이징에서 내리기 (변경 내용은 유지)</td></tr>
+        <tr><td><code>git stash</code></td><td>하던 작업을 임시로 치워두기 (급히 브랜치 바꿔야 할 때)</td></tr>
+        <tr><td><code>git stash pop</code></td><td>치워둔 작업 다시 꺼내기</td></tr>
+        <tr><td><code>git revert &lt;커밋&gt;</code></td><td>특정 커밋을 "취소하는 새 커밋" 만들기 (협업에서 안전)</td></tr>
+        <tr><td><code>git reset --soft HEAD~1</code></td><td>방금 커밋을 취소하되 변경 내용은 스테이징에 남김 (메시지 고칠 때)</td></tr>
+      </table>
+      <div class="note red">
+        <strong>주의: <code>git reset --hard</code> / <code>git push --force</code></strong>
+        강제로 되돌리거나 덮어쓰는 명령은 작업을 날릴 수 있습니다. 팀 프로젝트에서는 특히 위험합니다. 대신 <code>revert</code>를 우선 고려하고, force push가 필요하면 <code>--force-with-lease</code>를 사용하세요.
+      </div>
+    </section>
+    <!-- 4. BRANCH PR FLOW -->
+    <section class="card" id="branch-pr">
+      <h2><span class="num">4</span>브랜치 → PR → 머지 흐름 (실무의 핵심)</h2>
+      <p>실무에서는 보통 <strong>main 브랜치에 직접 커밋하지 않습니다.</strong> main은 항상 "동작하는 안정된 버전"으로 유지하고, 모든 변경은 브랜치에서 만든 뒤 PR로 합칩니다.</p>
+
+      <div class="flow">
+        <div class="flow-box" style="border-color:#8250df; background:#faf5ff; min-width:150px;">
+          <div class="icon">🎫</div>
+          <div class="label">1. 이슈 확인</div>
+          <div class="desc">할 일/버그를 정리<br/>(누가 무엇을 할지)</div>
+        </div>
+        <div class="flow-arrow"><span class="arrow">→</span></div>
+        <div class="flow-box" style="border-color:#0969da; background:#f0f7ff; min-width:150px;">
+          <div class="icon">🌿</div>
+          <div class="label">2. 브랜치 생성</div>
+          <div class="desc"><code>switch -c</code><br/>main에서 분기</div>
+        </div>
+        <div class="flow-arrow"><span class="arrow">→</span></div>
+        <div class="flow-box" style="border-color:#9a6700; background:#fffdf0; min-width:150px;">
+          <div class="icon">💾</div>
+          <div class="label">3. 작업/커밋</div>
+          <div class="desc">작게 나눠 커밋<br/>의미 있는 단위로</div>
+        </div>
+        <div class="flow-arrow"><span class="arrow">→</span></div>
+        <div class="flow-box" style="border-color:#1a7f37; background:#f0fbf3; min-width:150px;">
+          <div class="icon">📤</div>
+          <div class="label">4. Push & PR</div>
+          <div class="desc">GitHub에 올리고<br/>병합 요청 생성</div>
+        </div>
+        <div class="flow-arrow"><span class="arrow">→</span></div>
+        <div class="flow-box" style="border-color:#cf222e; background:#fff8f7; min-width:150px;">
+          <div class="icon">👀</div>
+          <div class="label">5. 리뷰/머지</div>
+          <div class="desc">동료 리뷰 후<br/>main에 합치기</div>
+        </div>
+      </div>
+
+      <h3>왜 PR(Pull Request)을 쓰나?</h3>
+      <div class="grid grid-2">
+        <div class="mini">
+          <h4>✅ PR을 쓰면</h4>
+          <p>코드를 합치기 전에 동료가 확인할 수 있고, 변경 이유가 기록되며, 자동 테스트(CI)를 돌릴 수 있고, 문제가 있으면 머지 전에 잡을 수 있습니다.</p>
+        </div>
+        <div class="mini">
+          <h4>⚠️ main에 직접 push하면</h4>
+          <p>실수한 코드가 바로 반영되고, 누가 왜 바꿨는지 추적이 어렵고, 충돌/버그가 팀 전체에 즉시 영향을 줍니다.</p>
+        </div>
+      </div>
+
+      <h3>PR에 무엇을 적어야 하나? (실무 템플릿)</h3>
+      <pre><code>## 무엇을 변경했나
+- 로봇 속도 제한 파라미터 추가 (max_linear_vel)
+
+## 왜 변경했나
+- 안전 속도 초과 이슈(#12) 해결
+
+## 어떻게 테스트했나
+- turtlesim에서 /cmd_vel publish로 0.5 m/s 이상 명령 시 제한 확인
+
+## 리뷰 포인트
+- 기본값 0.22 m/s가 적절한지 확인 부탁</code></pre>
+
+      <h3>머지(Merge) 방식 3가지 (알아두기)</h3>
+      <table class="cmd-table">
+        <tr><th>방식</th><th>특징</th><th>언제 쓰나</th></tr>
+        <tr><td><strong>Merge commit</strong></td><td>브랜치 히스토리를 그대로 남기고 합침</td><td>히스토리 보존이 중요할 때 (기본)</td></tr>
+        <tr><td><strong>Squash and merge</strong></td><td>브랜치의 여러 커밋을 1개로 합쳐서 머지</td><td>작업 중 커밋이 지저분할 때, main을 깔끔하게 유지 (많이 씀)</td></tr>
+        <tr><td><strong>Rebase and merge</strong></td><td>커밋을 main 위에 일렬로 재배치</td><td>선형 히스토리를 선호할 때 (충돌 처리 주의)</td></tr>
+      </table>
+      <p class="muted small">초보 팀이라면 <strong>Squash and merge</strong>를 기본으로 두면 main 히스토리가 깔끔해서 이해하기 쉽습니다.</p>
+    </section>
+    <!-- 5. COLLABORATION -->
+    <section class="card" id="collab">
+      <h2><span class="num">5</span>실무 협업 방식 (3인 팀 기준)</h2>
+      <p>팀으로 일할 때 가장 중요한 것은 "명령어를 많이 아는 것"보다 <strong>규칙을 정하고 일관되게 지키는 것</strong>입니다.</p>
+
+      <h3>3명이 같은 저장소에서 협업하는 기본 구조</h3>
+      <div class="grid grid-3">
+        <div class="mini">
+          <span class="tag blue">A 담당</span>
+          <h4>기능/문서 담당</h4>
+          <p>브랜치: <code>feature/readme</code><br/>자기 담당 파일/폴더 중심으로 작업. PR 올려서 리뷰 요청.</p>
+        </div>
+        <div class="mini">
+          <span class="tag green">B 담당</span>
+          <h4>기능/코드 담당</h4>
+          <p>브랜치: <code>feature/safety-node</code><br/>독립 브랜치에서 개발. main 최신화를 자주 받아 충돌을 줄임.</p>
+        </div>
+        <div class="mini">
+          <span class="tag purple">C 담당</span>
+          <h4>설정/테스트 담당</h4>
+          <p>브랜치: <code>feature/launch-config</code><br/>리뷰어 역할도 겸하며 PR 확인 후 승인/머지.</p>
+        </div>
+      </div>
+
+      <h3>팀 규칙 예시 (이것만 정해도 실무 느낌이 난다)</h3>
+      <table class="cmd-table">
+        <tr><th>규칙</th><th>추천</th><th>이유</th></tr>
+        <tr><td>기본 브랜치</td><td><code>main</code>은 항상 실행 가능한 상태 유지, 직접 push 금지</td><td>안정성 확보</td></tr>
+        <tr><td>브랜치 이름</td><td><code>feature/...</code>, <code>fix/...</code>, <code>docs/...</code></td><td>목적이 바로 보임</td></tr>
+        <tr><td>커밋 메시지</td><td><code>feat: ...</code>, <code>fix: ...</code>, <code>docs: ...</code></td><td>히스토리 읽기 쉬움</td></tr>
+        <tr><td>PR 크기</td><td>작게, 하나의 목적만</td><td>리뷰가 쉬워지고 버그가 줄어듦</td></tr>
+        <tr><td>리뷰</td><td>최소 1명 승인 후 머지</td><td>실수 방지, 지식 공유</td></tr>
+        <tr><td>동기화</td><td>작업 시작 전 <code>git pull</code>, 오래된 브랜치는 main을 자주 합치기</td><td>충돌 최소화</td></tr>
+      </table>
+
+      <h3>커밋 메시지 규칙 (Conventional Commits 간단 버전)</h3>
+      <pre><code>feat: 속도 제한 기능 추가          # 새 기능
+fix: 정지 명령 타임아웃 버그 수정   # 버그 수정
+docs: README 실행 방법 추가        # 문서
+refactor: 제어 루프 함수 분리      # 동작은 같지만 코드 정리
+test: 속도 제한 테스트 추가        # 테스트
+chore: .gitignore에 build/ 추가    # 빌드/설정 잡일</code></pre>
+      <p class="muted small">형식: <code>타입: 한글/영어로 변경 내용 요약</code>. "뭐 했는지"가 한 줄로 보이게 쓰는 게 포인트입니다.</p>
+
+      <h3>브랜치 이름 예시</h3>
+      <pre><code>feature/velocity-limiter     # 새 기능
+fix/emergency-stop-bug       # 버그 수정
+docs/setup-guide             # 문서 작업
+refactor/cmd-vel-publisher   # 리팩터링</code></pre>
+
+      <h3>충돌(Conflict)은 왜 생기고 어떻게 하나?</h3>
+      <p>두 사람이 <strong>같은 파일의 같은 줄</strong>을 서로 다르게 수정한 뒤 합치려 하면 Git이 "어느 쪽이 맞는지 모르겠어"라고 멈춥니다. 이게 충돌입니다.</p>
+      <pre><code># 충돌이 났을 때 파일 안에 이렇게 표시됨
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+max_speed = 0.22   # 내 브랜치 내용
+=======
+max_speed = 0.25   # 합치려는 브랜치 내용
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/other
+
+# 해결 방법:
+# 1) 두 내용 중 맞는 것으로 직접 고치고 표시(<<< === >>>)를 지운다
+# 2) git add <파일>
+# 3) git commit  (머지 완료)</code></pre>
+      <div class="note green">
+        <strong>충돌을 줄이는 실무 습관</strong>
+        <ul class="check" style="margin:6px 0 0;">
+          <li>작업 전에 <code>git pull</code>로 최신 상태에서 시작</li>
+          <li>브랜치를 오래 끌지 말고 작게 자주 머지</li>
+          <li>같은 파일을 동시에 고르지 않게 역할/파일을 나누기</li>
+          <li>큰 리팩터링과 기능 추가를 한 PR에 섞지 않기</li>
+        </ul>
+      </div>
+    </section>
+    <!-- 6. TIPS -->
+    <section class="card" id="tips">
+      <h2><span class="num">6</span>실무자급으로 쓰는 팁</h2>
+      <p>"설치해서 push/pull 할 줄 아는 단계"에서 "팀에서 믿고 맡길 수 있는 단계"로 가려면 아래 습관이 중요합니다.</p>
+
+      <div class="grid grid-2">
+        <div class="mini">
+          <span class="tag green">습관 1</span>
+          <h4>커밋은 "작고 의미 있게"</h4>
+          <p>한 커밋에 한 가지 목적만. "로그인 UI 추가"와 "버그 3개 수정"을 섞지 마세요. 나중에 되돌리기/리뷰가 쉬워집니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag green">습관 2</span>
+          <h4>push 전에 스스로 리뷰</h4>
+          <p><code>git diff</code> / <code>git status</code>로 확인. 디버그용 print, 주석 처리한 코드, 비밀키가 들어갔는지 점검합니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag green">습관 3</span>
+          <h4>main은 항상 건강하게</h4>
+          <p>main에 직접 작업하지 말고 브랜치에서 작업. main은 "누가 받아도 돌아가는 상태"를 유지합니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag green">습관 4</span>
+          <h4>PR은 작고 설명 있게</h4>
+          <p>변경이 크면 리뷰가 안 됩니다. 무엇/왜/어떻게 테스트했는지를 적으면 리뷰 속도와 품질이 올라갑니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag blue">습관 5</span>
+          <h4>.gitignore를 초반에 세팅</h4>
+          <p>빌드 산출물(<code>build/</code>, <code>install/</code>, <code>log/</code>), 비밀정보(<code>.env</code>), OS/IDE 파일(<code>.DS_Store</code>, <code>.vscode/</code>)은 처음부터 제외.</p>
+        </div>
+        <div class="mini">
+          <span class="tag blue">습관 6</span>
+          <h4>비밀은 절대 커밋하지 않기</h4>
+          <p>API 키, 토큰, 비밀번호, 개인정보는 Git에 올리면 안 됩니다. 한번 올라가면 히스토리에 남습니다. <code>.env</code> + <code>.gitignore</code>를 기본으로.</p>
+        </div>
+        <div class="mini">
+          <span class="tag purple">습관 7</span>
+          <h4>pull 자주, 작업은 짧게</h4>
+          <p>오래 혼자 작업하면 나중에 충돌이 커집니다. 하루 시작할 때 pull, 기능은 작게 쪼개서 자주 합치기.</p>
+        </div>
+        <div class="mini">
+          <span class="tag purple">습관 8</span>
+          <h4>README를 살아있는 문서로</h4>
+          <p>실행 방법, 의존성, 환경 설정, 자주 나는 문제를 README에 적어두면 팀원 온보딩이 빨라집니다.</p>
+        </div>
+      </div>
+
+      <h3>실무자가 자주 쓰는 "한 단계 위" 명령어</h3>
+      <table class="cmd-table">
+        <tr><th>명령어</th><th>이게 왜 유용한가</th></tr>
+        <tr><td><code>git blame &lt;파일&gt;</code></td><td>이 줄을 누가/언제/왜 바꿨는지 추적 (원인 파악에 최고)</td></tr>
+        <tr><td><code>git log -p &lt;파일&gt;</code></td><td>특정 파일의 변경 히스토리를 내용과 함께 보기</td></tr>
+        <tr><td><code>git stash -u</code></td><td>추적 안 되는 새 파일까지 포함해서 임시 저장</td></tr>
+        <tr><td><code>git reflog</code></td><td>HEAD 이동 기록. 실수로 날린 커밋을 찾을 때 구명줄</td></tr>
+        <tr><td><code>git cherry-pick &lt;커밋&gt;</code></td><td>다른 브랜치의 특정 커밋 하나만 가져오기</td></tr>
+        <tr><td><code>git rebase -i HEAD~3</code></td><td>최근 커밋 정리(메시지 수정/합치기). push 전 로컬 정리에 유용</td></tr>
+        <tr><td><code>git tag v1.0.0</code></td><td>릴리스/배포 시점에 버전 표시</td></tr>
+      </table>
+
+      <h3>좋은 커밋 vs 나쁜 커밋</h3>
+      <div class="compare">
+        <div class="box bad">
+          <h4>❌ 나쁜 예</h4>
+          <pre><code>git commit -m "수정"
+git commit -m "asdf"
+git commit -m "여러가지 고침"</code></pre>
+          <p class="muted small">무엇을 왜 바꿨는지 알 수 없음. 나중에 추적 불가.</p>
+        </div>
+        <div class="box good">
+          <h4>✅ 좋은 예</h4>
+          <pre><code>git commit -m "fix: 속도 제한 값이 음수일 때 예외 처리"
+git commit -m "feat: cmd_vel 타임아웃 안전 정지 추가"
+git commit -m "docs: ROS2 실행 방법 README에 추가"</code></pre>
+          <p class="muted small">목적이 명확하고 검색/리뷰/되돌리기가 쉬움.</p>
+        </div>
+      </div>
+
+      <div class="note blue">
+        <strong>PR 크기 감각</strong>
+        리뷰어가 10~15분 안에 읽을 수 있는 크기가 좋습니다. 파일 수십 개, 수천 줄짜리 PR은 리뷰가 느려지고 버그가 숨어들기 쉽습니다. "기능 하나 = PR 하나"를 목표로 하세요.
+      </div>
+    </section>
+    <!-- 7. TROUBLESHOOTING -->
+    <section class="card" id="trouble">
+      <h2><span class="num">7</span>자주 하는 실수와 해결</h2>
+
+      <table class="cmd-table">
+        <tr><th>상황</th><th>원인</th><th>해결</th></tr>
+        <tr>
+          <td><code>push</code>가 거절됨<br/><span class="muted small">(rejected / non-fast-forward)</span></td>
+          <td>GitHub에 내가 없는 새 커밋이 있음</td>
+          <td><code>git pull</code> (또는 <code>git pull --rebase</code>) 후 다시 <code>git push</code></td>
+        </tr>
+        <tr>
+          <td>커밋 메시지를 잘못 씀</td>
+          <td>방금 커밋한 메시지 오타</td>
+          <td>아직 push 전이면 <code>git commit --amend -m "새 메시지"</code></td>
+        </tr>
+        <tr>
+          <td>엉뚱한 파일까지 <code>add</code>함</td>
+          <td><code>git add .</code>로 전부 올림</td>
+          <td><code>git restore --staged &lt;파일&gt;</code>로 스테이징에서 내리기 (내용은 유지)</td>
+        </tr>
+        <tr>
+          <td>비밀키(<code>.env</code>)를 커밋함</td>
+          <td>.gitignore 설정 전 커밋</td>
+          <td>즉시 키를 폐기/재발급. 히스토리 제거가 필요하면 팀에 알리고 <code>git rm --cached .env</code> 후 .gitignore 추가. (이미 push했으면 키가 노출된 것으로 간주)</td>
+        </tr>
+        <tr>
+          <td>다른 브랜치로 가야 하는데 작업 중</td>
+          <td>커밋하기엔 애매한 변경이 있음</td>
+          <td><code>git stash</code> → 브랜치 이동 → 돌아와서 <code>git stash pop</code></td>
+        </tr>
+        <tr>
+          <td>merge 충돌이 남</td>
+          <td>같은 부분을 다르게 수정</td>
+          <td>충돌 파일 열어 <code>&lt;&lt;&lt;</code> 표시 정리 → <code>git add</code> → <code>git commit</code></td>
+        </tr>
+        <tr>
+          <td><code>fatal: not a git repository</code></td>
+          <td>Git 저장소가 아닌 폴더에서 명령 실행</td>
+          <td>프로젝트 루트로 이동하거나 <code>git init</code></td>
+        </tr>
+        <tr>
+          <td>인증 실패 (push/pull 안 됨)</td>
+          <td>비밀번호 인증 종료됨 (GitHub는 토큰/SSH 필요)</td>
+          <td>HTTPS면 Personal Access Token(PAT) 사용, 또는 SSH 키 등록. 아래 "인증 설정" 참고</td>
+        </tr>
+        <tr>
+          <td>작업을 실수로 날림</td>
+          <td><code>reset --hard</code> 등</td>
+          <td><code>git reflog</code>로 이전 HEAD 위치를 찾아 복구 시도</td>
+        </tr>
+      </table>
+
+      <h3>인증 설정 (처음 GitHub 연결할 때 꼭 필요)</h3>
+      <div class="two-col">
+        <div class="mini">
+          <span class="tag blue">방법 A: HTTPS + 토큰 (쉬움)</span>
+          <h4>Personal Access Token (PAT)</h4>
+          <p>GitHub &gt; Settings &gt; Developer settings &gt; Personal access tokens에서 토큰 생성. push할 때 비밀번호 대신 토큰을 입력합니다. 처음엔 이 방식이 가장 쉽습니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag green">방법 B: SSH 키 (편함, 추천)</span>
+          <h4>한 번 등록하면 비밀번호 입력 없음</h4>
+          <p><code>ssh-keygen -t ed25519 -C "메일"</code>로 키 생성 → 공개키(<code>~/.ssh/id_ed25519.pub</code>)를 GitHub에 등록 → remote를 SSH URL로 사용.</p>
+        </div>
+      </div>
+      <pre><code># SSH 키 생성 (예시)
+ssh-keygen -t ed25519 -C "hong@example.com"
+# 생성된 공개키 확인 후 GitHub &gt; Settings &gt; SSH and GPG keys에 등록
+cat ~/.ssh/id_ed25519.pub
+
+# SSH remote로 연결 확인
+ssh -T git@github.com</code></pre>
+    </section>
+    <!-- 8. NEXT -->
+    <section class="card" id="next">
+      <h2><span class="num">8</span>다음에 배우면 좋은 것 (실무자로 성장하는 로드맵)</h2>
+      <p>지금 배운 것(add/commit/branch/push/pull/PR)만으로도 팀 협업의 80%를 할 수 있습니다. 아래는 익숙해진 뒤 하나씩 추가하면 좋은 것들입니다.</p>
+
+      <div class="grid grid-2">
+        <div class="mini">
+          <span class="tag blue">협업 품질</span>
+          <h4>PR 템플릿 / Issue 템플릿</h4>
+          <p><code>.github/pull_request_template.md</code>를 만들어두면 PR 작성 형식이 통일됩니다. 이슈도 버그/기능요청 템플릿을 만들 수 있습니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag blue">브랜치 보호</span>
+          <h4>Protected Branch</h4>
+          <p>GitHub 설정에서 <code>main</code>에 직접 push 금지, PR 리뷰 필수, CI 통과 필수 같은 규칙을 걸 수 있습니다. 실무 팀의 기본 설정입니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag green">자동화</span>
+          <h4>GitHub Actions (CI/CD)</h4>
+          <p>PR이 올라오면 자동으로 테스트/빌드/린트를 실행. "내 컴퓨터에서는 되는데?" 문제를 줄여줍니다. ROS2라면 colcon build/test를 자동화할 수 있습니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag green">릴리스</span>
+          <h4>Tag & Release</h4>
+          <p><code>git tag v1.0.0</code>으로 배포 버전을 표시하고, GitHub Release로 릴리스 노트를 남깁니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag purple">도구</span>
+          <h4>GitHub CLI (<code>gh</code>)</h4>
+          <p>터미널에서 PR 생성/리뷰/이슈 확인을 할 수 있습니다. <code>gh pr create</code>, <code>gh pr checkout</code> 등이 편리합니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag purple">히스토리 관리</span>
+          <h4>rebase 이해하기</h4>
+          <p><code>merge</code>는 히스토리를 보존하고, <code>rebase</code>는 내 커밋을 최신 기반 위로 재배치합니다. 팀 규칙에 따라 선택합니다. (공유된 브랜치에서 무리한 rebase는 주의)</p>
+        </div>
+        <div class="mini">
+          <span class="tag orange">코드 리뷰 문화</span>
+          <h4>좋은 리뷰 남기기</h4>
+          <p>"왜?"를 설명하고, 대안을 제안하고, 작은 칭찬도 남기기. 리뷰는 틀린 사람 찾기가 아니라 품질을 함께 올리는 과정입니다.</p>
+        </div>
+        <div class="mini">
+          <span class="tag orange">프로젝트 관리</span>
+          <h4>Issues / Projects / Milestones</h4>
+          <p>할 일을 이슈로 쪼개고, 라벨/담당자/마일스톤으로 관리합니다. "누가 무엇을 언제까지"가 보이면 협업이 편해집니다.</p>
+        </div>
+      </div>
+
+      <div class="note blue" style="margin-top:18px;">
+        <strong>추천 학습 순서</strong>
+        지금 배운 기본기 → (1) 브랜치/PR 협업 반복 숙달 → (2) 충돌 해결 직접 해보기 → (3) .gitignore/README/PR 템플릿 정리 → (4) GitHub Actions로 간단한 CI 붙이기 → (5) rebase/cherry-pick 등 고급 명령어
+      </div>
+    </section>
+
+    <!-- 9. PRACTICE LINKS -->
+    <section class="card" id="practice">
+      <h2><span class="num">9</span>실습으로 바로 따라하기</h2>
+      <p>개념은 읽는 것보다 손으로 한 번 해보는 게 훨씬 빠릅니다. 아래 실습 파일을 순서대로 따라 해보세요.</p>
+
+      <div class="grid grid-2">
+        <div class="mini" style="border-color:#0969da; background:#f7fbff;">
+          <span class="tag blue">실습 1 (개인)</span>
+          <h4><a href="github_practice.html" style="color:var(--accent); text-decoration:none;">실전 따라하기 워크북</a></h4>
+          <p>설치 확인부터 add/commit, 브랜치, merge, 충돌 해결, GitHub 원격 연결(push/pull), PR 만들기까지 <strong>혼자서 전 과정을 따라하는</strong> 단계별 실습입니다.</p>
+          <p style="margin-top:8px;"><a href="github_practice.html" style="color:var(--accent); font-weight:700;">실습 열기 →</a></p>
+        </div>
+        <div class="mini" style="border-color:#1a7f37; background:#f6fff8;">
+          <span class="tag green">실습 2 (팀/3인)</span>
+          <h4><a href="github_ros2_team_project.html" style="color:var(--green); text-decoration:none;">ROS2 로봇 제어 패키지 3인 협업 프로젝트</a></h4>
+          <p>3명이 역할을 나눠 ROS2 로봇 제어 패키지를 함께 만드는 시나리오. 브랜치 전략, PR 리뷰, 충돌 해결, 이슈 관리까지 <strong>실무 협업 흐름을 그대로</strong> 연습합니다.</p>
+          <p style="margin-top:8px;"><a href="github_ros2_team_project.html" style="color:var(--green); font-weight:700;">프로젝트 열기 →</a></p>
+        </div>
+      </div>
+
+      <div class="note orange" style="margin-top:16px;">
+        <strong>추천 진행 순서</strong>
+        이 문서(개념) 읽기 → <strong>실습 1</strong>로 손에 익히기 → <strong>실습 2</strong>로 3인 협업을 실제처럼 진행하기. 실습 2는 혼자서도 역할 A/B/C를 번갈아 해보며 연습할 수 있습니다.
+      </div>
+    </section>
+
+    <footer>
+      <p>GitHub 실무 가이드 · 실습 파일: <a href="github_practice.html">github_practice.html</a> · <a href="github_ros2_team_project.html">github_ros2_team_project.html</a></p>
+      <p class="muted">이 문서는 학습용으로 제작되었습니다. 명령어는 Git 2.x 기준이며, 환경에 따라 일부 옵션이 다를 수 있습니다.</p>
+    </footer>
+  </div>
+</body>
+</html>

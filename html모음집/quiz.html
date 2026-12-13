@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ubuntu × ROS 2 퀴즈</title>
+<style>
+  :root{
+    --bg:#f5f6fa; --surface:#ffffff; --surface-2:#eef1f8; --text:#191c26; --muted:#5b6172;
+    --border:#e1e5ef; --accent:#4f46e5; --accent-2:#0ea5e9; --accent-soft:#eef0ff;
+    --ok:#0f9d58; --ok-soft:#e7f7ee; --bad:#dc2626; --bad-soft:#fdecec; --warn:#b45309;
+    --shadow:0 1px 2px rgba(16,24,40,.06), 0 12px 32px rgba(16,24,40,.08);
+    --radius:16px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0e1016; --surface:#161923; --surface-2:#1d2130; --text:#e8eaf2; --muted:#9aa1b5;
+    --border:#2a2f42; --accent:#8b8cf8; --accent-2:#38bdf8; --accent-soft:#222543;
+    --ok:#34d399; --ok-soft:#123128; --bad:#f87171; --bad-soft:#3a1a1e; --warn:#fbbf24;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 40px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box}
+  html{color-scheme:light}
+  html[data-theme="dark"]{color-scheme:dark}
+  body{
+    margin:0; background:var(--bg); color:var(--text); min-height:100vh;
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration:none}
+  code,.mono{font-family:"JetBrains Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  button{font:inherit; cursor:pointer}
+  .topbar{
+    position:sticky; top:0; z-index:50; display:flex; align-items:center; gap:12px;
+    padding:10px 22px; background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:blur(12px); border-bottom:1px solid var(--border);
+  }
+  .brand{display:flex; align-items:center; gap:9px; font-weight:800; color:var(--text)}
+  .brand .logo{
+    width:30px; height:30px; border-radius:9px; display:grid; place-items:center; color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2)); font-size:15px;
+  }
+  .brand small{font-weight:600; color:var(--muted); font-size:12px}
+  .spacer{flex:1}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    padding:9px 15px; border-radius:10px; border:1px solid var(--border);
+    background:var(--surface); color:var(--text); font-size:13.5px; font-weight:700;
+    transition:transform .12s ease, background .12s ease, border-color .12s ease, color .12s ease;
+  }
+  .btn:hover{border-color:var(--accent); color:var(--accent); transform:translateY(-1px)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.primary:hover{background:color-mix(in srgb,var(--accent) 86%, #000); color:#fff}
+  .btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+  .btn.block{width:100%; padding:13px; font-size:15px; border-radius:12px}
+  .btn.icon-btn{width:36px; height:36px; padding:0; font-size:15px}
+  .btn.ghost{background:transparent}
+  .btn.small-btn{padding:6px 11px; font-size:12.5px; font-weight:600}
+  .wrap{max-width:900px; margin:0 auto; padding:24px 20px 80px}
+  .screen[hidden]{display:none !important}
+  .hero{
+    position:relative; overflow:hidden; border-radius:20px; padding:30px 32px; color:#fff;
+    background:linear-gradient(120deg,#4338ca 0%,#4f46e5 42%,#0284c7 100%);
+    box-shadow:var(--shadow); margin-bottom:20px;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0; opacity:.18; pointer-events:none;
+    background-image:radial-gradient(circle at 1px 1px, #fff 1px, transparent 0);
+    background-size:22px 22px;
+  }
+  .hero > *{position:relative; z-index:1}
+  .eyebrow{font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-weight:800; opacity:.8; margin:0 0 8px}
+  .hero h1{margin:0 0 10px; font-size:clamp(23px,3vw,31px); line-height:1.28; letter-spacing:-.02em}
+  .hero p{margin:0; max-width:680px; opacity:.93; font-size:14px}
+  .panel,.card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:22px;
+  }
+  .panel h2{margin:0; font-size:18px; letter-spacing:-.01em}
+  .panel-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap}
+  .cats{display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:8px; margin-bottom:18px}
+  .cat{
+    position:relative;
+    display:flex; align-items:center; gap:8px; padding:9px 11px; border:1px solid var(--border);
+    border-radius:10px; background:var(--surface); cursor:pointer; font-size:13px; font-weight:600;
+    transition:all .12s ease; user-select:none;
+  }
+  .cat:hover{border-color:color-mix(in srgb,var(--c) 60%, var(--border))}
+  .cat:focus-within{outline:2px solid var(--c); outline-offset:2px}
+  .cat input{position:absolute; opacity:0; width:0; height:0}
+  .cat .dot{width:9px; height:9px; border-radius:50%; background:var(--c); flex:0 0 auto; opacity:.45}
+  .cat:has(input:checked){border-color:var(--c); background:color-mix(in srgb,var(--c) 10%, var(--surface)); color:var(--text)}
+  .cat:has(input:checked) .dot{opacity:1; box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%, transparent)}
+  .cat .cnt{font-size:10.5px; color:var(--muted); font-weight:600; margin-left:auto}
+  .cat-linux{--c:#6366f1}.cat-files{--c:#0ea5e9}.cat-sys{--c:#14b8a6}.cat-python{--c:#f59e0b}
+  .cat-ros{--c:#22c55e}.cat-build{--c:#a855f7}.cat-debug{--c:#ef4444}.cat-git{--c:#f97316}
+  .settings-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:18px; font-size:13.5px; font-weight:600}
+  select{
+    padding:8px 11px; border-radius:9px; border:1px solid var(--border); background:var(--surface);
+    color:var(--text); font:inherit; font-size:13.5px; font-weight:600;
+  }
+  .switch{display:inline-flex; align-items:center; gap:7px; margin-left:auto; font-weight:600; color:var(--muted); cursor:pointer}
+  .switch input{accent-color:var(--accent); width:16px; height:16px}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px}
+  .center{text-align:center}
+  .best{margin-top:14px; padding:12px 16px; border-radius:12px; background:var(--accent-soft); border:1px solid color-mix(in srgb,var(--accent) 25%, transparent); font-size:13px; font-weight:600; text-align:center}
+  .quizbar{margin-bottom:14px}
+  .progress{height:7px; background:var(--surface-2); border-radius:999px; overflow:hidden}
+  .progress > div{height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--accent-2)); border-radius:999px; transition:width .25s ease}
+  .qmeta{display:flex; align-items:center; gap:8px; margin-top:8px; font-size:12.5px; color:var(--muted); font-weight:600}
+  .qmeta .dot{opacity:.4}
+  #scoreLive{color:var(--accent)}
+  .chips{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:12px}
+  .chip{font-size:11px; font-weight:800; letter-spacing:.02em; padding:4px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+  .chip.cat{background:color-mix(in srgb,var(--c) 13%, transparent); color:var(--c)}
+  .chip.ghost{background:var(--surface-2); color:var(--muted)}
+  .card h2#qText{margin:0 0 18px; font-size:clamp(18px,2.4vw,22px); line-height:1.45; letter-spacing:-.01em}
+  .choices{display:grid; gap:8px}
+  .choice{
+    display:flex; align-items:flex-start; gap:11px; width:100%; text-align:left;
+    padding:13px 14px; border-radius:11px; border:1px solid var(--border); background:var(--surface);
+    color:var(--text); font-size:14px; line-height:1.45; transition:all .12s ease;
+  }
+  .choice:hover:not(:disabled){border-color:var(--accent); background:var(--accent-soft); transform:translateX(2px)}
+  .choice .key{
+    flex:0 0 auto; width:22px; height:22px; border-radius:6px; display:grid; place-items:center;
+    background:var(--surface-2); color:var(--muted); font-size:11px; font-weight:800; margin-top:1px;
+  }
+  .choice .ctext{flex:1; min-width:0; overflow-wrap:anywhere}
+  .choice code{font-size:13px}
+  .choice:disabled{cursor:default}
+  .choice.correct{border-color:var(--ok); background:var(--ok-soft)}
+  .choice.correct .key{background:var(--ok); color:#fff}
+  .choice.wrong{border-color:var(--bad); background:var(--bad-soft)}
+  .choice.wrong .key{background:var(--bad); color:#fff}
+  .typebox label{display:block; font-size:12.5px; font-weight:700; color:var(--muted); margin-bottom:7px}
+  .inputrow{display:flex; gap:8px}
+  .inputrow input{
+    flex:1; min-width:0; padding:12px 13px; border-radius:10px; border:1px solid var(--border);
+    background:var(--surface); color:var(--text); font-family:"JetBrains Mono","D2Coding",monospace;
+    font-size:14px; outline:none;
+  }
+  .inputrow input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .inputrow input:disabled{opacity:.7}
+  .feedback{margin-top:14px; padding:13px 15px; border-radius:11px; border:1px solid var(--border); background:var(--surface-2)}
+  .feedback.ok{border-color:color-mix(in srgb,var(--ok) 45%, transparent); background:var(--ok-soft)}
+  .feedback.bad{border-color:color-mix(in srgb,var(--bad) 45%, transparent); background:var(--bad-soft)}
+  .fb-title{margin:0 0 4px; font-weight:800; font-size:14px}
+  .feedback.ok .fb-title{color:var(--ok)}
+  .feedback.bad .fb-title{color:var(--bad)}
+  .fb-answer{margin:0 0 4px; font-size:13px; font-weight:600}
+  .fb-answer code{background:color-mix(in srgb,var(--text) 8%, transparent); padding:1px 6px; border-radius:5px; overflow-wrap:anywhere}
+  .fb-exp{margin:0; font-size:12.5px; color:var(--muted); line-height:1.5}
+  .hint{margin:12px 0 0; padding:10px 13px; border-radius:10px; border:1px dashed color-mix(in srgb,var(--warn) 50%, var(--border)); background:color-mix(in srgb,var(--warn) 8%, var(--surface)); font-size:12.5px; color:var(--text)}
+  .qactions{display:flex; align-items:center; gap:8px; margin-top:16px; flex-wrap:wrap}
+  .result{text-align:center; padding:30px 22px}
+  .result .eyebrow{color:var(--accent); opacity:1}
+  .score{font-size:64px; font-weight:900; letter-spacing:-.04em; line-height:1; color:var(--accent); margin:4px 0 6px}
+  .score small{font-size:26px; font-weight:800; margin-left:2px; color:var(--muted)}
+  .result h2{margin:0 0 6px; font-size:22px}
+  .result .muted{margin:0 0 18px}
+  .stats{display:flex; justify-content:center; gap:22px; flex-wrap:wrap; padding:14px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); margin-bottom:18px}
+  .stat{min-width:80px}
+  .stat b{display:block; font-size:18px}
+  .stat span{font-size:11.5px; color:var(--muted); font-weight:600}
+  .result-actions{display:flex; justify-content:center; gap:9px; flex-wrap:wrap}
+  .review-title{margin:30px 0 12px; font-size:18px}
+  .review-card{background:var(--surface); border:1px solid var(--border); border-radius:13px; padding:15px 17px; margin-bottom:9px}
+  .review-card .rq{margin:0 0 8px; font-weight:700; font-size:14px}
+  .review-card .ra{margin:0 0 6px; font-size:12.5px; color:var(--bad); font-weight:600; overflow-wrap:anywhere}
+  .review-card .rc{margin:0 0 6px; font-size:12.5px; font-weight:600; overflow-wrap:anywhere}
+  .review-card .rc code{background:var(--ok-soft); color:var(--ok); padding:2px 7px; border-radius:5px}
+  .review-card .re{margin:0; font-size:12px; color:var(--muted)}
+  #toast{
+    position:fixed; left:50%; bottom:28px; transform:translate(-50%,16px); z-index:100;
+    padding:9px 16px; border-radius:999px; background:var(--text); color:var(--bg);
+    font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:all .18s ease;
+    box-shadow:var(--shadow);
+  }
+  #toast.show{opacity:1; transform:translate(-50%,0)}
+  @media (max-width:640px){
+    .topbar{padding:9px 12px}
+    .brand small{display:none}
+    .wrap{padding:16px 12px 60px}
+    .hero{padding:24px 20px}
+    .panel,.card{padding:17px}
+    .cats{grid-template-columns:1fr 1fr}
+    .switch{margin-left:0}
+    .score{font-size:52px}
+    .inputrow{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="cheatsheet.html"><span class="logo">?</span> Ubuntu <small>× ROS 2 퀴즈</small></a>
+  <span class="spacer"></span>
+  <a class="btn ghost" href="cheatsheet.html">← 치트시트</a>
+  <button class="btn icon-btn" id="themeBtn" type="button" aria-label="테마 전환">☾</button>
+</header>
+
+<main class="wrap">
+  <section class="screen" id="screen-start">
+    <div class="hero">
+      <p class="eyebrow">Self Check</p>
+      <h1>배운 명령어, 손이 기억하나요?</h1>
+      <p>치트시트의 핵심 명령을 객관식과 직접 입력으로 확인합니다. 틀린 문제는 해설과 함께 다시 풀 수 있어요.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>테스트 설정</h2>
+        <span class="muted small" id="poolInfo"></span>
+      </div>
+      <div class="cats" id="catList"></div>
+      <div class="settings-row">
+        <label for="count">문제 수</label>
+        <select id="count">
+          <option value="10">10문제</option>
+          <option value="20" selected>20문제</option>
+          <option value="30">30문제</option>
+          <option value="0">전체</option>
+        </select>
+        <label class="switch"><input type="checkbox" id="shuffle" checked> 문제 섞기</label>
+      </div>
+      <button class="btn primary block" id="startBtn" type="button">테스트 시작</button>
+      <p class="muted small center" style="margin:10px 0 0">대소문자·따옴표·공백 차이는 정답으로 인정됩니다.</p>
+    </div>
+    <div class="best" id="bestBox" hidden></div>
+  </section>
+
+  <section class="screen" id="screen-quiz" hidden>
+    <div class="quizbar">
+      <div class="progress"><div id="progressFill"></div></div>
+      <div class="qmeta">
+        <span id="qCounter">1 / 20</span><span class="dot">·</span><span id="timer">00:00</span>
+        <span class="spacer"></span><span id="scoreLive">0 정답</span>
+      </div>
+    </div>
+    <article class="card">
+      <div class="chips"><span class="chip cat" id="qCat"></span><span class="chip ghost" id="qType"></span></div>
+      <h2 id="qText"></h2>
+      <div class="choices" id="mcBox"></div>
+      <form class="typebox" id="typeForm" hidden>
+        <label for="typeInput">명령어를 입력하세요</label>
+        <div class="inputrow">
+          <input id="typeInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: ros2 topic list -t">
+          <button class="btn primary" type="submit">확인</button>
+        </div>
+      </form>
+      <div class="feedback" id="feedback" aria-live="polite" hidden>
+        <p class="fb-title" id="fbTitle"></p>
+        <p class="fb-answer" id="fbAnswer"></p>
+        <p class="fb-exp" id="fbExp"></p>
+      </div>
+      <p class="hint" id="hintText" hidden></p>
+      <div class="qactions">
+        <button class="btn ghost small-btn" id="hintBtn" type="button">힌트</button>
+        <button class="btn ghost small-btn" id="giveUpBtn" type="button">정답 보기</button>
+        <span class="spacer"></span>
+        <button class="btn primary" id="nextBtn" type="button" hidden>다음 →</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="screen" id="screen-result" hidden>
+    <div class="card result">
+      <p class="eyebrow">Result</p>
+      <div class="score"><span id="scorePct">0</span><small>%</small></div>
+      <h2 id="resultTitle"></h2>
+      <p class="muted" id="resultMsg"></p>
+      <div class="stats" id="stats"></div>
+      <div class="result-actions">
+        <button class="btn primary" id="retryWrong" type="button">틀린 문제 다시 풀기</button>
+        <button class="btn ghost" id="retryAll" type="button">같은 조건으로 재도전</button>
+        <a class="btn ghost" href="cheatsheet.html">치트시트 복습</a>
+      </div>
+    </div>
+    <h2 class="review-title">오답 노트</h2>
+    <div id="review"></div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const BANK = [
+/* 리눅스 기초 */
+mc('linux','홈 디렉토리로 한 번에 이동하는 명령은?',['cd ~','cd /','cd ..','cd -'],0,'~는 홈 디렉토리입니다. cd만 입력해도 같은 효과입니다.','~ 기호가 무엇을 뜻하는지 떠올려 보세요.'),
+ty('linux','현재 작업 디렉토리의 절대 경로를 출력하세요.',['pwd'],'pwd는 Print Working Directory의 약자입니다.'),
+mc('linux','바로 직전에 있던 디렉토리로 돌아가는 명령은?',['cd -','cd ..','cd ~','cd /'],0,'cd -는 이전 디렉토리로, cd ..는 상위 디렉토리로 이동합니다.'),
+mc('linux','숨김 파일까지 포함해 상세 목록을 보려면?',['ls -al','ls -h','ls -R','ls -t'],0,'-a는 숨김 파일, -l은 상세 형식입니다.','a와 l을 조합하세요.'),
+mc('linux','실행 중인 명령을 중단(인터럽트)하는 단축키는?',['Ctrl + C','Ctrl + Z','Ctrl + D','Ctrl + L'],0,'Ctrl+C는 SIGINT를 보내 실행을 중단합니다. Ctrl+Z는 일시정지입니다.'),
+mc('linux','이전에 입력한 명령을 키워드로 역검색하는 단축키는?',['Ctrl + R','Ctrl + F','Ctrl + H','Ctrl + P'],0,'Ctrl+R 후 키워드를 입력하면 히스토리를 검색합니다.'),
+ty('linux','마지막으로 실행한 명령을 그대로 다시 실행하는 기호를 입력하세요.',['!!'],'!!는 직전 명령을 재실행합니다. sudo !!와 조합하면 자주 씁니다.'),
+mc('linux','방금 실행한 명령을 sudo로 다시 실행하려면?',['sudo !!','sudo !$','sudo !-1','sudo redo'],0,'!!가 직전 명령 전체를 가리키므로 sudo !!가 됩니다.'),
+mc('linux','명령의 표준 출력을 out.txt에 새로 저장(덮어쓰기)하는 표기법은?',['cmd > out.txt','cmd >> out.txt','cmd < out.txt','cmd | out.txt'],0,'>는 덮어쓰기, >>는 이어쓰기입니다.'),
+mc('linux','Ctrl+Z로 일시정지한 작업을 포그라운드로 다시 가져오는 명령은?',['fg','bg','jobs','resume'],0,'fg는 포그라운드, bg는 백그라운드에서 재개합니다.'),
+
+/* 파일·검색 */
+ty('files','하위 디렉토리까지 포함해 src/pkg 디렉토리를 한 번에 만드세요.',['mkdir -p src/pkg'],'-p는 중간 디렉토리가 없어도 만들고, 이미 있어도 오류를 내지 않습니다.'),
+ty('files','현재 디렉토리 아래에서 확장자가 .py인 파일을 모두 찾으세요.',['find . -name "*.py"'],'find . -name "*.py" 형태가 기본입니다.','find의 -name 옵션을 사용하세요.'),
+ty('files','현재 디렉토리에서 TODO라는 문자열을 파일명과 줄 번호까지 포함해 재귀 검색하세요.',['grep -rn "TODO" .'],'grep -rn은 재귀(-r) + 줄 번호(-n)입니다.'),
+mc('files','로그 파일에 새로 추가되는 내용을 실시간으로 따라가려면?',['tail -f log.txt','head -f log.txt','cat -f log.txt','less -f log.txt'],0,'tail -f는 파일 끝을 계속 감시합니다. Ctrl+C로 종료합니다.'),
+mc('files','디렉토리 전체를 backup/ 안으로 복사하려면?',['cp -r src backup/','cp src backup/','mv -r src backup/','rsync src backup/'],0,'디렉토리는 -r(재귀) 옵션이 필요합니다.'),
+ty('files','run.sh에 실행 권한을 추가하세요.',['chmod +x run.sh'],'chmod +x는 실행 권한을 더합니다.'),
+ty('files','디스크 여유 공간을 사람이 읽기 쉬운 단위로 확인하세요.',['df -h'],'df는 파일시스템, -h는 human-readable입니다.'),
+mc('files','특정 디렉토리가 차지하는 용량만 간단히 확인하려면?',['du -sh ros2_ws','df -sh ros2_ws','ls -sh ros2_ws','wc -sh ros2_ws'],0,'du -sh는 해당 디렉토리의 총 사용량을 요약합니다.'),
+ty('files','ros2_ws 폴더를 ros2_ws.tar.gz로 압축하세요.',['tar -czf ros2_ws.tar.gz ros2_ws/'],'c=생성, z=gzip, f=파일명 지정입니다.'),
+mc('files','target을 가리키는 심볼릭 링크 link를 만들려면?',['ln -s target link','ln target link','ln -l target link','link -s target'],0,'ln -s 원본 대상 순서입니다.'),
+mc('files','less로 연 파일을 빠져나오는 키는?',['q','Esc','Ctrl+C',':q'],0,'less는 q로 종료합니다. /검색, n다음, G끝으로 이동합니다.'),
+
+/* 시스템·패키지 */
+ty('sys','설치 가능한 패키지 목록을 최신 상태로 갱신하세요. (설치는 하지 않음)',['sudo apt update'],'update는 목록 갱신, upgrade는 실제 업그레이드입니다.'),
+mc('sys','설치된 패키지 중 이름에 ros가 들어간 것을 찾으려면?',['dpkg -l | grep ros','apt search ros','sudo apt install ros','ros2 pkg list'],0,'dpkg -l로 설치 목록을 보고 grep으로 거릅니다.'),
+ty('sys','mypkg 패키지를 설정 파일까지 완전히 제거하세요.',['sudo apt remove --purge mypkg','sudo apt purge mypkg'],'--purge는 설정 파일까지 지웁니다.'),
+ty('sys','열려 있는 TCP/UDP 포트와 해당 프로세스를 확인하세요.',['ss -tulpn','sudo ss -tulpn'],'t=TCP, u=UDP, l=listen, p=process, n=숫자 포트. 프로세스 이름은 sudo가 필요할 수 있습니다.'),
+mc('sys','systemd 서비스 ssh의 최근 로그 50줄을 보려면?',['journalctl -u ssh -n 50','dmesg -u ssh -n 50','tail -u ssh /var/log','systemctl log ssh 50'],0,'journalctl -u 서비스명으로 유닛 로그를 봅니다.'),
+mc('sys','NVIDIA GPU 사용률과 메모리를 확인하는 명령은?',['nvidia-smi','gpustat','lspci -gpu','glxinfo'],0,'nvidia-smi가 표준입니다. watch -n 1 nvidia-smi로 주기적 확인도 가능합니다.'),
+ty('sys','명령줄에 talker가 포함된 프로세스를 모두 종료하세요.',['pkill -f talker'],'-f는 전체 명령줄을 대상으로 매칭합니다.'),
+mc('sys','메모리 사용량을 GB/MB 단위로 보려면?',['free -h','mem -h','top -h','df -h'],0,'free -h는 RAM과 swap 사용량을 보여줍니다. df는 디스크입니다.'),
+
+/* Python */
+ty('python','현재 디렉토리에 .venv라는 가상환경을 만드세요.',['python3 -m venv .venv','python -m venv .venv'],'python3 -m venv <경로> 형식입니다.'),
+ty('python','.venv 가상환경을 bash에서 활성화하세요.',['source .venv/bin/activate','. .venv/bin/activate'],'활성화하면 프롬프트 앞에 (.venv)가 붙습니다.'),
+mc('python','활성화된 가상환경에서 빠져나오는 명령은?',['deactivate','exit','source off','venv --exit'],0,'deactivate는 셸 함수로 제공됩니다. exit는 터미널을 닫습니다.'),
+ty('python','requirements.txt에 적힌 패키지를 설치하세요.',['pip install -r requirements.txt','python3 -m pip install -r requirements.txt','pip3 install -r requirements.txt'],'-r은 requirements 파일을 지정합니다.'),
+ty('python','현재 환경의 패키지 목록을 requirements.txt로 저장하세요.',['pip freeze > requirements.txt','python3 -m pip freeze > requirements.txt'],'freeze는 설치된 패키지를 pip 형식으로 출력합니다.'),
+mc('python','pytest에서 첫 실패가 나오면 즉시 중단하려면?',['pytest -x','pytest -s','pytest --lf','pytest -q'],0,'-x는 첫 실패에서 멈춥니다. -q는 조용한 출력, -s는 print 출력 허용입니다.'),
+mc('python','pytest에서 마지막으로 실패한 테스트만 다시 실행하려면?',['pytest --lf','pytest --last','pytest -f','pytest --retry'],0,'--lf는 last failed의 약자입니다.'),
+ty('python','my_pkg 패키지의 my_node 모듈을 python3 -m으로 실행하세요.',['python3 -m my_pkg.my_node','python -m my_pkg.my_node'],'-m은 모듈을 스크립트처럼 실행합니다.'),
+mc('python','코드 중간에 디버거를 멈추게 하는 한 줄은?',['breakpoint()','debug()','pdb.stop()','import pdb'],0,'Python 3.7+에서는 breakpoint()가 pdb를 호출합니다.'),
+mc('python','현재 디렉토리의 Python 코드를 black으로 포맷하려면?',['black .','black --check .','format .','python3 -m black'],0,'black .은 현재 디렉토리 전체를 포맷합니다. --check는 검사만 합니다.'),
+ty('python','현재 디렉토리를 8000번 포트의 간이 HTTP 서버로 여세요.',['python3 -m http.server 8000','python -m http.server 8000'],'파일 공유나 테스트용으로 유용합니다.'),
+mc('python','script.py를 pdb로 실행하려면?',['python3 -m pdb script.py','python3 script.py --debug','pdb script.py','python3 -d script.py'],0,'python3 -m pdb로 실행하면 첫 줄에서 멈춥니다.'),
+mc('python','pip install -e .의 의미는?',['현재 프로젝트를 편집 가능한(editable) 모드로 설치','모든 패키지를 최신으로 업그레이드','가상환경을 새로 생성','의존성만 설치하고 프로젝트는 제외'],0,'-e는 소스 수정이 바로 반영되는 개발 모드 설치입니다.'),
+
+/* ROS 2 */
+ty('ros','ROS 2 Jazzy의 기본 환경을 현재 셸에 불러오세요.',['source /opt/ros/jazzy/setup.bash','. /opt/ros/jazzy/setup.bash'],'새 터미널마다 다시 실행해야 합니다.'),
+ty('ros','현재 실행 중인 ROS 2 노드 목록을 확인하세요.',['ros2 node list'],'노드가 안 보이면 ROS_DOMAIN_ID와 네트워크를 확인하세요.'),
+ty('ros','토픽 목록을 메시지 타입과 함께 보여주세요.',['ros2 topic list -t'],'-t를 붙이면 [타입]이 함께 표시됩니다.'),
+ty('ros','/scan 토픽이 초당 몇 번 발행되는지 측정하세요.',['ros2 topic hz /scan'],'ros2 topic hz는 발행 주기를 측정합니다.'),
+mc('ros','/scan 토픽의 타입과 발행자·구독자를 자세히 보려면?',['ros2 topic info /scan -v','ros2 topic list /scan -v','ros2 node info /scan','ros2 interface info /scan'],0,'-v(verbose)를 붙이면 타입과 QoS, 발행/구독 노드까지 나옵니다.'),
+ty('ros','geometry_msgs/msg/Twist 메시지의 필드 정의를 확인하세요.',['ros2 interface show geometry_msgs/msg/Twist'],'ros2 interface show <패키지/msg/타입> 형식입니다.'),
+mc('ros','ROS 2에서 서비스를 호출하는 CLI는?',['ros2 service call','ros2 srv call','ros2 call service','ros2 service invoke'],0,'ros2 service call <서비스> <타입> "{인자}" 형식입니다.'),
+ty('ros','실행 중인 노드들의 파라미터 목록을 확인하세요.',['ros2 param list'],'특정 노드만 보려면 ros2 param list /노드명을 씁니다.'),
+ty('ros','/turtlesim 노드의 background_g 파라미터 값을 읽으세요.',['ros2 param get /turtlesim background_g'],'ros2 param get <노드> <파라미터> 형식입니다.'),
+mc('ros','/turtlesim 노드의 파라미터를 turtlesim.yaml 파일로 저장하려면?',['ros2 param dump /turtlesim > turtlesim.yaml','ros2 param save /turtlesim turtlesim.yaml','ros2 param get /turtlesim > turtlesim.yaml','ros2 param list /turtlesim -o turtlesim.yaml'],0,'param dump는 YAML을 표준 출력으로 내보내므로 리다이렉션합니다.'),
+ty('ros','모든 토픽을 bag 파일로 기록하세요.',['ros2 bag record -a'],'-a는 all topics입니다. 특정 토픽만 기록하려면 이름을 나열합니다.'),
+mc('ros','기록한 bag 파일의 토픽·시간·메시지 수를 확인하려면?',['ros2 bag info my_bag','ros2 bag list my_bag','ros2 bag show my_bag','ros2 topic info my_bag'],0,'ros2 bag info <bag디렉토리>로 메타데이터를 봅니다.'),
+ty('ros','my_pkg의 bringup.launch.py를 실행하세요.',['ros2 launch my_pkg bringup.launch.py'],'ros2 launch <패키지> <launch파일> 형식입니다.'),
+mc('ros','turtlesim 패키지의 turtlesim_node 실행 파일을 실행하려면?',['ros2 run turtlesim turtlesim_node','ros2 launch turtlesim','ros2 exec turtlesim turtlesim_node','ros2 node run turtlesim_node'],0,'ros2 run <패키지> <실행파일> 순서입니다.'),
+ty('ros','현재 사용 가능한 액션 목록을 타입과 함께 확인하세요.',['ros2 action list -t'],'토픽의 topic list -t와 같은 패턴입니다.'),
+mc('ros','ROS 2 환경과 네트워크 상태를 종합 진단하려면?',['ros2 doctor --report','ros2 check --all','ros2 info --report','ros2 doctor --fix'],0,'ros2 doctor는 배포판, RMW, 네트워크 설정을 점검합니다.'),
+mc('ros','/turtle1/cmd_vel에 메시지를 딱 한 번 발행하려면?',['ros2 topic pub --once ...','ros2 topic pub --single ...','ros2 topic echo --once ...','ros2 topic send ...'],0,'--once는 한 번만 발행합니다. 주기 발행은 -r <Hz>를 씁니다.'),
+mc('ros','서비스 목록을 타입과 함께 보려면?',['ros2 service list -t','ros2 service list --type','ros2 srv list -t','ros2 service show -t'],0,'ros2 service list -t가 정답입니다.'),
+
+/* 빌드 */
+ty('build','워크스페이스 전체를 심링크 설치 모드로 빌드하세요.',['colcon build --symlink-install'],'Python 패키지는 --symlink-install을 쓰면 소스 수정이 재빌드 없이 반영됩니다.'),
+ty('build','my_pkg 패키지만 빌드하세요.',['colcon build --packages-select my_pkg'],'--packages-select는 지정 패키지만 빌드합니다.'),
+mc('build','빌드 후 새 터미널에서 패키지를 인식하게 하려면?',['source install/setup.bash','source build/setup.bash','colcon source','ros2 setup'],0,'워크스페이스 루트에서 install/setup.bash를 source합니다.'),
+ty('build','src의 패키지 의존성을 rosdep으로 설치하세요.',['rosdep install --from-paths src --ignore-src -r -y'],'워크스페이스 루트에서 실행합니다.'),
+mc('build','Python 패키지 my_pkg를 ROS 2 패키지로 생성하려면?',['ros2 pkg create --build-type ament_python my_pkg','ros2 pkg create --build-type python my_pkg','ros2 create pkg my_pkg --python','ros2 pkg new my_pkg --ament_python'],0,'ament_python이 Python 패키지 빌드 타입입니다.'),
+mc('build','빌드 산출물을 모두 지우고 깨끗하게 다시 빌드하려면?',['rm -rf build install log','colcon clean','rm -rf src','colcon build --clean'],0,'build/install/log를 지우면 초기 상태에서 다시 빌드됩니다.'),
+mc('build','colcon 테스트 결과를 자세히 요약하려면?',['colcon test-result --verbose','colcon test --verbose','colcon result --all','ctest --verbose'],0,'colcon test 후 colcon test-result --verbose로 실패를 확인합니다.'),
+ty('build','my_pkg 패키지에 등록된 실행 파일 목록을 확인하세요.',['ros2 pkg executables my_pkg'],'ros2 run에서 쓸 실행 파일 이름을 확인할 때 유용합니다.'),
+mc('build','colcon build --packages-up-to my_pkg의 의미는?',['my_pkg와 그 의존 패키지까지 빌드','my_pkg만 빌드','my_pkg를 제외하고 빌드','my_pkg의 테스트만 실행'],0,'선택한 패키지 + 의존성 순서로 빌드합니다.'),
+mc('build','특정 패키지를 빌드에서 제외하는 가장 간단한 방법은?',['패키지 폴더에 빈 COLCON_IGNORE 파일을 만든다','패키지 이름을 바꾼다','build 폴더를 삭제한다','colcon build --ignore를 실행한다'],0,'COLCON_IGNORE 파일이 있으면 colcon이 해당 패키지를 건너뜁니다.'),
+
+/* 디버깅 */
+mc('debug','같은 네트워크에서 ROS 2 노드가 서로 안 보일 때 가장 먼저 확인할 환경변수는?',['ROS_DOMAIN_ID','ROS_HOME','PYTHONPATH','LD_LIBRARY_PATH'],0,'같은 DOMAIN_ID를 써야 통신합니다. 기본값은 0입니다.'),
+mc('debug','ros2 CLI 데몬이 꼬였을 때 재시작하는 명령은?',['ros2 daemon stop && ros2 daemon start','ros2 daemon reset','systemctl restart ros2','ros2 restart daemon'],0,'노드 목록이 이상할 때 데몬을 재시작하면 해결되는 경우가 많습니다.'),
+mc('debug','노드 이름을 실행할 때 renamed로 바꾸려면?',['--ros-args -r __node:=renamed','--ros-args --name renamed','--rename renamed','-n renamed'],0,'__node는 노드 이름을 바꾸는 예약된 리맵 규칙입니다.'),
+mc('debug','실행할 때 use_sim_time 파라미터를 true로 덮어쓰려면?',['--ros-args -p use_sim_time:=true','--param use_sim_time=true','-p use_sim_time=true','--set use_sim_time true'],0,'ROS 2 실행 인자는 --ros-args 뒤에 -p, -r 등을 붙입니다.'),
+mc('debug','Wayland 환경에서 rviz2 창이 뜨지 않을 때 우회 방법은?',['QT_QPA_PLATFORM=xcb rviz2','DISPLAY=0 rviz2','WAYLAND=1 rviz2','rviz2 --no-window'],0,'Qt가 Wayland 대신 X11(xcb)로 동작하게 합니다.'),
+mc('debug','base_link와 laser 프레임 사이 TF 변환을 확인하려면?',['ros2 run tf2_ros tf2_echo base_link laser','ros2 tf echo base_link laser','ros2 run tf2_tools echo base_link laser','ros2 topic echo /tf_static'],0,'tf2_echo는 두 프레임의 변환을 실시간으로 출력합니다.'),
+mc('debug','best_effort로 발행되는 /scan을 echo로 구독하려면?',['ros2 topic echo /scan --qos-reliability best_effort','ros2 topic echo /scan --best-effort','ros2 topic echo /scan --qos best_effort','ros2 topic sub /scan --best-effort'],0,'구독 QoS가 발행보다 엄격하면 데이터가 보이지 않습니다.'),
+
+/* Git */
+ty('git','현재 변경 상태를 짧게 확인하세요.',['git status','git status -sb'],'git status -sb는 브랜치와 변경 파일을 짧게 보여줍니다.'),
+mc('git','브랜치 그래프를 한 줄씩 보려면?',['git log --oneline --graph --all','git log --graph --full','git history --all','git show --graph'],0,'--oneline과 --graph, --all을 조합하면 전체 브랜치 흐름이 보입니다.'),
+mc('git','원격 최신 커밋 위에 내 커밋을 재배치하려면?',['git pull --rebase','git pull --merge','git fetch --hard','git rebase origin --merge'],0,'--rebase는 불필요한 병합 커밋을 줄입니다.'),
+mc('git','stash로 보관한 변경을 다시 꺼내려면?',['git stash pop','git stash apply --last','git stash get','git pop stash'],0,'pop은 꺼내면서 stash 목록에서 제거합니다. apply는 유지합니다.'),
+mc('git','ROS 워크스페이스에서 Git에 올리면 안 되는 빌드 산출물 조합은?',['build/ install/ log/','src/ include/ launch/','package.xml CMakeLists.txt','config/ rviz/ urdf/'],0,'빌드 결과물인 build/install/log는 .gitignore에 넣습니다.'),
+mc('git','새 브랜치 feature/talker를 만들고 바로 이동하려면?',['git switch -c feature/talker','git branch feature/talker','git checkout feature/talker -n','git new feature/talker'],0,'switch -c는 브랜치 생성과 이동을 한 번에 합니다.'),
+mc('git','file.py의 변경을 커밋 전 상태로 되돌리려면?',['git restore file.py','git reset file.py','git revert file.py','git undo file.py'],0,'git restore는 작업 트리 파일을 되돌립니다. 변경 내용이 사라지므로 주의하세요.'),
+
+
+
+];
+/*LOGIC*/
+function mc(cat, q, choices, answer, exp, hint){
+  return { cat:cat, type:'mc', q:q, choices:choices, answer:answer, exp:exp, hint:hint || '' };
+}
+function ty(cat, q, accept, exp, hint){
+  return { cat:cat, type:'type', q:q, accept:accept, show:accept[0], exp:exp, hint:hint || '' };
+}
+
+const CATS = {
+  linux:{name:'리눅스 기초'},
+  files:{name:'파일·검색'},
+  sys:{name:'시스템·패키지'},
+  python:{name:'Python'},
+  ros:{name:'ROS 2'},
+  build:{name:'빌드'},
+  debug:{name:'디버깅'},
+  git:{name:'Git'}
+};
+
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+};
+const $ = id => document.getElementById(id);
+
+const state = {
+  pool:[], idx:0, answers:[], wrong:[], t0:0, timer:null,
+  answered:false, lastPool:[], lastCount:0
+};
+let currentScreen = 'start';
+
+function el(tag, cls, text){
+  const node = document.createElement(tag);
+  if(cls) node.className = cls;
+  if(text != null) node.textContent = text;
+  return node;
+}
+function shuffle(arr){
+  for(let i = arr.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+  }
+  return arr;
+}
+function pick(pool, count, doShuffle){
+  const arr = pool.slice();
+  if(doShuffle) shuffle(arr);
+  return arr.slice(0, count);
+}
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/["'`]/g, '')
+    .replace(/[\s;]+$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function fmt(ms){
+  const total = Math.floor(ms / 1000);
+  return String(Math.floor(total / 60)).padStart(2,'0') + ':' + String(total % 60).padStart(2,'0');
+}
+function current(){ return state.pool[state.idx]; }
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+function show(name){
+  currentScreen = name;
+  $('screen-start').hidden = name !== 'start';
+  $('screen-quiz').hidden = name !== 'quiz';
+  $('screen-result').hidden = name !== 'result';
+  window.scrollTo(0, 0);
+}
+
+/* 설정 화면 */
+const catList = $('catList');
+Object.keys(CATS).forEach(key => {
+  const count = BANK.filter(q => q.cat === key).length;
+  const label = el('label', 'cat cat-' + key);
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.value = key;
+  input.checked = true;
+  input.addEventListener('change', updatePoolInfo);
+  label.append(input, el('span', 'dot'), el('span', null, CATS[key].name), el('span', 'cnt', String(count)));
+  catList.append(label);
+});
+
+function getSelectedCats(){
+  return Array.prototype.map.call(catList.querySelectorAll('input:checked'), i => i.value);
+}
+function getPool(){
+  const cats = getSelectedCats();
+  return BANK.filter(q => cats.indexOf(q.cat) !== -1);
+}
+function updatePoolInfo(){
+  const n = getPool().length;
+  $('poolInfo').textContent = n + '문제 사용 가능';
+  $('startBtn').disabled = n === 0;
+}
+
+let best = Number(store.get('rokey-quiz-best') || 0);
+function renderBest(){
+  if(best > 0){
+    $('bestBox').hidden = false;
+    $('bestBox').textContent = '🏆 최고 기록: ' + best + '%';
+  }
+}
+
+function begin(list){
+  if(!list.length) return;
+  state.pool = list;
+  state.idx = 0;
+  state.answers = [];
+  state.wrong = [];
+  state.answered = false;
+  state.t0 = Date.now();
+  $('timer').textContent = '00:00';
+  clearInterval(state.timer);
+  state.timer = setInterval(() => { $('timer').textContent = fmt(Date.now() - state.t0); }, 500);
+  show('quiz');
+  render();
+}
+
+$('startBtn').addEventListener('click', () => {
+  const pool = getPool();
+  if(!pool.length) return;
+  let count = parseInt($('count').value, 10);
+  if(!count || count > pool.length) count = pool.length;
+  state.lastPool = pool.slice();
+  state.lastCount = count;
+  begin(pick(pool, count, $('shuffle').checked));
+});
+
+/* 문제 렌더링 */
+function updateLive(){
+  const correct = state.answers.filter(a => a.ok).length;
+  $('scoreLive').textContent = correct + ' 정답';
+}
+
+function render(){
+  const q = current();
+  if(!q) return;
+  state.answered = false;
+
+  $('qCounter').textContent = (state.idx + 1) + ' / ' + state.pool.length;
+  $('progressFill').style.width = (state.idx / state.pool.length * 100) + '%';
+  $('qCat').textContent = CATS[q.cat].name;
+  $('qCat').className = 'chip cat cat-' + q.cat;
+  $('qType').textContent = q.type === 'mc' ? '객관식' : '명령어 입력';
+  $('qText').textContent = q.q;
+
+  $('feedback').hidden = true;
+  $('feedback').className = 'feedback';
+  $('fbTitle').textContent = '';
+  $('fbAnswer').textContent = '';
+  $('fbExp').textContent = '';
+  $('nextBtn').hidden = true;
+
+  const hint = $('hintText');
+  hint.hidden = true;
+  hint.textContent = q.hint || '';
+  $('hintBtn').textContent = '힌트';
+  $('hintBtn').disabled = !q.hint;
+  $('giveUpBtn').disabled = false;
+
+  const mcBox = $('mcBox');
+  mcBox.innerHTML = '';
+  const form = $('typeForm');
+
+  if(q.type === 'mc'){
+    mcBox.hidden = false;
+    form.hidden = true;
+    const order = shuffle(q.choices.map((_, i) => i));
+    order.forEach((choiceIndex, position) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice';
+      b.dataset.i = String(choiceIndex);
+      b.append(el('span', 'key', String(position + 1)), el('span', 'ctext', q.choices[choiceIndex]));
+      b.addEventListener('click', () => answerMC(choiceIndex, b));
+      mcBox.append(b);
+    });
+  } else {
+    mcBox.hidden = true;
+    form.hidden = false;
+    const input = $('typeInput');
+    input.value = '';
+    input.disabled = false;
+    if(window.matchMedia && window.matchMedia('(pointer:fine)').matches){
+      setTimeout(() => { if(currentScreen === 'quiz' && !state.answered) input.focus(); }, 60);
+    }
+  }
+  updateLive();
+}
+
+function record(ok, q, userText){
+  state.answers.push({ q:q, ok:ok, user:userText });
+  if(!ok) state.wrong.push(q);
+
+  const fb = $('feedback');
+  fb.hidden = false;
+  fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+  $('fbTitle').textContent = ok ? '정답입니다!' : '아쉽습니다';
+  const ans = $('fbAnswer');
+  ans.textContent = '';
+  if(!ok){
+    if(userText){
+      ans.append(document.createTextNode('내 답: ' + userText + '  ·  '));
+    }
+    ans.append(document.createTextNode('정답: '));
+    const code = document.createElement('code');
+    code.textContent = q.type === 'mc' ? q.choices[q.answer] : q.show;
+    ans.append(code);
+  }
+  $('fbExp').textContent = q.exp || '';
+  $('giveUpBtn').disabled = true;
+  $('nextBtn').hidden = false;
+  $('nextBtn').textContent = (state.idx + 1 >= state.pool.length) ? '결과 보기 →' : '다음 →';
+  updateLive();
+}
+
+function answerMC(choiceIndex, btn){
+  if(state.answered) return;
+  const q = current();
+  state.answered = true;
+  const buttons = Array.prototype.slice.call($('mcBox').children);
+  buttons.forEach(b => {
+    b.disabled = true;
+    if(Number(b.dataset.i) === q.answer) b.classList.add('correct');
+  });
+  if(choiceIndex !== q.answer && btn) btn.classList.add('wrong');
+  record(choiceIndex === q.answer, q, q.choices[choiceIndex]);
+}
+
+$('typeForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if(state.answered) return;
+  const input = $('typeInput');
+  const val = input.value.trim();
+  if(!val){ input.focus(); return; }
+  const q = current();
+  state.answered = true;
+  input.disabled = true;
+  const ok = q.accept.some(a => norm(a) === norm(val));
+  record(ok, q, val);
+});
+
+$('hintBtn').addEventListener('click', () => {
+  const hint = $('hintText');
+  if(!hint.textContent) return;
+  hint.hidden = !hint.hidden;
+  $('hintBtn').textContent = hint.hidden ? '힌트' : '힌트 닫기';
+});
+
+$('giveUpBtn').addEventListener('click', () => {
+  if(state.answered) return;
+  const q = current();
+  state.answered = true;
+  if(q.type === 'mc'){
+    Array.prototype.forEach.call($('mcBox').children, b => {
+      b.disabled = true;
+      if(Number(b.dataset.i) === q.answer) b.classList.add('correct');
+    });
+  } else {
+    $('typeInput').disabled = true;
+  }
+  record(false, q, '');
+});
+
+$('nextBtn').addEventListener('click', () => {
+  if(!state.answered) return;
+  if(state.idx + 1 >= state.pool.length){
+    finish();
+  } else {
+    state.idx++;
+    render();
+  }
+});
+
+/* 결과 */
+function finish(){
+  clearInterval(state.timer);
+  state.timer = null;
+  $('progressFill').style.width = '100%';
+
+  const total = state.answers.length;
+  const correct = state.answers.filter(a => a.ok).length;
+  const pct = total ? Math.round(correct / total * 100) : 0;
+  const elapsed = fmt(Date.now() - state.t0);
+
+  $('scorePct').textContent = pct;
+  $('resultTitle').textContent =
+    pct >= 90 ? '거의 완벽합니다!' :
+    pct >= 70 ? '좋아요, 조금만 더!' :
+    '치트시트를 한 번 더 보고 오세요';
+  $('resultMsg').textContent =
+    pct >= 90 ? '실전에서 바로 쓸 수 있는 수준입니다.' :
+    pct >= 70 ? '틀린 명령만 복습하면 충분합니다.' :
+    '오답 노트를 확인하고 틀린 문제부터 다시 풀어 보세요.';
+
+  let bestNow = best;
+  let newRecord = false;
+  if(pct > bestNow){
+    bestNow = pct;
+    best = pct;
+    store.set('rokey-quiz-best', String(pct));
+    newRecord = true;
+  }
+
+  const stats = $('stats');
+  stats.innerHTML = '';
+  [
+    ['정답', correct + ' / ' + total],
+    ['정답률', pct + '%'],
+    ['소요 시간', elapsed],
+    ['최고 기록', bestNow + '%']
+  ].forEach(([label, value]) => {
+    const box = el('div', 'stat');
+    box.append(el('b', null, value), el('span', null, label));
+    stats.append(box);
+  });
+
+  const review = $('review');
+  review.innerHTML = '';
+  const wrongAnswers = state.answers.filter(a => !a.ok);
+
+  if(!wrongAnswers.length){
+    const card = el('div', 'review-card');
+    card.append(el('p', 'rq', '틀린 문제가 없습니다. 완벽해요! 🎉'));
+    review.append(card);
+    $('retryWrong').disabled = true;
+  } else {
+    $('retryWrong').disabled = false;
+    wrongAnswers.forEach(a => {
+      const card = el('div', 'review-card');
+      card.append(el('p', 'rq', a.q.q));
+      card.append(el('p', 'ra', '내 답: ' + (a.user || '(정답 보기)')));
+      const rc = el('p', 'rc');
+      rc.append(document.createTextNode('정답: '));
+      const code = document.createElement('code');
+      code.textContent = a.q.type === 'mc' ? a.q.choices[a.q.answer] : a.q.show;
+      rc.append(code);
+      card.append(rc);
+      card.append(el('p', 're', a.q.exp || ''));
+      review.append(card);
+    });
+  }
+
+  $('bestBox').hidden = bestNow <= 0;
+  $('bestBox').textContent = '🏆 최고 기록: ' + bestNow + '%';
+  show('result');
+  renderBest();
+  if(newRecord) toast('최고 기록을 갱신했습니다!');
+}
+
+$('retryWrong').addEventListener('click', () => {
+  const pool = state.wrong.slice();
+  if(!pool.length) return;
+  begin(shuffle(pool));
+});
+
+$('retryAll').addEventListener('click', () => {
+  const pool = state.lastPool.length ? state.lastPool : getPool();
+  const count = Math.min(state.lastCount || pool.length, pool.length);
+  begin(pick(pool, count, $('shuffle').checked));
+});
+
+/* 테마 */
+const rootEl = document.documentElement;
+const themeBtn = $('themeBtn');
+function setTheme(theme){
+  rootEl.dataset.theme = theme;
+  themeBtn.textContent = theme === 'dark' ? '☀' : '☾';
+  themeBtn.title = theme === 'dark' ? '라이트 모드' : '다크 모드';
+  store.set('rokey-theme', theme);
+}
+const savedTheme = store.get('rokey-theme');
+const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+setTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+themeBtn.addEventListener('click', () => setTheme(rootEl.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+/* 키보드: 1~9로 선택, Enter로 다음 */
+document.addEventListener('keydown', e => {
+  if(currentScreen !== 'quiz') return;
+  if(e.key === 'Enter' && state.answered && !$('nextBtn').hidden){
+    e.preventDefault();
+    $('nextBtn').click();
+    return;
+  }
+  if(state.answered) return;
+  const q = current();
+  if(q && q.type === 'mc' && /^[1-9]$/.test(e.key)){
+    const box = $('mcBox');
+    const i = Number(e.key) - 1;
+    if(i < box.children.length){
+      e.preventDefault();
+      box.children[i].click();
+    }
+  }
+});
+
+updatePoolInfo();
+renderBest();
+show('start');
+</script>
+</body>
+</html>
