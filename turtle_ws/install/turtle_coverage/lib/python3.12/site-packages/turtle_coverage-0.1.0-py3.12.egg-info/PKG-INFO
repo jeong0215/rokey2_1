@@ -1,0 +1,7 @@
+Metadata-Version: 2.1
+Name: turtle-coverage
+Version: 0.1.0
+Summary: Turtlesim coverage exploration with dynamic obstacle avoidance.
+Maintainer: rokey
+Maintainer-email: user@example.com
+License: Apache-2.0

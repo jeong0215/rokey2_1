@@ -1,0 +1,20 @@
+running egg_info
+writing ../../build/turtle_coverage/turtle_coverage.egg-info/PKG-INFO
+writing dependency_links to ../../build/turtle_coverage/turtle_coverage.egg-info/dependency_links.txt
+writing entry points to ../../build/turtle_coverage/turtle_coverage.egg-info/entry_points.txt
+writing requirements to ../../build/turtle_coverage/turtle_coverage.egg-info/requires.txt
+writing top-level names to ../../build/turtle_coverage/turtle_coverage.egg-info/top_level.txt
+reading manifest file '../../build/turtle_coverage/turtle_coverage.egg-info/SOURCES.txt'
+writing manifest file '../../build/turtle_coverage/turtle_coverage.egg-info/SOURCES.txt'
+running build
+running build_py
+running install
+running install_lib
+running install_data
+running install_egg_info
+removing '/home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage-0.1.0-py3.12.egg-info' (and everything under it)
+Copying ../../build/turtle_coverage/turtle_coverage.egg-info to /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage-0.1.0-py3.12.egg-info
+running install_scripts
+Installing coverage_controller script to /home/rokey/turtle_ws/install/turtle_coverage/lib/turtle_coverage
+Installing obstacle_controller script to /home/rokey/turtle_ws/install/turtle_coverage/lib/turtle_coverage
+writing list of installed files to '/home/rokey/turtle_ws/build/turtle_coverage/install.log'

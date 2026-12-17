@@ -1,0 +1,22 @@
+[0.908s] Invoking command in '/home/rokey/turtle_ws/src/turtle_coverage': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rokey/turtle_ws/build/turtle_coverage/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/turtle_coverage build --build-base /home/rokey/turtle_ws/build/turtle_coverage/build install --record /home/rokey/turtle_ws/build/turtle_coverage/install.log --install-scripts $base/lib/turtle_coverage --single-version-externally-managed install_data
+[1.163s] running egg_info
+[1.182s] writing ../../build/turtle_coverage/turtle_coverage.egg-info/PKG-INFO
+[1.190s] writing dependency_links to ../../build/turtle_coverage/turtle_coverage.egg-info/dependency_links.txt
+[1.191s] writing entry points to ../../build/turtle_coverage/turtle_coverage.egg-info/entry_points.txt
+[1.191s] writing requirements to ../../build/turtle_coverage/turtle_coverage.egg-info/requires.txt
+[1.191s] writing top-level names to ../../build/turtle_coverage/turtle_coverage.egg-info/top_level.txt
+[1.234s] reading manifest file '../../build/turtle_coverage/turtle_coverage.egg-info/SOURCES.txt'
+[1.235s] writing manifest file '../../build/turtle_coverage/turtle_coverage.egg-info/SOURCES.txt'
+[1.236s] running build
+[1.236s] running build_py
+[1.237s] running install
+[1.243s] running install_lib
+[1.263s] running install_data
+[1.264s] running install_egg_info
+[1.284s] removing '/home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage-0.1.0-py3.12.egg-info' (and everything under it)
+[1.284s] Copying ../../build/turtle_coverage/turtle_coverage.egg-info to /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage-0.1.0-py3.12.egg-info
+[1.285s] running install_scripts
+[1.411s] Installing coverage_controller script to /home/rokey/turtle_ws/install/turtle_coverage/lib/turtle_coverage
+[1.419s] Installing obstacle_controller script to /home/rokey/turtle_ws/install/turtle_coverage/lib/turtle_coverage
+[1.419s] writing list of installed files to '/home/rokey/turtle_ws/build/turtle_coverage/install.log'
+[1.454s] Invoked command in '/home/rokey/turtle_ws/src/turtle_coverage' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rokey/turtle_ws/build/turtle_coverage/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/turtle_coverage build --build-base /home/rokey/turtle_ws/build/turtle_coverage/build install --record /home/rokey/turtle_ws/build/turtle_coverage/install.log --install-scripts $base/lib/turtle_coverage --single-version-externally-managed install_data

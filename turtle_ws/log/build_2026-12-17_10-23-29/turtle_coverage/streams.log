@@ -1,0 +1,55 @@
+[5.030s] Invoking command in '/home/rokey/turtle_ws/src/turtle_coverage': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rokey/turtle_ws/build/turtle_coverage/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/turtle_coverage build --build-base /home/rokey/turtle_ws/build/turtle_coverage/build install --record /home/rokey/turtle_ws/build/turtle_coverage/install.log --install-scripts $base/lib/turtle_coverage --single-version-externally-managed install_data
+[6.437s] running egg_info
+[6.438s] creating ../../build/turtle_coverage/turtle_coverage.egg-info
+[6.533s] writing ../../build/turtle_coverage/turtle_coverage.egg-info/PKG-INFO
+[6.535s] writing dependency_links to ../../build/turtle_coverage/turtle_coverage.egg-info/dependency_links.txt
+[6.535s] writing entry points to ../../build/turtle_coverage/turtle_coverage.egg-info/entry_points.txt
+[6.536s] writing requirements to ../../build/turtle_coverage/turtle_coverage.egg-info/requires.txt
+[6.536s] writing top-level names to ../../build/turtle_coverage/turtle_coverage.egg-info/top_level.txt
+[6.536s] writing manifest file '../../build/turtle_coverage/turtle_coverage.egg-info/SOURCES.txt'
+[6.751s] reading manifest file '../../build/turtle_coverage/turtle_coverage.egg-info/SOURCES.txt'
+[6.760s] writing manifest file '../../build/turtle_coverage/turtle_coverage.egg-info/SOURCES.txt'
+[6.761s] running build
+[6.761s] running build_py
+[6.761s] creating /home/rokey/turtle_ws/build/turtle_coverage/build
+[6.762s] creating /home/rokey/turtle_ws/build/turtle_coverage/build/lib
+[6.763s] creating /home/rokey/turtle_ws/build/turtle_coverage/build/lib/turtle_coverage
+[6.763s] copying turtle_coverage/planner.py -> /home/rokey/turtle_ws/build/turtle_coverage/build/lib/turtle_coverage
+[6.764s] copying turtle_coverage/safety.py -> /home/rokey/turtle_ws/build/turtle_coverage/build/lib/turtle_coverage
+[6.764s] copying turtle_coverage/params.py -> /home/rokey/turtle_ws/build/turtle_coverage/build/lib/turtle_coverage
+[6.765s] copying turtle_coverage/obstacle_controller.py -> /home/rokey/turtle_ws/build/turtle_coverage/build/lib/turtle_coverage
+[6.765s] copying turtle_coverage/__init__.py -> /home/rokey/turtle_ws/build/turtle_coverage/build/lib/turtle_coverage
+[6.767s] copying turtle_coverage/coverage_controller.py -> /home/rokey/turtle_ws/build/turtle_coverage/build/lib/turtle_coverage
+[6.767s] copying turtle_coverage/grid.py -> /home/rokey/turtle_ws/build/turtle_coverage/build/lib/turtle_coverage
+[6.769s] running install
+[6.797s] running install_lib
+[6.908s] creating /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage
+[6.908s] copying /home/rokey/turtle_ws/build/turtle_coverage/build/lib/turtle_coverage/planner.py -> /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage
+[6.908s] copying /home/rokey/turtle_ws/build/turtle_coverage/build/lib/turtle_coverage/safety.py -> /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage
+[6.909s] copying /home/rokey/turtle_ws/build/turtle_coverage/build/lib/turtle_coverage/params.py -> /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage
+[6.909s] copying /home/rokey/turtle_ws/build/turtle_coverage/build/lib/turtle_coverage/obstacle_controller.py -> /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage
+[6.909s] copying /home/rokey/turtle_ws/build/turtle_coverage/build/lib/turtle_coverage/__init__.py -> /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage
+[6.909s] copying /home/rokey/turtle_ws/build/turtle_coverage/build/lib/turtle_coverage/coverage_controller.py -> /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage
+[6.910s] copying /home/rokey/turtle_ws/build/turtle_coverage/build/lib/turtle_coverage/grid.py -> /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage
+[6.911s] byte-compiling /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage/planner.py to planner.cpython-312.pyc
+[6.926s] byte-compiling /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage/safety.py to safety.cpython-312.pyc
+[6.932s] byte-compiling /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage/params.py to params.cpython-312.pyc
+[6.934s] byte-compiling /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage/obstacle_controller.py to obstacle_controller.cpython-312.pyc
+[6.942s] byte-compiling /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage/__init__.py to __init__.cpython-312.pyc
+[6.942s] byte-compiling /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage/coverage_controller.py to coverage_controller.cpython-312.pyc
+[6.976s] byte-compiling /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage/grid.py to grid.cpython-312.pyc
+[6.981s] running install_data
+[6.982s] creating /home/rokey/turtle_ws/install/turtle_coverage/share/ament_index
+[6.982s] creating /home/rokey/turtle_ws/install/turtle_coverage/share/ament_index/resource_index
+[6.982s] creating /home/rokey/turtle_ws/install/turtle_coverage/share/ament_index/resource_index/packages
+[6.983s] copying resource/turtle_coverage -> /home/rokey/turtle_ws/install/turtle_coverage/share/ament_index/resource_index/packages
+[6.984s] copying package.xml -> /home/rokey/turtle_ws/install/turtle_coverage/share/turtle_coverage
+[6.985s] creating /home/rokey/turtle_ws/install/turtle_coverage/share/turtle_coverage/launch
+[6.990s] copying launch/coverage.launch.py -> /home/rokey/turtle_ws/install/turtle_coverage/share/turtle_coverage/launch
+[6.994s] running install_egg_info
+[7.109s] Copying ../../build/turtle_coverage/turtle_coverage.egg-info to /home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages/turtle_coverage-0.1.0-py3.12.egg-info
+[7.112s] running install_scripts
+[7.810s] Installing coverage_controller script to /home/rokey/turtle_ws/install/turtle_coverage/lib/turtle_coverage
+[7.810s] Installing obstacle_controller script to /home/rokey/turtle_ws/install/turtle_coverage/lib/turtle_coverage
+[7.811s] writing list of installed files to '/home/rokey/turtle_ws/build/turtle_coverage/install.log'
+[7.972s] Invoked command in '/home/rokey/turtle_ws/src/turtle_coverage' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rokey/turtle_ws/build/turtle_coverage/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/turtle_coverage build --build-base /home/rokey/turtle_ws/build/turtle_coverage/build install --record /home/rokey/turtle_ws/build/turtle_coverage/install.log --install-scripts $base/lib/turtle_coverage --single-version-externally-managed install_data

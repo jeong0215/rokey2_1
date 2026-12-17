@@ -1,0 +1,3 @@
+[console_scripts]
+coverage_controller = turtle_coverage.coverage_controller:main
+obstacle_controller = turtle_coverage.obstacle_controller:main

@@ -1,0 +1,142 @@
+[0.203s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--packages-select', 'turtle_coverage']
+[0.203s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=8, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=['turtle_coverage'], packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x709262d99850>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x709262d99190>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x709262d99190>>, mixin_verb=('build',))
+[0.257s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.257s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.257s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.257s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.257s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.258s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.258s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/rokey/turtle_ws'
+[0.258s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.258s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.258s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.258s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.258s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.258s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.258s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.258s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.258s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.286s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extensions ['ignore', 'ignore_ament_install']
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extension 'ignore'
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extension 'ignore_ament_install'
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extensions ['colcon_pkg']
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extension 'colcon_pkg'
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extensions ['colcon_meta']
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extension 'colcon_meta'
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extensions ['ros']
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extension 'ros'
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extensions ['cmake', 'python']
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extension 'cmake'
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extension 'python'
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extensions ['python_setup_py']
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extension 'python_setup_py'
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[0.288s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[0.289s] Level 1:colcon.colcon_core.package_identification:_identify(src/turtle_coverage) by extensions ['ignore', 'ignore_ament_install']
+[0.289s] Level 1:colcon.colcon_core.package_identification:_identify(src/turtle_coverage) by extension 'ignore'
+[0.289s] Level 1:colcon.colcon_core.package_identification:_identify(src/turtle_coverage) by extension 'ignore_ament_install'
+[0.289s] Level 1:colcon.colcon_core.package_identification:_identify(src/turtle_coverage) by extensions ['colcon_pkg']
+[0.289s] Level 1:colcon.colcon_core.package_identification:_identify(src/turtle_coverage) by extension 'colcon_pkg'
+[0.289s] Level 1:colcon.colcon_core.package_identification:_identify(src/turtle_coverage) by extensions ['colcon_meta']
+[0.289s] Level 1:colcon.colcon_core.package_identification:_identify(src/turtle_coverage) by extension 'colcon_meta'
+[0.289s] Level 1:colcon.colcon_core.package_identification:_identify(src/turtle_coverage) by extensions ['ros']
+[0.289s] Level 1:colcon.colcon_core.package_identification:_identify(src/turtle_coverage) by extension 'ros'
+[0.292s] DEBUG:colcon.colcon_core.package_identification:Package 'src/turtle_coverage' with type 'ros.ament_python' and name 'turtle_coverage'
+[0.292s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.292s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.292s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.292s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.292s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.315s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.315s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.318s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 10 installed packages in /home/rokey/ros2_ws/install
+[0.319s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 287 installed packages in /opt/ros/jazzy
+[0.321s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.361s] Level 5:colcon.colcon_core.verb:set package 'turtle_coverage' build argument 'cmake_args' from command line to 'None'
+[0.361s] Level 5:colcon.colcon_core.verb:set package 'turtle_coverage' build argument 'cmake_target' from command line to 'None'
+[0.361s] Level 5:colcon.colcon_core.verb:set package 'turtle_coverage' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.361s] Level 5:colcon.colcon_core.verb:set package 'turtle_coverage' build argument 'cmake_clean_cache' from command line to 'False'
+[0.361s] Level 5:colcon.colcon_core.verb:set package 'turtle_coverage' build argument 'cmake_clean_first' from command line to 'False'
+[0.361s] Level 5:colcon.colcon_core.verb:set package 'turtle_coverage' build argument 'cmake_force_configure' from command line to 'False'
+[0.361s] Level 5:colcon.colcon_core.verb:set package 'turtle_coverage' build argument 'ament_cmake_args' from command line to 'None'
+[0.361s] Level 5:colcon.colcon_core.verb:set package 'turtle_coverage' build argument 'catkin_cmake_args' from command line to 'None'
+[0.361s] Level 5:colcon.colcon_core.verb:set package 'turtle_coverage' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.362s] DEBUG:colcon.colcon_core.verb:Building package 'turtle_coverage' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/rokey/turtle_ws/build/turtle_coverage', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/rokey/turtle_ws/install/turtle_coverage', 'merge_install': False, 'path': '/home/rokey/turtle_ws/src/turtle_coverage', 'symlink_install': False, 'test_result_base': None}
+[0.362s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.363s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.363s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/rokey/turtle_ws/src/turtle_coverage' with build type 'ament_python'
+[0.363s] Level 1:colcon.colcon_core.shell:create_environment_hook('turtle_coverage', 'ament_prefix_path')
+[0.370s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.370s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rokey/turtle_ws/install/turtle_coverage/share/turtle_coverage/hook/ament_prefix_path.ps1'
+[0.371s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rokey/turtle_ws/install/turtle_coverage/share/turtle_coverage/hook/ament_prefix_path.dsv'
+[0.371s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rokey/turtle_ws/install/turtle_coverage/share/turtle_coverage/hook/ament_prefix_path.sh'
+[0.372s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.372s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.590s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/rokey/turtle_ws/src/turtle_coverage'
+[0.591s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.591s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.270s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: build_scripts, symlink_data, sdist, bdist, develop, bdist_dumb, install_data, check, update_catalog, bdist_rpm, init_catalog, setopt, build_py, alias, editable_wheel, rotate, install_scripts, dist_info, upload, install_egg_info, test, build_clib, clean, easy_install, install_headers, install_lib, bdist_egg, install, build, compile_catalog, build_ext, extract_messages, egg_info, register, saveopts, upload_docs
+[1.272s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/rokey/turtle_ws/src/turtle_coverage': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rokey/turtle_ws/build/turtle_coverage/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/turtle_coverage build --build-base /home/rokey/turtle_ws/build/turtle_coverage/build install --record /home/rokey/turtle_ws/build/turtle_coverage/install.log --install-scripts $base/lib/turtle_coverage --single-version-externally-managed install_data
+[1.817s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/rokey/turtle_ws/src/turtle_coverage' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rokey/turtle_ws/build/turtle_coverage/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/turtle_coverage build --build-base /home/rokey/turtle_ws/build/turtle_coverage/build install --record /home/rokey/turtle_ws/build/turtle_coverage/install.log --install-scripts $base/lib/turtle_coverage --single-version-externally-managed install_data
+[1.821s] Level 1:colcon.colcon_core.environment:checking '/home/rokey/turtle_ws/install/turtle_coverage' for CMake module files
+[1.822s] Level 1:colcon.colcon_core.environment:checking '/home/rokey/turtle_ws/install/turtle_coverage' for CMake config files
+[1.823s] Level 1:colcon.colcon_core.environment:checking '/home/rokey/turtle_ws/install/turtle_coverage/lib'
+[1.823s] Level 1:colcon.colcon_core.environment:checking '/home/rokey/turtle_ws/install/turtle_coverage/bin'
+[1.823s] Level 1:colcon.colcon_core.environment:checking '/home/rokey/turtle_ws/install/turtle_coverage/lib/pkgconfig/turtle_coverage.pc'
+[1.823s] Level 1:colcon.colcon_core.environment:checking '/home/rokey/turtle_ws/install/turtle_coverage/lib/python3.12/site-packages'
+[1.823s] Level 1:colcon.colcon_core.shell:create_environment_hook('turtle_coverage', 'pythonpath')
+[1.823s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rokey/turtle_ws/install/turtle_coverage/share/turtle_coverage/hook/pythonpath.ps1'
+[1.824s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rokey/turtle_ws/install/turtle_coverage/share/turtle_coverage/hook/pythonpath.dsv'
+[1.824s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rokey/turtle_ws/install/turtle_coverage/share/turtle_coverage/hook/pythonpath.sh'
+[1.825s] Level 1:colcon.colcon_core.environment:checking '/home/rokey/turtle_ws/install/turtle_coverage/bin'
+[1.825s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(turtle_coverage)
+[1.825s] INFO:colcon.colcon_core.shell:Creating package script '/home/rokey/turtle_ws/install/turtle_coverage/share/turtle_coverage/package.ps1'
+[1.827s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/rokey/turtle_ws/install/turtle_coverage/share/turtle_coverage/package.dsv'
+[1.827s] INFO:colcon.colcon_core.shell:Creating package script '/home/rokey/turtle_ws/install/turtle_coverage/share/turtle_coverage/package.sh'
+[1.828s] INFO:colcon.colcon_core.shell:Creating package script '/home/rokey/turtle_ws/install/turtle_coverage/share/turtle_coverage/package.bash'
+[1.829s] INFO:colcon.colcon_core.shell:Creating package script '/home/rokey/turtle_ws/install/turtle_coverage/share/turtle_coverage/package.zsh'
+[1.830s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/rokey/turtle_ws/install/turtle_coverage/share/colcon-core/packages/turtle_coverage)
+[1.830s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[1.831s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[1.831s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[1.831s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[1.836s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[1.837s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[1.837s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[1.852s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[1.852s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/rokey/turtle_ws/install/local_setup.ps1'
+[1.853s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/rokey/turtle_ws/install/_local_setup_util_ps1.py'
+[1.854s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/rokey/turtle_ws/install/setup.ps1'
+[1.856s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/rokey/turtle_ws/install/local_setup.sh'
+[1.857s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/rokey/turtle_ws/install/_local_setup_util_sh.py'
+[1.857s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/rokey/turtle_ws/install/setup.sh'
+[1.859s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/rokey/turtle_ws/install/local_setup.bash'
+[1.859s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/rokey/turtle_ws/install/setup.bash'
+[1.860s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/rokey/turtle_ws/install/local_setup.zsh'
+[1.862s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/rokey/turtle_ws/install/setup.zsh'
