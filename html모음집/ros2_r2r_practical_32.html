@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROS2 R2R 실전편 학습 정리 (영상 32)</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --ink: #1f2a37;
+      --muted: #5f6b7a;
+      --line: #dbe3ee;
+      --accent: #1f6feb;
+      --accent-2: #0f8a5f;
+      --soft: #eef5ff;
+      --code-bg: #0f172a;
+      --code-ink: #e5eefb;
+      --warn: #fff8e6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.65;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 60px; }
+    header.hero {
+      background: linear-gradient(135deg, #173b6c 0%, #245ea8 60%, #2f7dd6 100%);
+      color: #fff;
+      padding: 32px 28px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(23,59,108,.18);
+      margin-bottom: 24px;
+    }
+    .eyebrow { font-size: 13px; letter-spacing: .08em; opacity: .9; text-transform: uppercase; }
+    h1 { margin: 8px 0 10px; font-size: 32px; line-height: 1.25; }
+    .hero p { margin: 6px 0; color: #eaf2ff; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 14px; font-size: 14px; }
+    .meta span { background: rgba(255,255,255,.14); padding: 6px 10px; border-radius: 999px; }
+    .meta a { color: #fff; }
+    .grid { display: grid; grid-template-columns: 280px 1fr; gap: 22px; align-items: start; }
+    .toc, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(31,42,55,.04);
+    }
+    .toc { position: sticky; top: 16px; padding: 18px; }
+    .toc h2 { margin: 0 0 10px; font-size: 16px; }
+    .toc ul { margin: 0; padding-left: 18px; }
+    .toc li { margin: 7px 0; font-size: 14px; }
+    .toc a { color: #1c4f8f; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    main { min-width: 0; }
+    section.card { padding: 24px; margin-bottom: 20px; }
+    h2 { margin: 0 0 14px; font-size: 24px; color: #173b6c; }
+    h3 { margin: 22px 0 10px; font-size: 19px; color: #1f4f85; }
+    h4 { margin: 14px 0 8px; font-size: 16px; color: #234; }
+    p { margin: 10px 0; }
+    .note {
+      background: var(--warn);
+      border: 1px solid #f1df9a;
+      color: #6a5608;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .pill {
+      display: inline-block;
+      background: #eaf3ff;
+      color: #1d5da8;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: 14px; }
+    th, td { border: 1px solid var(--line); padding: 10px 10px; vertical-align: top; }
+    th { background: #f2f7fd; color: #20466f; text-align: left; }
+    td.time { white-space: nowrap; font-weight: 700; color: #1f5ea8; width: 92px; }
+    .chapter {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .chapter:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+    .timestamp {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f6a4a;
+      background: #eaf8f2;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    ul, ol { margin: 8px 0 10px 22px; }
+    li { margin: 5px 0; }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.55;
+      border: 1px solid #1e293b;
+      margin: 10px 0 12px;
+    }
+    code { font-family: "JetBrains Mono", "D2Coding", Consolas, monospace; }
+    .inline-code {
+      background: #f0f4f9;
+      border: 1px solid #dbe5f1;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-family: "JetBrains Mono", "D2Coding", Consolas, monospace;
+      font-size: .92em;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .mini {
+      background: #f8fbff;
+      border: 1px solid #dce8f7;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .problem {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 16px 6px;
+      margin: 14px 0;
+      background: #fcfdff;
+    }
+    .problem h3 { margin-top: 0; }
+    .answer {
+      background: #f5fbf8;
+      border: 1px solid #cfe8da;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 10px 0 12px;
+    }
+    .answer .label { font-weight: 800; color: #14724f; margin-bottom: 6px; }
+    .tip {
+      background: #f7f9fc;
+      border-left: 4px solid #5b8fd6;
+      padding: 10px 12px;
+      margin: 10px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    footer { color: var(--muted); font-size: 13px; margin-top: 18px; text-align: center; }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; }
+      .hero { box-shadow: none; }
+      .toc { position: static; }
+      .card, .toc { box-shadow: none; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">PinkLAB · R2R 실전편 학습 노트</div>
+      <h1>[ROS2] 실전편 한 번에 몰아보기<br/>영상 시간순 정리 + 실습 문제/해설</h1>
+      <p>대상: ROS2를 이제 막 배우는 학생 / 기준 영상: 핑크랩 PinkLAB 민형기 강사님 R2R 실전편</p>
+      <div class="meta">
+        <span>영상 길이: 8:36:41</span>
+        <span>플랫폼: ROS2 Jazzy (Ubuntu 24.04 기준 설명)</span>
+        <span>핵심 주제: OpenCV + ROS2, TF, Domain Bridge, PID/StateMachine, Raspberry Pi</span>
+        <span><a href="https://www.youtube.com/watch?v=rNqT_xDLsbU&list=PL0xYz_4oqpvjyrCQKB1eiAbZG-bCDe98_&index=32" target="_blank" rel="noopener">원본 영상 링크</a></span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <nav class="toc">
+        <h2>목차</h2>
+        <ul>
+          <li><a href="#overview">1. 영상 개요</a></li>
+          <li><a href="#timeline">2. 시간순 목차/요약</a></li>
+          <li><a href="#chapters">3. 챕터별 설명 + 코드</a></li>
+          <li><a href="#commands">4. 자주 쓰는 명령어 모음</a></li>
+          <li><a href="#practice">5. 추가 응용 문제 (6문제)</a></li>
+          <li><a href="#answers">6. 답안 코드 + 해설</a></li>
+          <li><a href="#checklist">7. 복습 체크리스트</a></li>
+        </ul>
+      </nav>
+
+      <main>
+        <section id="overview" class="card">
+          <h2>1. 영상 개요</h2>
+          <p>이 영상은 PinkLAB의 <strong>R2R(Rush To ROS) 실전편</strong>을 한 번에 몰아보는 긴 강의입니다. 기초/응용편 이후에 "심화편"으로 바로 가기보다, 실제로 자주 부딪히는 실전 주제를 묶어서 다룹니다. 특히 <strong>ROS2 Jazzy + Ubuntu 24.04</strong> 환경을 기준으로 설명하며, 카메라/영상 처리, TF, 도메인 분리/브리지, turtlesim 기반 제어(PID/상태머신), 라즈베리파이 센서 연동까지 이어집니다.</p>
+          <div class="two-col">
+            <div class="mini">
+              <h4>이 영상에서 배우는 큰 흐름</h4>
+              <ul>
+                <li>ROS2 개발 환경을 다시 정리하고 Jazzy 설치 감각 잡기</li>
+                <li><span class="inline-code">usb_cam</span> / <span class="inline-code">cv_bridge</span> / OpenCV로 영상 토픽 처리</li>
+                <li>파라미터(YAML)와 launch로 노드 동작을 유연하게 바꾸기</li>
+                <li>TF 브로드캐스트/구독으로 좌표계 이해하기</li>
+                <li>ROS_DOMAIN_ID와 domain bridge로 네트워크 분리/연결 이해하기</li>
+                <li>turtlesim으로 PID 제어와 상태머신(State Machine) 설계 연습</li>
+                <li>Raspberry Pi 5 + 초음파 센서 값을 ROS2 토픽으로 발행</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h4>초보자가 특히 볼 포인트</h4>
+              <ul>
+                <li><strong>토픽은 데이터 흐름</strong>, 파라미터는 <strong>설정값</strong>, launch는 <strong>실행 묶음</strong>이라는 역할 구분</li>
+                <li>영상은 데이터가 커서 <strong>해상도/FPS/네트워크 부하</strong>를 항상 의식해야 함</li>
+                <li>제어 코드는 "동작"보다 <strong>상태를 나누는 구조</strong>가 중요해짐</li>
+                <li>시뮬레이션(turtlesim)에서 연습한 구조를 실제 로봇/라즈베리파이로 옮길 수 있음</li>
+              </ul>
+            </div>
+          </div>
+          <p class="note"><strong>정리 기준:</strong> 아래 내용은 YouTube 챕터(타임스탬프)와 영상의 자동 생성 한국어 자막/메타데이터를 바탕으로 학습용으로 재구성한 노트입니다. 자동 자막 특성상 일부 단어(예: 브릿지/브릿시, 제치/Jazzy 등)는 오탈자가 있을 수 있어, 코드는 ROS2 Jazzy 기준의 표준 형태로 정리했습니다.</p>
+        </section>
+
+        <section id="timeline" class="card">
+          <h2>2. 시간순 목차/요약</h2>
+          <table>
+            <thead>
+              <tr><th>시간</th><th>챕터</th><th>핵심 내용</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="time">00:00</td><td>인트로</td><td>실전편 시작, 강의 흐름 안내</td></tr>
+              <tr><td class="time">00:03</td><td>0. ROS2 실전 과정 소개</td><td>R2R 시리즈 위치(기초/응용/실전/심화), Humble→Jazzy 전환 배경</td></tr>
+              <tr><td class="time">10:32</td><td>1. 또 bashrc 이야기</td><td>환경 설정 반복의 중요성, bashrc/source 개념 점검</td></tr>
+              <tr><td class="time">29:38</td><td>2. ROS2 Jazzy 설치</td><td>Ubuntu 24.04 + Jazzy 설치 흐름, 공식 문서 따라 설치</td></tr>
+              <tr><td class="time">51:23</td><td>1-1. usb_cam 패키지로 USB 카메라 활성화 1</td><td>usb_cam 패키지 설치, 카메라 노드 실행, 토픽 확인</td></tr>
+              <tr><td class="time">1:04:18</td><td>1-2. usb_cam 패키지로 USB 카메라 활성화 2</td><td>해상도/프레임/인코딩 등 카메라 설정과 네트워크 부하 감각</td></tr>
+              <tr><td class="time">1:19:03</td><td>1-3. cv_bridge로 OpenCV 영상 토픽 발행</td><td>OpenCV 프레임을 ROS2 Image 메시지로 변환/발행</td></tr>
+              <tr><td class="time">1:39:29</td><td>1-4. OpenCV 영상에 parameter 적용</td><td>YAML 파라미터 선언/로드, 노드 설정 분리</td></tr>
+              <tr><td class="time">1:59:43</td><td>1-5. FPS/size 조절</td><td>타이머 주기와 resize로 FPS/해상도 제어</td></tr>
+              <tr><td class="time">2:07:27</td><td>1-6. HSV 채도/명도 조절 패키지 만들기</td><td>RGB/BGR 대신 HSV 관점, 파라미터 기반 영상 변환 노드 설계</td></tr>
+              <tr><td class="time">2:27:15</td><td>1-7. HSV 패키지 사용 실습</td><td>패키지 실행/파라미터 변경/결과 확인</td></tr>
+              <tr><td class="time">2:35:26</td><td>1-8. Canny Edge Detector 구현</td><td>엣지 검출 파이프라인(blur → canny) ROS2 노드화</td></tr>
+              <tr><td class="time">2:51:27</td><td>1-9. Cartoon 스타일 만들기</td><td>엣지+블러/양자화 조합으로 카툰 효과 만들기</td></tr>
+              <tr><td class="time">3:03:12</td><td>1-10. Optical Flow node 만들기</td><td>프레임 간 움직임(Optical Flow) 추적 노드 구성</td></tr>
+              <tr><td class="time">3:18:58</td><td>2-1. 간단한 TF Broadcaster</td><td>TF 개념, transform 브로드캐스트</td></tr>
+              <tr><td class="time">3:40:59</td><td>2-2. Quaternion으로 자세 설정</td><td>오일러/쿼터니언 개념, 회전 자세 TF 반영</td></tr>
+              <tr><td class="time">3:52:16</td><td>2-3. TF child frame 추가</td><td>부모-자식 프레임 트리 구성</td></tr>
+              <tr><td class="time">4:07:55</td><td>2-4. TF frame 정보 구독</td><td>TF listener로 프레임 간 변환 조회</td></tr>
+              <tr><td class="time">4:36:23</td><td>3-1. 다른 ROS_DOMAIN_ID로 토픽 발행</td><td>도메인 분리 개념, 같은 코드/다른 도메인 통신 확인</td></tr>
+              <tr><td class="time">4:52:48</td><td>3-2. 다른 DOMAIN_ID의 turtlesim 다루기</td><td>도메인 분리 환경에서 turtlesim 제어</td></tr>
+              <tr><td class="time">5:03:29</td><td>3-3. ROS DOMAIN BRIDGE 사용</td><td>분리된 도메인 사이를 브리지로 연결</td></tr>
+              <tr><td class="time">5:12:51</td><td>4-1. turtlesim 특정 각도로 이동하는 단순 코드</td><td>각도 제어의 기본 아이디어(오차 계산)</td></tr>
+              <tr><td class="time">5:40:02</td><td>4-2. PID 제어기로 turtlesim 각도 제어</td><td>P/I/D 항의 역할, 각속도 제어</td></tr>
+              <tr><td class="time">6:06:39</td><td>4-3. 두 개의 PID로 위치 제어</td><td>거리 PID + 각도 PID 결합</td></tr>
+              <tr><td class="time">6:30:42</td><td>4-4. PID 상태 모니터링</td><td>상태/오차/출력 관찰의 중요성</td></tr>
+              <tr><td class="time">6:52:15</td><td>4-5. 주행 제어기를 state로 나눠 구현</td><td>회전→직진→정지 같은 상태 분리</td></tr>
+              <tr><td class="time">7:14:47</td><td>4-6. StateMachine으로 구현</td><td>코드 구조를 상태머신으로 정리</td></tr>
+              <tr><td class="time">7:33:09</td><td>4-7. QT로 StateMachine 모니터링</td><td>GUI로 상태/목표/동작을 시각화</td></tr>
+              <tr><td class="time">7:50:56</td><td>5-1. 라즈베리파이5에 ROS2 Jazzy 설치</td><td>실물 보드에 ROS2 환경 구축</td></tr>
+              <tr><td class="time">8:11:44</td><td>5-2. 라즈베리파이 초음파 센서 토픽 발행</td><td>GPIO 센서값을 ROS2 토픽으로 publish</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="chapters" class="card">
+          <h2>3. 챕터별 설명 + 핵심 코드</h2>
+
+          <div class="chapter">
+            <span class="timestamp">00:00 ~ 00:03</span>
+            <h3>인트로</h3>
+            <p>R2R 실전편의 시작. 전체 강의는 "설치 → 영상 → TF → 도메인 → 제어 → 라즈베리파이"로 길게 이어집니다.</p>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">00:03 ~ 10:32</span>
+            <h3>0. ROS2 실전 과정 소개</h3>
+            <p>기존 R2R 기초편/응용편에 이어 실전편을 추가한 이유를 설명합니다. 원래는 심화편(URDF/SLAM/Navigation)으로 가려 했지만, Ubuntu 24.04 + ROS2 Jazzy 전환 시점과 실무에서 자주 막히는 주제를 먼저 정리하려는 목적입니다.</p>
+            <ul>
+              <li>Humble(22.04) 중심 자료가 많지만, Jazzy(24.04)로 넘어가는 흐름을 함께 다룸.</li>
+              <li>실전편은 "바로 써먹는 기술 묶음" 성격: 영상, TF, 도메인, 제어, Pi 연동.</li>
+              <li>버전이 달라도 ROS2 핵심 개념(노드/토픽/파라미터/런치)은 그대로 이어짐.</li>
+            </ul>
+            <div class="tip"><strong>포인트:</strong> 버전 이름보다 <em>개념의 역할</em>을 이해하면 Humble ↔ Jazzy 전환이 훨씬 쉬워집니다.</div>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">10:32 ~ 29:38</span>
+            <h3>1. 또 bashrc 이야기</h3>
+            <p>ROS2에서 가장 자주 나오는 환경 설정 파일(<span class="inline-code">~/.bashrc</span>)을 다시 점검합니다. 터미널을 열 때마다 ROS2 환경이 자동으로 잡히지 않으면 <span class="inline-code">ros2</span> 명령이나 패키지를 못 찾는 문제가 생깁니다.</p>
+            <ul>
+              <li><span class="inline-code">source /opt/ros/jazzy/setup.bash</span> : ROS2 기본 환경 로드</li>
+              <li><span class="inline-code">source ~/ros2_ws/install/setup.bash</span> : 내 워크스페이스 오버레이</li>
+              <li>환경이 꼬이면 "어떤 setup.bash를 source 했는지"부터 확인</li>
+            </ul>
+            <pre><code># ~/.bashrc 예시 (Jazzy)
+source /opt/ros/jazzy/setup.bash
+source ~/ros2_ws/install/setup.bash
+
+# 편의 alias (선택)
+alias sb='source ~/.bashrc'
+alias cw='cd ~/ros2_ws'
+alias cs='cd ~/ros2_ws/src'
+alias cb='cd ~/ros2_ws &amp;&amp; colcon build --symlink-install'</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">29:38 ~ 51:23</span>
+            <h3>2. ROS2 Jazzy 설치</h3>
+            <p>Ubuntu 24.04 환경에서 ROS2 Jazzy를 설치하는 흐름을 안내합니다. 영상에서는 공식 문서의 "Debian package 설치"를 따라가는 방식을 권장합니다. (명령은 버전에 따라 조금씩 바뀔 수 있으니 공식 문서 확인 권장)</p>
+            <ul>
+              <li>ROS2는 OS 버전과 짝이 맞음: Ubuntu 24.04 ↔ Jazzy.</li>
+              <li>설치 후 <span class="inline-code">ros2 doctor</span>, <span class="inline-code">ros2 run demo_nodes_cpp talker</span> 같은 기본 확인이 유용.</li>
+              <li>강의는 바이너리(apt) 설치 기준으로 설명.</li>
+            </ul>
+            <pre><code># 설치 확인 (설치 완료 후)
+source /opt/ros/jazzy/setup.bash
+ros2 --help
+ros2 doctor
+
+# 간단 동작 확인 (터미널 2개)
+ros2 run demo_nodes_cpp talker
+ros2 run demo_nodes_cpp listener</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">51:23 ~ 1:04:18</span>
+            <h3>1-1. usb_cam 패키지로 USB 카메라 활성화 하기 1</h3>
+            <p>USB 카메라를 ROS2 토픽으로 바로 내보내 주는 <span class="inline-code">usb_cam</span> 패키지를 설치/실행합니다. 카메라가 연결되면 영상이 <span class="inline-code">sensor_msgs/msg/Image</span> 형태의 토픽으로 발행됩니다.</p>
+            <ul>
+              <li>패키지 설치: <span class="inline-code">sudo apt install ros-jazzy-usb-cam</span> (Humble이면 humble)</li>
+              <li>실행 후 <span class="inline-code">ros2 topic list</span>로 이미지 토픽 확인</li>
+              <li><span class="inline-code">rqt_image_view</span> 또는 <span class="inline-code">rviz2</span>로 영상 확인</li>
+            </ul>
+            <pre><code># 설치 (Ubuntu 24.04 / Jazzy)
+sudo apt update
+sudo apt install ros-jazzy-usb-cam ros-jazzy-rqt-image-view
+
+# 실행 (패키지/실행파일 이름은 환경에 따라 다를 수 있음)
+ros2 run usb_cam usb_cam_node_exe
+
+# 다른 터미널에서 확인
+ros2 topic list
+ros2 topic hz /image_raw
+ros2 run rqt_image_view rqt_image_view</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">1:04:18 ~ 1:19:03</span>
+            <h3>1-2. usb_cam 패키지로 USB 카메라 활성화 하기 2</h3>
+            <p>카메라 해상도/프레임레이트/픽셀 포맷 등을 조정합니다. 영상 토픽은 용량이 크기 때문에 네트워크와 CPU 부하를 바로 체감하게 됩니다. 지원하지 않는 해상도/FPS를 넣으면 에러가 날 수 있으므로 카메라가 지원하는 모드를 확인해야 합니다.</p>
+            <ul>
+              <li>해상도(width/height), fps를 낮추면 통신 부담이 줄어듦.</li>
+              <li>원격(SSH) 환경에서는 압축/해상도/프레임 설정이 특히 중요.</li>
+              <li>"카메라가 지원하는 값"과 "내가 원하는 값"을 구분해서 봐야 함.</li>
+            </ul>
+            <pre><code># 예: 파라미터를 지정해 실행 (파라미터 이름은 패키지 버전에 따라 확인)
+ros2 run usb_cam usb_cam_node_exe --ros-args \
+  -p video_device:=/dev/video0 \
+  -p image_width:=640 \
+  -p image_height:=480 \
+  -p framerate:=30.0
+
+# 현재 파라미터 확인
+ros2 param list /usb_cam
+ros2 param get /usb_cam image_width</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">1:19:03 ~ 1:39:29</span>
+            <h3>1-3. cv_bridge로 OpenCV 영상 토픽 발행 해보기</h3>
+            <p>이번에는 <span class="inline-code">usb_cam</span> 대신 OpenCV로 직접 카메라를 열고, 프레임을 ROS2 토픽으로 발행합니다. OpenCV 이미지(numpy 배열)와 ROS2 Image 메시지를 서로 바꿔주는 것이 <span class="inline-code">cv_bridge</span>입니다.</p>
+            <ul>
+              <li>OpenCV로 읽기 → 가공 가능 → <span class="inline-code">CvBridge.imgmsg_to_cv2 / cv2_to_imgmsg</span> → publish</li>
+              <li>직접 처리하면 리사이즈/필터/디버깅을 내 마음대로 넣기 쉬움.</li>
+              <li>의존성: <span class="inline-code">opencv-python</span>, <span class="inline-code">cv_bridge</span>, <span class="inline-code">sensor_msgs</span></li>
+            </ul>
+            <pre><code># 의존성 (예시)
+sudo apt install ros-jazzy-cv-bridge ros-jazzy-image-transport python3-opencv
+pip3 install --upgrade pip
+
+# 패키지 생성 (워크스페이스 src에서)
+ros2 pkg create --build-type ament_python my_opencv_tutorials \
+  --dependencies rclpy sensor_msgs cv_bridge</code></pre>
+            <pre><code># my_opencv_tutorials/img_publisher.py (핵심 예시)
+import cv2
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import Image
+from cv_bridge import CvBridge
+
+class ImagePublisher(Node):
+    def __init__(self):
+        super().__init__('image_publisher')
+        self.pub = self.create_publisher(Image, 'image_raw', 10)
+        self.timer = self.create_timer(1/30, self.on_timer)  # 30 FPS
+        self.cap = cv2.VideoCapture(0)
+        self.bridge = CvBridge()
+
+    def on_timer(self):
+        ok, frame = self.cap.read()
+        if not ok:
+            self.get_logger().warn('camera frame read failed')
+            return
+        msg = self.bridge.cv2_to_imgmsg(frame, encoding='bgr8')
+        self.pub.publish(msg)
+
+def main():
+    rclpy.init()
+    node = ImagePublisher()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">1:39:29 ~ 1:59:43</span>
+            <h3>1-4. OpenCV로 읽은 영상에 parameter 적용하기</h3>
+            <p>하드코딩 대신 ROS2 파라미터로 영상 크기/카메라 번호/FPS를 바꿀 수 있게 만듭니다. 핵심은 <strong>파라미터 선언(declare)</strong> → <strong>값 읽기(get)</strong> → <strong>YAML/launch로 주입</strong> 흐름입니다.</p>
+            <ul>
+              <li>YAML 파일에 <span class="inline-code">노드이름:</span> → <span class="inline-code">ros__parameters:</span> 구조를 맞춰야 함.</li>
+              <li>파라미터 이름 오타(언더바 개수 등)에 주의.</li>
+              <li>설정을 코드 밖으로 빼면 재빌드/수정이 줄어듦.</li>
+            </ul>
+            <pre><code># config/size.yaml (예시)
+image_publisher:
+  ros__parameters:
+    width: 320
+    height: 240
+    camera_device: 0
+    fps: 30.0</code></pre>
+            <pre><code># 파라미터 선언/사용 (노드 내부)
+self.declare_parameter('width', 640)
+self.declare_parameter('height', 480)
+self.declare_parameter('camera_device', 0)
+self.declare_parameter('fps', 30.0)
+
+self.width = self.get_parameter('width').value
+self.height = self.get_parameter('height').value
+self.device = self.get_parameter('camera_device').value
+self.fps = float(self.get_parameter('fps').value)</code></pre>
+          </div>
+          <div class="chapter">
+            <span class="timestamp">1:59:43 ~ 2:07:27</span>
+            <h3>1-5. OpenCV에서 직접 받은 영상을 ROS2에서 FPS, size 조절하기</h3>
+            <p>선언한 파라미터를 실제 영상 처리에 적용합니다. <span class="inline-code">cv2.resize()</span>로 해상도를 줄이고, 타이머 주기를 <span class="inline-code">1/fps</span>로 바꿔 publish 속도를 조절합니다.</p>
+            <ul>
+              <li>FPS를 낮추면 CPU/네트워크 부담 감소, 대신 영상이 덜 부드러움.</li>
+              <li>해상도를 줄이면 후처리(OpenCV) 속도도 좋아짐.</li>
+              <li>카메라가 주는 FPS와 노드가 publish하는 FPS는 다를 수 있음(타이머 기준).</li>
+            </ul>
+            <pre><code># 적용 예시
+self.cap = cv2.VideoCapture(self.device)
+self.timer = self.create_timer(1.0 / self.fps, self.on_timer)
+
+def on_timer(self):
+    ok, frame = self.cap.read()
+    if not ok:
+        return
+    frame = cv2.resize(frame, (self.width, self.height))
+    msg = self.bridge.cv2_to_imgmsg(frame, encoding='bgr8')
+    self.pub.publish(msg)</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">2:07:27 ~ 2:27:15</span>
+            <h3>1-6. HSV 색 체계를 이용한 채도, 명도 조절 패키지 만들어보기</h3>
+            <p>BGR/RGB는 직관적이지만 밝기/색상 조절에는 HSV가 편한 경우가 많습니다. HSV는 Hue(색상), Saturation(채도), Value(명도)로 나뉘어 "색은 유지하면서 밝기/채도만" 다루기 쉽습니다.</p>
+            <ul>
+              <li>입력: <span class="inline-code">/image_raw</span> 구독 → 처리 → 출력 토픽 publish</li>
+              <li>파라미터로 saturation/value 배율을 조절하면 실험이 쉬움</li>
+              <li>색 기반 추적(마스크) 같은 다음 단계의 기초가 됨</li>
+            </ul>
+            <pre><code># hsv_converter.py (핵심 아이디어)
+import cv2, numpy as np
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import Image
+from cv_bridge import CvBridge
+
+class HsvConverter(Node):
+    def __init__(self):
+        super().__init__('hsv_converter')
+        self.declare_parameter('s_scale', 1.2)  # 채도 배율
+        self.declare_parameter('v_scale', 1.0)  # 명도 배율
+        self.sub = self.create_subscription(Image, 'image_raw', self.cb, 10)
+        self.pub = self.create_publisher(Image, 'image_hsv_tuned', 10)
+        self.bridge = CvBridge()
+
+    def cb(self, msg):
+        frame = self.bridge.imgmsg_to_cv2(msg, 'bgr8')
+        hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV).astype(np.float32)
+        s_scale = float(self.get_parameter('s_scale').value)
+        v_scale = float(self.get_parameter('v_scale').value)
+        hsv[..., 1] = np.clip(hsv[..., 1] * s_scale, 0, 255)
+        hsv[..., 2] = np.clip(hsv[..., 2] * v_scale, 0, 255)
+        out = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
+        self.pub.publish(self.bridge.cv2_to_imgmsg(out, 'bgr8'))</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">2:27:15 ~ 2:35:26</span>
+            <h3>1-7. HSV 패키지 사용해보기 (실습)</h3>
+            <p>만든 패키지를 실제로 실행하며 파라미터를 바꿔 결과를 확인합니다. 영상에서는 GitHub 저장소의 실습 코드를 클론해서 빌드/실행하는 흐름을 보여줍니다.</p>
+            <pre><code># 실습 흐름 예시
+mkdir -p ~/my_opencv_tutorials/src
+cd ~/my_opencv_tutorials/src
+# git clone &lt;실습 코드 저장소&gt;
+cd ~/my_opencv_tutorials
+colcon build --symlink-install
+source install/setup.bash
+
+# 실행 (예시)
+ros2 run my_opencv_tutorials img_publisher
+ros2 run my_opencv_tutorials hsv_converter --ros-args -p s_scale:=1.5 -p v_scale:=1.1</code></pre>
+            <div class="tip">실행이 안 될 때는 <span class="inline-code">source install/setup.bash</span>를 했는지, 토픽 이름이 맞는지(<span class="inline-code">ros2 topic list</span>)부터 확인하세요.</div>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">2:35:26 ~ 2:51:27</span>
+            <h3>1-8. ROS2에서 Canny Edge Detector 구현하기</h3>
+            <p>OpenCV의 대표적인 엣지 검출기인 Canny를 ROS2 노드로 구성합니다. 일반적인 흐름은 <strong>그레이스케일 → 블러 → Canny</strong>입니다. 임계값(threshold1/2)을 파라미터로 두면 환경(조명)에 맞춰 튜닝하기 좋습니다.</p>
+            <pre><code># canny_edge.py (핵심)
+import cv2, rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import Image
+from cv_bridge import CvBridge
+
+class CannyNode(Node):
+    def __init__(self):
+        super().__init__('canny_edge')
+        self.declare_parameter('th1', 100)
+        self.declare_parameter('th2', 200)
+        self.bridge = CvBridge()
+        self.sub = self.create_subscription(Image, 'image_raw', self.cb, 10)
+        self.pub = self.create_publisher(Image, 'image_canny', 10)
+
+    def cb(self, msg):
+        frame = self.bridge.imgmsg_to_cv2(msg, 'bgr8')
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        blur = cv2.GaussianBlur(gray, (5, 5), 1.2)
+        th1 = int(self.get_parameter('th1').value)
+        th2 = int(self.get_parameter('th2').value)
+        edges = cv2.Canny(blur, th1, th2)
+        edges_bgr = cv2.cvtColor(edges, cv2.COLOR_GRAY2BGR)
+        self.pub.publish(self.bridge.cv2_to_imgmsg(edges_bgr, 'bgr8'))</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">2:51:27 ~ 3:03:12</span>
+            <h3>1-9. Cartoon 스타일 만들기</h3>
+            <p>엣지 검출과 색 단순화를 조합해 카툰풍 영상을 만듭니다. 방법은 다양하지만, 실습에서는 "엣지 마스크 + 부드러운 색 영역"을 합치는 방식이 이해하기 쉽습니다.</p>
+            <pre><code># cartoon.py (간단 버전)
+gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+gray = cv2.medianBlur(gray, 5)
+edges = cv2.adaptiveThreshold(gray, 255,
+    cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY, 9, 9)
+
+color = cv2.bilateralFilter(frame, d=9, sigmaColor=75, sigmaSpace=75)
+cartoon = cv2.bitwise_and(color, color, mask=edges)
+self.pub.publish(self.bridge.cv2_to_imgmsg(cartoon, 'bgr8'))</code></pre>
+            <p class="note">포인트는 "정답 필터"보다, 입력 토픽 → OpenCV 처리 → 출력 토픽 구조를 ROS2 노드로 재사용 가능하게 만드는 것입니다.</p>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">3:03:12 ~ 3:18:58</span>
+            <h3>1-10. Optical Flow node 만들기</h3>
+            <p>연속된 프레임 사이의 움직임 벡터를 추정하는 Optical Flow를 ROS2 노드로 구성합니다. 이전 프레임과 현재 프레임을 비교하므로, 노드 내부에 "이전 프레임 상태"를 저장해야 합니다.</p>
+            <pre><code># optical_flow.py (Farneback 예시 핵심)
+import cv2, numpy as np
+
+# __init__
+self.prev_gray = None
+
+# callback
+frame = self.bridge.imgmsg_to_cv2(msg, 'bgr8')
+gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+if self.prev_gray is None:
+    self.prev_gray = gray
+    return
+
+flow = cv2.calcOpticalFlowFarneback(
+    self.prev_gray, gray, None,
+    0.5, 3, 15, 3, 5, 1.2, 0)
+
+mag, ang = cv2.cartToPolar(flow[..., 0], flow[..., 1])
+hsv = np.zeros_like(frame)
+hsv[..., 1] = 255
+hsv[..., 0] = ang * 180 / np.pi / 2
+hsv[..., 2] = cv2.normalize(mag, None, 0, 255, cv2.NORM_MINMAX)
+vis = cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)
+self.prev_gray = gray
+self.pub.publish(self.bridge.cv2_to_imgmsg(vis, 'bgr8'))</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">3:18:58 ~ 3:40:59</span>
+            <h3>2-1. 간단한 TF를 Broadcaster 해보기</h3>
+            <p>TF(Transform)는 좌표계(frame) 사이의 관계를 표현합니다. 로봇에서는 "map → odom → base_link → camera_link"처럼 프레임이 연결됩니다. 이 챕터에서는 TF broadcaster를 만들어 좌표 변환을 publish합니다.</p>
+            <ul>
+              <li>TF는 "누가 어디에 있는지"를 시간과 함께 공유하는 시스템.</li>
+              <li>센서 데이터를 로봇 기준/지도 기준으로 해석하려면 TF가 필요.</li>
+              <li>보통 <span class="inline-code">TransformBroadcaster</span>를 사용.</li>
+            </ul>
+            <pre><code># tf_broadcaster.py (핵심)
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import TransformStamped
+from tf2_ros import TransformBroadcaster
+
+class SimpleTF(Node):
+    def __init__(self):
+        super().__init__('simple_tf_broadcaster')
+        self.br = TransformBroadcaster(self)
+        self.t = 0.0
+        self.timer = self.create_timer(0.1, self.on_timer)
+
+    def on_timer(self):
+        msg = TransformStamped()
+        msg.header.stamp = self.get_clock().now().to_msg()
+        msg.header.frame_id = 'world'
+        msg.child_frame_id = 'base_link'
+        msg.transform.translation.x = self.t
+        msg.transform.translation.y = 0.0
+        msg.transform.translation.z = 0.0
+        msg.transform.rotation.w = 1.0
+        self.br.sendTransform(msg)
+        self.t += 0.01</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">3:40:59 ~ 3:52:16</span>
+            <h3>2-2. Quaternion을 활용하여 TF에서 자세 설정해보기</h3>
+            <p>회전을 오일러각(roll, pitch, yaw)으로 생각하더라도 TF 메시지에는 quaternion(x,y,z,w)으로 넣는 경우가 많습니다. <span class="inline-code">tf_transformations</span> 또는 직접 변환 함수로 yaw를 quaternion으로 바꿔 넣습니다.</p>
+            <pre><code># yaw(라디안) -> quaternion 예시
+import math
+
+def yaw_to_quat(yaw):
+    return (0.0, 0.0, math.sin(yaw/2.0), math.cos(yaw/2.0))
+
+qz = math.sin(yaw / 2.0)
+qw = math.cos(yaw / 2.0)
+msg.transform.rotation.z = qz
+msg.transform.rotation.w = qw</code></pre>
+            <div class="tip">2D 이동 로봇(turtlesim 류)은 보통 roll/pitch=0, yaw만 바뀌므로 yaw→quaternion만 알아도 충분한 경우가 많습니다.</div>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">3:52:16 ~ 4:07:55</span>
+            <h3>2-3. ROS2 TF에서 child frame 추가해보기</h3>
+            <p>하나의 부모 프레임 아래에 자식 프레임을 붙여 프레임 트리를 확장합니다. 예를 들어 <span class="inline-code">world → base_link → camera_link</span> 구조를 만들면 카메라 위치를 로봇 기준으로 표현할 수 있습니다.</p>
+            <pre><code># child frame 추가 (같은 타이머에서 두 개 publish 가능)
+t1 = TransformStamped()
+t1.header.stamp = now
+t1.header.frame_id = 'world'
+t1.child_frame_id = 'base_link'
+# ... base_link transform 채우기
+
+t2 = TransformStamped()
+t2.header.stamp = now
+t2.header.frame_id = 'base_link'
+t2.child_frame_id = 'camera_link'
+t2.transform.translation.x = 0.2
+t2.transform.translation.z = 0.1
+t2.transform.rotation.w = 1.0
+
+self.br.sendTransform([t1, t2])</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">4:07:55 ~ 4:36:23</span>
+            <h3>2-4. ROS2 TF에서 frame 정보 구독해보기</h3>
+            <p>브로드캐스트한 TF를 listener로 조회합니다. <span class="inline-code">lookup_transform()</span>으로 두 프레임 사이의 상대 위치/자세를 얻을 수 있습니다.</p>
+            <pre><code># tf_listener.py (핵심)
+from tf2_ros import Buffer, TransformListener
+
+self.buffer = Buffer()
+self.listener = TransformListener(self.buffer, self)
+self.timer = self.create_timer(0.5, self.on_timer)
+
+def on_timer(self):
+    try:
+        tf = self.buffer.lookup_transform('world', 'camera_link', rclpy.time.Time())
+        t = tf.transform.translation
+        self.get_logger().info(f'camera_link x={t.x:.2f}, y={t.y:.2f}, z={t.z:.2f}')
+    except Exception as e:
+        self.get_logger().warn(f'tf not ready: {e}')</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">4:36:23 ~ 4:52:48</span>
+            <h3>3-1. 하나의 노드에서 서로 다른 ROS_DOMAIN_ID에 토픽 발행 해보기</h3>
+            <p>ROS2 DDS 통신은 기본적으로 <span class="inline-code">ROS_DOMAIN_ID</span>가 같은 노드끼리 잘 보입니다. 도메인을 다르게 하면 같은 네트워크에 있어도 통신이 분리됩니다. 실습/로봇 여러 대 운영에서 충돌 방지에 중요합니다.</p>
+            <pre><code># 터미널 A (도메인 10)
+export ROS_DOMAIN_ID=10
+ros2 run demo_nodes_cpp talker
+
+# 터미널 B (도메인 20) - A의 토픽이 안 보임
+export ROS_DOMAIN_ID=20
+ros2 topic list</code></pre>
+            <p class="tip">같은 PC에서 테스트할 때도 터미널마다 DOMAIN_ID를 다르게 주면 "왜 토픽이 안 보이지?" 문제를 재현/이해할 수 있습니다.</p>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">4:52:48 ~ 5:03:29</span>
+            <h3>3-2. 하나의 노드에서 서로 다른 ROS_DOMAIN_ID를 가진 turtlesim 다루기</h3>
+            <p>turtlesim을 서로 다른 도메인에서 띄워 보고, 같은 명령이 어느 거북이에 적용되는지 확인합니다. 도메인 분리는 편리하지만, 반대로 "연결하고 싶은데 안 되는" 원인이 되기도 합니다.</p>
+            <pre><code># 터미널 A
+export ROS_DOMAIN_ID=11
+ros2 run turtlesim turtlesim_node
+
+# 터미널 B
+export ROS_DOMAIN_ID=12
+ros2 run turtlesim turtlesim_node
+
+# 터미널 C (도메인 11에만 명령)
+export ROS_DOMAIN_ID=11
+ros2 topic pub /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}}" -r 10</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">5:03:29 ~ 5:12:51</span>
+            <h3>3-3. ROS DOMAIN BRIDGE 사용해보기</h3>
+            <p>도메인이 다르면 기본적으로 안 보이지만, 필요한 토픽만 선택해서 연결할 수 있습니다. 이때 사용하는 것이 domain bridge 개념입니다. (환경에 따라 <span class="inline-code">domain_bridge</span> 패키지 사용)</p>
+            <pre><code># 개념 예시: domain 11의 /cmd_vel을 domain 12로 브리지
+# (정확한 실행 옵션/설정은 사용하는 domain_bridge 버전에 맞춰 확인)
+ros2 run domain_bridge domain_bridge &lt;bridge_config.yaml&gt;</code></pre>
+            <pre><code># bridge_config.yaml 개념 예시
+from_domain: 11
+to_domain: 12
+topics:
+  /turtle1/cmd_vel:
+    type: geometry_msgs/msg/Twist</code></pre>
+            <p class="note">핵심은 "도메인으로 분리"하고 "브리지로 필요한 것만 연결"하는 패턴입니다.</p>
+          </div>
+          <div class="chapter">
+            <span class="timestamp">5:12:51 ~ 5:40:02</span>
+            <h3>4-1. Turtlesim이 특정 각도로 이동하는 단순 코드 작성해보기</h3>
+            <p>turtlesim의 현재 자세(<span class="inline-code">/turtle1/pose</span>)를 구독하고, 목표 각도와의 오차를 계산해 <span class="inline-code">/turtle1/cmd_vel</span>의 angular.z를 제어합니다. PID 이전에 "오차 = 목표 - 현재" 개념을 먼저 잡는 단계입니다.</p>
+            <pre><code># angle_simple.py (핵심)
+import math, rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import Twist
+from turtlesim.msg import Pose
+
+class TurnToAngle(Node):
+    def __init__(self):
+        super().__init__('turn_to_angle')
+        self.target = math.radians(90)   # 목표 각도
+        self.pose = None
+        self.sub = self.create_subscription(Pose, '/turtle1/pose', self.on_pose, 10)
+        self.pub = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)
+        self.timer = self.create_timer(0.05, self.control)
+
+    def on_pose(self, msg):
+        self.pose = msg
+
+    def control(self):
+        if self.pose is None:
+            return
+        err = self.target - self.pose.theta
+        # 각도 오차를 -pi~pi로 정규화
+        err = math.atan2(math.sin(err), math.cos(err))
+        cmd = Twist()
+        if abs(err) > 0.01:
+            cmd.angular.z = 1.5 * err   # 단순 비례 제어
+        self.pub.publish(cmd)</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">5:40:02 ~ 6:06:39</span>
+            <h3>4-2. PID 제어기로 turtlesim 각도 제어하기</h3>
+            <p>단순 비례 제어에 적분(I), 미분(D)을 더해 PID 제어를 만듭니다. 각 항의 역할은 다음과 같습니다.</p>
+            <ul>
+              <li><strong>P</strong>: 현재 오차에 비례해 빠르게 반응</li>
+              <li><strong>I</strong>: 누적 오차를 보정(정상 상태 오차 줄임)</li>
+              <li><strong>D</strong>: 급격한 변화 억제(오버슈트/진동 완화)</li>
+            </ul>
+            <pre><code># pid_angle.py (핵심)
+class Pid:
+    def __init__(self, kp, ki, kd, limit=2.0):
+        self.kp, self.ki, self.kd = kp, ki, kd
+        self.limit = limit
+        self.prev_err = 0.0
+        self.i = 0.0
+
+    def step(self, err, dt):
+        self.i += err * dt
+        d = (err - self.prev_err) / dt if dt > 0 else 0.0
+        out = self.kp*err + self.ki*self.i + self.kd*d
+        self.prev_err = err
+        return max(-self.limit, min(self.limit, out))
+
+# control loop
+err = math.atan2(math.sin(target - pose.theta), math.cos(target - pose.theta))
+cmd.angular.z = pid.step(err, dt)</code></pre>
+            <div class="tip">처음엔 <span class="inline-code">ki=0, kd=0</span>으로 P만 맞추고, 그 다음 D, 마지막에 I를 조금씩 넣는 방식이 안정적입니다.</div>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">6:06:39 ~ 6:30:42</span>
+            <h3>4-3. Turtlesim을 활용해 두 개의 PID 제어기로 로봇 위치 제어 연습하기</h3>
+            <p>목표 위치(x, y)로 이동하려면 <strong>각도 PID</strong>(어느 방향을 볼지)와 <strong>거리 PID</strong>(얼마나 빠르게 갈지)를 함께 씁니다. 보통 "먼저 방향 맞추고, 어느 정도 정렬되면 전진" 전략을 씁니다.</p>
+            <pre><code># go_to_goal.py (핵심 아이디어)
+dx = goal_x - pose.x
+dy = goal_y - pose.y
+dist = math.hypot(dx, dy)
+goal_theta = math.atan2(dy, dx)
+ang_err = math.atan2(math.sin(goal_theta - pose.theta),
+                     math.cos(goal_theta - pose.theta))
+
+cmd = Twist()
+cmd.angular.z = ang_pid.step(ang_err, dt)
+if abs(ang_err) &lt; 0.2:                # 방향이 어느 정도 맞으면 전진
+    cmd.linear.x = dist_pid.step(dist, dt)
+else:
+    cmd.linear.x = 0.0
+
+if dist &lt; 0.05:                        # 목표 도착
+    cmd.linear.x = 0.0
+    cmd.angular.z = 0.0</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">6:30:42 ~ 6:52:15</span>
+            <h3>4-4. PID로 구현된 로봇 구동 제어기의 상태를 멋지게 모니터링해보자</h3>
+            <p>제어는 "잘 되는 것 같음"이 아니라 숫자로 봐야 합니다. 목표값, 현재값, 오차, P/I/D 출력, 최종 cmd_vel을 로그/토픽으로 관찰하면 튜닝이 훨씬 쉬워집니다.</p>
+            <pre><code># 모니터링 팁
+self.get_logger().info(
+    f'dist={dist:.3f} ang_err={ang_err:.3f} '
+    f'v={cmd.linear.x:.3f} w={cmd.angular.z:.3f}'
+)
+
+# 터미널에서 같이 보면 좋은 것
+ros2 topic echo /turtle1/pose
+ros2 topic echo /turtle1/cmd_vel
+rqt_plot  # (환경에 따라 rqt_plot 또는 plotjuggler 사용)</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">6:52:15 ~ 7:14:47</span>
+            <h3>4-5. 로봇 주행 제어기를 state로 나눠서 구현하기</h3>
+            <p>이제부터는 제어 로직을 상태로 나눕니다. 예: <span class="inline-code">ROTATE_TO_GOAL → MOVE_TO_GOAL → ROTATE_TO_FINAL → DONE</span>. 상태를 나누면 "언제 회전하고 언제 직진할지"가 명확해집니다.</p>
+            <pre><code># state 기반 제어 (단순 형태)
+self.state = 'ROTATE_TO_GOAL'
+
+def control(self):
+    if self.state == 'ROTATE_TO_GOAL':
+        # 각도 오차 줄이기
+        if abs(ang_err) &lt; 0.02:
+            self.state = 'MOVE_TO_GOAL'
+
+    elif self.state == 'MOVE_TO_GOAL':
+        # 거리 줄이기
+        if dist &lt; 0.05:
+            self.state = 'ROTATE_TO_FINAL'
+
+    elif self.state == 'ROTATE_TO_FINAL':
+        if abs(final_err) &lt; 0.02:
+            self.state = 'DONE'</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">7:14:47 ~ 7:33:09</span>
+            <h3>4-6. 간단한 주행 제어기를 StateMachine으로 구현해보기</h3>
+            <p>상태 분리를 코드 구조(상태 머신)로 정리합니다. <span class="inline-code">python-statemachine</span> 같은 라이브러리를 쓰면 상태/전이를 선언적으로 표현할 수 있습니다. 영상에서는 turtlesim을 목표 지점으로 보내는 흐름을 상태머신으로 재구성합니다.</p>
+            <pre><code># 개념 예시 (python-statemachine 스타일)
+from statemachine import StateMachine, State
+
+class GoToGoalSM(StateMachine):
+    rotate_to_goal = State(initial=True)
+    move_to_goal = State()
+    rotate_to_final = State()
+    done = State(final=True)
+
+    aligned = rotate_to_goal.to(move_to_goal)
+    arrived = move_to_goal.to(rotate_to_final)
+    finished = rotate_to_final.to(done)
+
+# 제어 루프에서 조건 만족 시 이벤트 호출
+if abs(ang_err) &lt; 0.02 and sm.current_state == sm.rotate_to_goal:
+    sm.aligned()</code></pre>
+            <p class="tip">상태머신의 장점은 "지금 왜 이 동작을 하는지"가 코드에서 드러난다는 점입니다. 버그가 나도 어느 상태에서 막혔는지 추적하기 쉽습니다.</p>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">7:33:09 ~ 7:50:56</span>
+            <h3>4-7. StateMachine으로 구현된 주행 제어기를 QT로 모니터링 해보자</h3>
+            <p>마지막으로 QT GUI로 현재 상태/목표/진행 상황을 시각화합니다. 로봇 제어에서는 "콘솔 로그만 보는 방식"보다 상태를 화면으로 보는 것이 디버깅에 큰 도움이 됩니다.</p>
+            <ul>
+              <li>GUI는 ROS 노드의 상태(현재 state, pose, goal)를 구독/표시</li>
+              <li>버튼/클릭 입력으로 목표를 주는 방식도 확장 가능</li>
+              <li>제어 로직(상태머신)과 화면(UI)을 분리하면 유지보수가 쉬움</li>
+            </ul>
+            <pre><code># 구조 아이디어
+# 1) 제어 노드: /goal, /turtle1/pose 구독 -> /turtle1/cmd_vel publish
+# 2) 상태 토픽: /go_to_goal/state (String) publish
+# 3) QT 앱: /go_to_goal/state, /turtle1/pose 구독해서 화면에 표시</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">7:50:56 ~ 8:11:44</span>
+            <h3>5-1. 라즈베리파이5에 ROS2 Jazzy를 설치해보자</h3>
+            <p>PC 시뮬레이션에서 라즈베리파이5 같은 실제 보드로 넘어가는 준비 단계입니다. Ubuntu 24.04 환경에서 Jazzy를 설치하는 큰 흐름은 PC와 같지만, 성능/발열/저장장치/네트워크 설정을 더 신경 써야 합니다.</p>
+            <ul>
+              <li>Raspberry Pi 5 + Ubuntu 24.04 (또는 지원 환경) 준비</li>
+              <li>SSH로 원격 접속해 개발하면 편함</li>
+              <li>설치 후 talker/listener로 기본 통신 확인</li>
+            </ul>
+            <pre><code># PC에서 Pi로 접속
+ssh &lt;user&gt;@&lt;raspberrypi-ip&gt;
+
+# Pi에서 ROS2 환경 확인
+source /opt/ros/jazzy/setup.bash
+ros2 topic list</code></pre>
+          </div>
+
+          <div class="chapter">
+            <span class="timestamp">8:11:44 ~ 8:36:41</span>
+            <h3>5-2. 라즈베리파이에서 초음파 센서 값을 토픽으로 발행해보자</h3>
+            <p>초음파 센서(HC-SR04 계열)로 거리 값을 읽어 ROS2 토픽으로 publish합니다. 센서 GPIO 읽기(하드웨어)와 ROS2 publish(소프트웨어)를 연결하는 전형적인 패턴입니다.</p>
+            <ul>
+              <li>센서 원리: TRIG 펄스 발사 → ECHO HIGH 지속시간으로 거리 계산</li>
+              <li>하드웨어 값(시간) → 물리량(거리 cm/m) → ROS 메시지로 변환</li>
+              <li>실제 배선 시 전압 레벨(특히 ECHO 5V) 주의 (분압 필요할 수 있음)</li>
+            </ul>
+            <pre><code># ultrasonic_publisher.py (핵심 구조 예시)
+import time
+import rclpy
+from rclpy.node import Node
+from std_msgs.msg import Float32
+
+# Raspberry Pi GPIO 라이브러리는 환경에 맞게 선택 (예: gpiozero/RPi.GPIO)
+# from gpiozero import DistanceSensor
+
+class UltrasonicNode(Node):
+    def __init__(self):
+        super().__init__('ultrasonic_publisher')
+        self.pub = self.create_publisher(Float32, 'ultrasonic_distance_cm', 10)
+        # self.sensor = DistanceSensor(echo=24, trigger=23)
+        self.timer = self.create_timer(0.1, self.on_timer)  # 10Hz
+
+    def read_distance_cm(self):
+        # 실제 센서 읽기 코드로 교체
+        # return self.sensor.distance * 100.0
+        return 0.0
+
+    def on_timer(self):
+        msg = Float32()
+        msg.data = float(self.read_distance_cm())
+        self.pub.publish(msg)
+        self.get_logger().info(f'distance={msg.data:.1f} cm')
+
+def main():
+    rclpy.init()
+    node = UltrasonicNode()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()</code></pre>
+          </div>
+        </section>
+        <section id="commands" class="card">
+          <h2>4. 자주 쓰는 명령어 모음 (영상 흐름 기준)</h2>
+          <div class="two-col">
+            <div class="mini">
+              <h4>환경/패키지</h4>
+              <pre><code>source /opt/ros/jazzy/setup.bash
+source ~/ros2_ws/install/setup.bash
+printenv | grep ROS
+
+ros2 pkg create --build-type ament_python my_pkg --dependencies rclpy std_msgs
+colcon build --symlink-install
+</code></pre>
+            </div>
+            <div class="mini">
+              <h4>토픽/노드/파라미터</h4>
+              <pre><code>ros2 node list
+ros2 topic list
+ros2 topic echo /image_raw
+ros2 topic info /image_raw
+ros2 topic hz /image_raw
+
+ros2 param list
+ros2 param get /image_publisher width
+ros2 param set /image_publisher fps 15.0</code></pre>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="mini">
+              <h4>TF / 디버깅</h4>
+              <pre><code>ros2 run tf2_ros tf2_echo world base_link
+ros2 run tf2_tools view_frames
+rviz2
+rqt_graph</code></pre>
+            </div>
+            <div class="mini">
+              <h4>turtlesim / domain</h4>
+              <pre><code>ros2 run turtlesim turtlesim_node
+ros2 run turtlesim turtle_teleop_key
+
+export ROS_DOMAIN_ID=11
+echo $ROS_DOMAIN_ID</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="practice" class="card">
+          <h2>5. 추가 응용 상황 문제 (직접 만들어 보기)</h2>
+          <p>아래 문제는 영상 내용을 바탕으로 한 "한 단계 응용" 과제입니다. 정답은 하나가 아니며, 답안은 예시입니다.</p>
+
+          <div class="problem">
+            <h3>문제 1. 카메라 노드에 파라미터/런치 적용하기 (난이도: 하)</h3>
+            <p><strong>상황:</strong> 영상 토픽이 너무 커서 원격 접속 시 느립니다. <span class="inline-code">img_publisher</span> 노드를 파라미터로 제어하고 싶습니다.</p>
+            <p><strong>요구사항:</strong></p>
+            <ul>
+              <li><span class="inline-code">width</span>, <span class="inline-code">height</span>, <span class="inline-code">fps</span>, <span class="inline-code">camera_device</span> 파라미터를 선언할 것</li>
+              <li>YAML 파일에서 값을 읽어오도록 launch 파일 작성</li>
+              <li>기본값은 640x480, 30fps로 둘 것</li>
+            </ul>
+          </div>
+
+          <div class="problem">
+            <h3>문제 2. HSV 색상 마스크 노드 만들기 (난이도: 중)</h3>
+            <p><strong>상황:</strong> 카메라 영상에서 빨간 물체만 추적하고 싶습니다. HSV를 이용해 빨간색 영역만 흰색으로 남기는 마스크 이미지를 publish 하세요.</p>
+            <p><strong>요구사항:</strong></p>
+            <ul>
+              <li>입력 토픽: <span class="inline-code">/image_raw</span></li>
+              <li>출력 토픽: <span class="inline-code">/image_red_mask</span></li>
+              <li>H/S/V 범위를 파라미터로 조절 가능하게 만들기</li>
+            </ul>
+          </div>
+
+          <div class="problem">
+            <h3>문제 3. Canny 엣지 결과를 "오버레이"해서 보기 (난이도: 중)</h3>
+            <p><strong>상황:</strong> 엣지 이미지만 보면 원본 맥락이 사라집니다. 원본 영상 위에 엣지를 초록색으로 겹쳐서 보여주는 노드를 만드세요.</p>
+            <p><strong>요구사항:</strong></p>
+            <ul>
+              <li>원본 컬러 영상 + Canny 엣지 합성</li>
+              <li>엣지 색상은 초록색</li>
+              <li>threshold1/threshold2를 파라미터로 받기</li>
+            </ul>
+          </div>
+
+          <div class="problem">
+            <h3>문제 4. TF로 moving target 프레임 브로드캐스트 (난이도: 중)</h3>
+            <p><strong>상황:</strong> 시뮬레이션에서 움직이는 목표물 프레임(<span class="inline-code">moving_target</span>)을 만들고 싶습니다. <span class="inline-code">world</span> 기준으로 원을 그리며 움직이게 TF를 publish 하세요.</p>
+            <p><strong>요구사항:</strong></p>
+            <ul>
+              <li>부모 프레임: <span class="inline-code">world</span>, 자식 프레임: <span class="inline-code">moving_target</span></li>
+              <li>x, y가 시간에 따라 원운동</li>
+              <li>주기는 10Hz 이상</li>
+            </ul>
+          </div>
+
+          <div class="problem">
+            <h3>문제 5. turtlesim Go-To-Goal 상태머신 (난이도: 중상)</h3>
+            <p><strong>상황:</strong> turtlesim을 (x=2, y=2)에서 (x=8, y=8)로 이동시키되, 단순 비례 제어 하나로 떨지 말고 상태를 나눠 구현하세요.</p>
+            <p><strong>요구사항:</strong></p>
+            <ul>
+              <li>상태: <span class="inline-code">ROTATE</span> → <span class="inline-code">DRIVE</span> → <span class="inline-code">DONE</span></li>
+              <li>각도 오차/거리 오차 허용 범위(tolerance) 사용</li>
+              <li>도착 후 cmd_vel 0 publish</li>
+            </ul>
+          </div>
+
+          <div class="problem">
+            <h3>문제 6. 초음파 센서 안전 정지 노드 (난이도: 응용)</h3>
+            <p><strong>상황:</strong> 라즈베리파이 로봇이 전방 장애물과 20cm 이내로 가까워지면 자동으로 정지해야 합니다.</p>
+            <p><strong>요구사항:</strong></p>
+            <ul>
+              <li><span class="inline-code">/ultrasonic_distance_cm</span> (Float32) 구독</li>
+              <li>거리가 20cm 미만이면 <span class="inline-code">/cmd_vel</span>에 정지(0) 명령 publish</li>
+              <li>20cm 이상이면 <span class="inline-code">linear.x = 0.15</span> publish (예시)</li>
+              <li>안전 위해 센서 값이 0 또는 비정상일 때도 정지 처리</li>
+            </ul>
+          </div>
+        </section>
+        <section id="answers" class="card">
+          <h2>6. 답안 코드 + 해설</h2>
+
+          <div class="answer">
+            <div class="label">문제 1 답안 (파라미터 + launch)</div>
+            <p><strong>핵심 해설:</strong> 노드 코드에는 기본값과 파라미터 이름만 정해두고, 실제 값은 YAML/launch로 주입합니다. 이렇게 하면 코드 수정 없이 실행 설정만 바꿀 수 있습니다.</p>
+            <pre><code># img_publisher.py (핵심 부분)
+self.declare_parameter('width', 640)
+self.declare_parameter('height', 480)
+self.declare_parameter('fps', 30.0)
+self.declare_parameter('camera_device', 0)
+
+w = int(self.get_parameter('width').value)
+h = int(self.get_parameter('height').value)
+fps = float(self.get_parameter('fps').value)
+dev = int(self.get_parameter('camera_device').value)
+
+self.cap = cv2.VideoCapture(dev)
+self.timer = self.create_timer(1.0 / fps, self.on_timer)
+...
+frame = cv2.resize(frame, (w, h))</code></pre>
+            <pre><code># config/camera.yaml
+image_publisher:
+  ros__parameters:
+    width: 640
+    height: 480
+    fps: 30.0
+    camera_device: 0</code></pre>
+            <pre><code># launch/camera.launch.py
+from launch import LaunchDescription
+from launch_ros.actions import Node
+from ament_index_python.packages import get_package_share_directory
+import os
+
+def generate_launch_description():
+    pkg = get_package_share_directory('my_opencv_tutorials')
+    param = os.path.join(pkg, 'config', 'camera.yaml')
+    return LaunchDescription([
+        Node(
+            package='my_opencv_tutorials',
+            executable='img_publisher',
+            name='image_publisher',
+            parameters=[param],
+            output='screen'
+        )
+    ])</code></pre>
+          </div>
+
+          <div class="answer">
+            <div class="label">문제 2 답안 (HSV 빨간색 마스크)</div>
+            <p><strong>핵심 해설:</strong> 빨간색은 HSV의 Hue가 0 근처와 180 근처로 나뉘므로 마스크를 두 개 만들어 OR로 합칩니다. 임계값은 조명에 따라 달라져 파라미터화가 유리합니다.</p>
+            <pre><code>import cv2, numpy as np, rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import Image
+from cv_bridge import CvBridge
+
+class RedMaskNode(Node):
+    def __init__(self):
+        super().__init__('red_mask_node')
+        self.bridge = CvBridge()
+        self.declare_parameter('s_min', 100)
+        self.declare_parameter('v_min', 100)
+        self.sub = self.create_subscription(Image, 'image_raw', self.cb, 10)
+        self.pub = self.create_publisher(Image, 'image_red_mask', 10)
+
+    def cb(self, msg):
+        frame = self.bridge.imgmsg_to_cv2(msg, 'bgr8')
+        hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+        s_min = int(self.get_parameter('s_min').value)
+        v_min = int(self.get_parameter('v_min').value)
+
+        lower1 = np.array([0, s_min, v_min]);   upper1 = np.array([10, 255, 255])
+        lower2 = np.array([170, s_min, v_min]); upper2 = np.array([180, 255, 255])
+        mask1 = cv2.inRange(hsv, lower1, upper1)
+        mask2 = cv2.inRange(hsv, lower2, upper2)
+        mask = cv2.bitwise_or(mask1, mask2)
+
+        self.pub.publish(self.bridge.cv2_to_imgmsg(mask, 'mono8'))</code></pre>
+            <p><strong>확인:</strong> <span class="inline-code">ros2 run rqt_image_view rqt_image_view</span>에서 <span class="inline-code">/image_red_mask</span>를 선택해 흰색 영역이 빨간 물체에 맞는지 확인합니다.</p>
+          </div>
+
+          <div class="answer">
+            <div class="label">문제 3 답안 (Canny 오버레이)</div>
+            <p><strong>핵심 해설:</strong> Canny 결과는 1채널(흑백)이라 원본과 합치기 위해 컬러 마스크를 만듭니다. 엣지 픽셀만 초록색으로 칠해 원본 위에 덮어씌웁니다.</p>
+            <pre><code>def cb(self, msg):
+    frame = self.bridge.imgmsg_to_cv2(msg, 'bgr8')
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    blur = cv2.GaussianBlur(gray, (5, 5), 1.0)
+
+    th1 = int(self.get_parameter('th1').value)
+    th2 = int(self.get_parameter('th2').value)
+    edges = cv2.Canny(blur, th1, th2)
+
+    overlay = frame.copy()
+    overlay[edges &gt; 0] = (0, 255, 0)  # BGR: green
+    out = cv2.addWeighted(frame, 0.8, overlay, 0.8, 0)
+
+    self.pub.publish(self.bridge.cv2_to_imgmsg(out, 'bgr8'))</code></pre>
+            <p><strong>팁:</strong> 조명 변화가 크면 blur 크기와 threshold 값을 파라미터로 조절하면서 튜닝하세요.</p>
+          </div>
+
+          <div class="answer">
+            <div class="label">문제 4 답안 (TF moving target)</div>
+            <p><strong>핵심 해설:</strong> 타이머에서 시간 <span class="inline-code">t</span>를 증가시키며 <span class="inline-code">x=r*cos(t), y=r*sin(t)</span>를 publish하면 원운동 TF가 됩니다. RViz2에서 <span class="inline-code">world</span> 프레임 기준으로 확인할 수 있습니다.</p>
+            <pre><code>import math, rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import TransformStamped
+from tf2_ros import TransformBroadcaster
+
+class MovingTargetTF(Node):
+    def __init__(self):
+        super().__init__('moving_target_tf')
+        self.br = TransformBroadcaster(self)
+        self.t = 0.0
+        self.timer = self.create_timer(0.1, self.on_timer)  # 10Hz
+
+    def on_timer(self):
+        msg = TransformStamped()
+        msg.header.stamp = self.get_clock().now().to_msg()
+        msg.header.frame_id = 'world'
+        msg.child_frame_id = 'moving_target'
+        msg.transform.translation.x = 2.0 * math.cos(self.t)
+        msg.transform.translation.y = 2.0 * math.sin(self.t)
+        msg.transform.translation.z = 0.0
+        msg.transform.rotation.w = 1.0
+        self.br.sendTransform(msg)
+        self.t += 0.05
+
+def main():
+    rclpy.init(); n = MovingTargetTF(); rclpy.spin(n); n.destroy_node(); rclpy.shutdown()</code></pre>
+          </div>
+
+          <div class="answer">
+            <div class="label">문제 5 답안 (turtlesim Go-To-Goal 상태머신)</div>
+            <p><strong>핵심 해설:</strong> "회전"과 "직진"을 분리하면 목표를 안정적으로 달성하기 쉽습니다. 각도 오차는 <span class="inline-code">atan2</span>로 정규화해야 180도 경계에서 튀는 문제가 줄어듭니다.</p>
+            <pre><code>import math, rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import Twist
+from turtlesim.msg import Pose
+
+class GoToGoal(Node):
+    def __init__(self):
+        super().__init__('go_to_goal_state')
+        self.goal_x, self.goal_y = 8.0, 8.0
+        self.pose = None
+        self.state = 'ROTATE'
+        self.sub = self.create_subscription(Pose, '/turtle1/pose', lambda m: setattr(self, 'pose', m), 10)
+        self.pub = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)
+        self.timer = self.create_timer(0.05, self.loop)
+
+    def loop(self):
+        if self.pose is None:
+            return
+        dx, dy = self.goal_x - self.pose.x, self.goal_y - self.pose.y
+        dist = math.hypot(dx, dy)
+        target = math.atan2(dy, dx)
+        ang_err = math.atan2(math.sin(target - self.pose.theta), math.cos(target - self.pose.theta))
+
+        cmd = Twist()
+        if self.state == 'ROTATE':
+            cmd.angular.z = 2.0 * ang_err
+            if abs(ang_err) &lt; 0.03:
+                self.state = 'DRIVE'
+        elif self.state == 'DRIVE':
+            cmd.linear.x = min(1.5 * dist, 2.0)
+            cmd.angular.z = 1.0 * ang_err
+            if dist &lt; 0.05:
+                self.state = 'DONE'
+        elif self.state == 'DONE':
+            cmd.linear.x = 0.0
+            cmd.angular.z = 0.0
+
+        self.pub.publish(cmd)
+        self.get_logger().info(f'state={self.state} dist={dist:.2f} ang_err={ang_err:.2f}')
+
+def main():
+    rclpy.init(); n = GoToGoal(); rclpy.spin(n); n.destroy_node(); rclpy.shutdown()</code></pre>
+            <p><strong>확장:</strong> 문제 5에 "마지막 방향 맞추기(ROTATE_FINAL)" 상태를 추가하면 4-5/4-6 챕터 구조와 거의 같아집니다.</p>
+          </div>
+
+          <div class="answer">
+            <div class="label">문제 6 답안 (초음파 기반 안전 정지)</div>
+            <p><strong>핵심 해설:</strong> 센서 콜백에서 최신 거리값을 저장하고, 제어 타이머에서 주기적으로 안전 판단을 내립니다. 센서가 튀거나 0을 주는 경우를 위험으로 보고 정지하는 것이 안전합니다.</p>
+            <pre><code>import rclpy
+from rclpy.node import Node
+from std_msgs.msg import Float32
+from geometry_msgs.msg import Twist
+
+class SafetyStop(Node):
+    def __init__(self):
+        super().__init__('ultrasonic_safety_stop')
+        self.distance = None
+        self.sub = self.create_subscription(Float32, 'ultrasonic_distance_cm', self.on_dist, 10)
+        self.pub = self.create_publisher(Twist, 'cmd_vel', 10)
+        self.timer = self.create_timer(0.1, self.control)
+
+    def on_dist(self, msg):
+        self.distance = msg.data
+
+    def control(self):
+        cmd = Twist()
+        d = self.distance
+        # 비정상 값(미수신/0/음수)은 안전하게 정지
+        if d is None or d <= 0.0 or d < 20.0:
+            cmd.linear.x = 0.0
+            cmd.angular.z = 0.0
+            self.get_logger().warn(f'STOP distance={d}')
+        else:
+            cmd.linear.x = 0.15
+            cmd.angular.z = 0.0
+        self.pub.publish(cmd)
+
+def main():
+    rclpy.init(); n = SafetyStop(); rclpy.spin(n); n.destroy_node(); rclpy.shutdown()</code></pre>
+            <p><strong>현장 팁:</strong> 실제 로봇에서는 급정지/재가속 충격을 줄이기 위해 속도 램프(점진 증감)와 센서 필터(이동평균)도 함께 씁니다.</p>
+          </div>
+        </section>
+
+        <section id="checklist" class="card">
+          <h2>7. 복습 체크리스트</h2>
+          <ul>
+            <li><span class="inline-code">usb_cam</span>과 <span class="inline-code">cv_bridge</span> 방식의 차이를 설명할 수 있다.</li>
+            <li>파라미터(YAML)와 launch 파일을 분리해서 노드를 실행할 수 있다.</li>
+            <li>HSV에서 채도/명도를 조절하면 어떤 효과가 나는지 설명할 수 있다.</li>
+            <li>Canny 엣지 검출의 기본 파이프라인(blur → canny)을 구현할 수 있다.</li>
+            <li>TF broadcaster/listener의 역할을 구분할 수 있다.</li>
+            <li><span class="inline-code">ROS_DOMAIN_ID</span>가 통신에 미치는 영향을 설명할 수 있다.</li>
+            <li>PID의 P/I/D 역할과 튜닝 순서를 설명할 수 있다.</li>
+            <li>주행 로직을 상태머신으로 나눌 때의 장점을 설명할 수 있다.</li>
+            <li>센서 값을 ROS2 토픽으로 publish하는 기본 구조를 작성할 수 있다.</li>
+          </ul>
+          <div class="tip">
+            <strong>다음 학습 추천:</strong> 이 실전편 다음에는 영상에서 언급된 것처럼 URDF/TF 트리 확장, Gazebo 시뮬레이션, SLAM/Nav2로 넘어가면 "센서 → 제어 → 내비게이션" 흐름이 자연스럽게 연결됩니다.
+          </div>
+        </section>
+
+        <footer>
+          제작 메모: 이 문서는 사용자의 학습 편의를 위해 영상 챕터/자막 기반으로 재구성되었습니다. 실제 코드 API는 ROS2 배포판 및 패키지 버전에 따라 일부 이름이 다를 수 있습니다.
+        </footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
