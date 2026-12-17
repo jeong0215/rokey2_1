@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>스터디 활동 기록</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      margin: 0;
+      padding: 30px 18px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      background: white;
+      padding: 34px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px #0f172a14;
+    }
+
+    .page-header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    h1, h2 {
+      color: #253858;
+    }
+
+    h1 {
+      margin: 12px 0 8px;
+      font-size: 30px;
+      line-height: 1.3;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #64748b;
+      font-size: 15px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 18px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    .stat-label {
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin: 2px 0 0;
+      color: #1d4ed8;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .stat-value strong {
+      font-size: inherit;
+    }
+
+    .stat-value .date-value {
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .stat-unit {
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .form-section {
+      margin-top: 32px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-top: 7px;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: white;
+      color: #1f2937;
+      font: inherit;
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid #bfdbfe;
+      border-color: #2563eb;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      background: #2563eb;
+      color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .secondary {
+      background: #475569;
+    }
+
+    .secondary:hover {
+      background: #334155;
+    }
+
+    .notice {
+      margin-top: 12px;
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .status {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #253858;
+    }
+
+    .list-section {
+      margin-top: 38px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .count-badge {
+      flex: none;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .record-list {
+      margin-top: 12px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .record {
+      padding: 18px 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .record-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+
+    .record-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .record-date {
+      color: #475569;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .people-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .record-report {
+      color: #64748b;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+      text-align: right;
+    }
+
+    .record-report a {
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    a {
+      color: #2563eb;
+      overflow-wrap: anywhere;
+    }
+
+    .record-content {
+      margin: 8px 0 0;
+      color: #1f2937;
+      font-size: 15px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .empty-state {
+      margin: 0;
+      padding: 28px 0;
+      border-bottom: 1px solid #e5e7eb;
+      color: #64748b;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 16px 12px;
+      }
+
+      .container {
+        padding: 22px 18px;
+        border-radius: 12px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .field-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .button-row {
+        flex-direction: column;
+      }
+
+      .button-row button {
+        width: 100%;
+      }
+
+      .record-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .record-report {
+        margin-top: 4px;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <header class="page-header">
+    <span class="badge">STUDY LOG</span>
+    <h1>스터디 활동 기록</h1>
+    <p class="subtitle">
+      스터디 참여 현황과 활동 내용을 관리하는 페이지입니다.
+    </p>
+  </header>
+
+  <!-- 활동 통계 -->
+  <section class="stats" aria-label="스터디 활동 통계">
+    <article class="stat-card">
+      <span class="stat-label">총 활동 기록</span>
+      <p class="stat-value">
+        <strong id="totalRecords">0</strong>
+        <span class="stat-unit">건</span>
+      </p>
+    </article>
+
+    <article class="stat-card">
+      <span class="stat-label">누적 참여 인원</span>
+      <p class="stat-value">
+        <strong id="totalPeople">0</strong>
+        <span class="stat-unit">명</span>
+      </p>
+    </article>
+
+    <article class="stat-card">
+      <span class="stat-label">최근 활동일</span>
+      <p class="stat-value">
+        <strong id="latestDate" class="date-value">-</strong>
+      </p>
+    </article>
+  </section>
+
+  <!-- 활동 기록 등록 -->
+  <section class="form-section">
+    <h2>✏️ 활동 기록 등록</h2>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="date">활동 날짜</label>
+        <input type="date" id="date">
+      </div>
+
+      <div class="field">
+        <label for="people">참여 인원</label>
+        <input
+          type="number"
+          id="people"
+          min="1"
+          placeholder="예: 5"
+        >
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="content">활동 내용</label>
+      <textarea
+        id="content"
+        rows="5"
+        placeholder="스터디 활동 내용을 입력하세요"
+      ></textarea>
+    </div>
+  </section>
+
+  <!-- 보고서 -->
+  <section class="form-section">
+    <h2>📎 스터디 보고서</h2>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="reportName">보고서 이름</label>
+        <input
+          type="text"
+          id="reportName"
+          placeholder="예: 11기_2차-1조_스터디.pdf"
+        >
+      </div>
+
+      <div class="field">
+        <label for="reportUrl">보고서 공유 URL</label>
+        <input
+          type="text"
+          id="reportUrl"
+          placeholder="Report/study.pdf 또는 https://..."
+        >
+      </div>
+    </div>
+
+    <p class="notice">
+      보고서 파일은 GitHub 저장소의 Report 폴더에
+      별도로 업로드해야 합니다.
+    </p>
+  </section>
+
+  <div class="button-row">
+    <button
+      type="button"
+      id="addButton"
+      onclick="addRecord()"
+      disabled
+    >
+      ➕ 기록 추가
+    </button>
+
+    <button
+      type="button"
+      id="downloadButton"
+      onclick="downloadJSON()"
+      disabled
+    >
+      💾 JSON 다운로드
+    </button>
+
+    <button
+      type="button"
+      class="secondary"
+      onclick="loadRecords()"
+    >
+      🔄 최신 기록 불러오기
+    </button>
+  </div>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <!-- 활동 기록 목록 -->
+  <section class="list-section">
+    <div class="section-head">
+      <h2>📋 스터디 활동 기록 목록</h2>
+      <span class="count-badge" id="recordCount">0건</span>
+    </div>
+
+    <div id="records" class="record-list"></div>
+  </section>
+
+  <p class="notice">
+    새 기록은 우선 현재 브라우저에 임시 저장됩니다.
+    다른 사용자와 공유하려면 JSON 파일을 다운로드하여
+    GitHub 저장소에 반영해야 합니다.
+  </p>
+
+</div>
+
+<script>
+
+  // ====================================
+  // 1. 기본 설정
+  // ====================================
+
+  const DATA_URL = "./activities.json";
+
+  // 임시 작업 내용 저장 키
+  const DRAFT_KEY = "studyRecordsDraftV1";
+
+  let records = [];
+
+  let loaded = false;
+
+
+  // ====================================
+  // 2. 오늘 날짜 자동 설정
+  // ====================================
+
+  function localDate() {
+
+    const now = new Date();
+
+    const offset =
+      now.getTimezoneOffset() * 60000;
+
+    return new Date(now - offset)
+      .toISOString()
+      .slice(0, 10);
+  }
+
+  document.getElementById("date").value =
+    localDate();
+
+
+  // ====================================
+  // 3. 입력 및 다운로드 버튼 제어
+  // ====================================
+
+  function setReady(ready) {
+
+    loaded = ready;
+
+    document.getElementById("addButton").disabled =
+      !ready;
+
+    document.getElementById("downloadButton").disabled =
+      !ready;
+  }
+
+
+  // ====================================
+  // 4. GitHub 기록 불러오기
+  // ====================================
+
+  async function loadRecords() {
+
+    const status =
+      document.getElementById("status");
+
+    status.textContent =
+      "GitHub 활동 기록을 불러오는 중입니다.";
+
+    try {
+
+      const url = new URL(
+        DATA_URL,
+        window.location.href
+      );
+
+      url.searchParams.set("t", Date.now());
+
+      const response = await fetch(url, {
+        cache: "no-store"
+      });
+
+      if (!response.ok) {
+
+        throw new Error(
+          "HTTP " + response.status
+        );
+
+      }
+
+      const data = await response.json();
+
+      if (!Array.isArray(data)) {
+
+        throw new Error(
+          "JSON 데이터는 배열이어야 합니다."
+        );
+
+      }
+
+      // 기존 GitHub 기록을 기준으로 설정
+      records = data;
+
+      // 이전 임시 작업이 있으면 복구 여부 확인
+      const savedDraft =
+        localStorage.getItem(DRAFT_KEY);
+
+      if (savedDraft) {
+
+        try {
+
+          const draft = JSON.parse(savedDraft);
+
+          if (
+            Array.isArray(draft) &&
+            confirm(
+              "이전에 작성한 임시 기록이 있습니다.\n" +
+              "임시 기록을 복구하시겠습니까?\n\n" +
+              "취소하면 GitHub에 배포된 기록을 표시합니다."
+            )
+          ) {
+
+            records = draft;
+
+          } else {
+
+            localStorage.removeItem(DRAFT_KEY);
+
+          }
+
+        } catch (error) {
+
+          console.error(
+            "임시 기록 복구 실패:",
+            error
+          );
+
+        }
+      }
+
+      setReady(true);
+
+      renderRecords();
+
+      status.textContent =
+        "활동 기록 " +
+        records.length +
+        "건을 불러왔습니다.";
+
+    } catch (error) {
+
+      console.error(error);
+
+      setReady(false);
+
+      status.textContent =
+        "기록을 불러오지 못했습니다: " +
+        error.message +
+        ". activities.json 파일을 확인하세요.";
+
+    }
+  }
+
+
+  // ====================================
+  // 5. 활동 기록 추가
+  // ====================================
+
+  function addRecord() {
+
+    if (!loaded) {
+
+      alert(
+        "기존 기록을 먼저 불러와야 합니다."
+      );
+
+      return;
+    }
+
+    const date =
+      document.getElementById("date").value;
+
+    const peopleInput =
+      document.getElementById("people");
+
+    const people =
+      Number(peopleInput.value);
+
+    const content =
+      document.getElementById("content")
+        .value.trim();
+
+    const reportName =
+      document.getElementById("reportName")
+        .value.trim();
+
+    const reportUrl =
+      document.getElementById("reportUrl")
+        .value.trim();
+
+
+    // 필수 항목 확인
+    if (
+      !date ||
+      peopleInput.value === "" ||
+      !Number.isInteger(people) ||
+      people < 1 ||
+      !content
+    ) {
+
+      alert(
+        "날짜, 참여 인원, 활동 내용을 입력하세요."
+      );
+
+      return;
+    }
+
+
+    // 보고서 URL 확인
+    if (reportUrl) {
+
+      try {
+
+        const url = new URL(
+          reportUrl,
+          window.location.href
+        );
+
+        if (
+          url.protocol !== "https:" &&
+          url.protocol !== "http:"
+        ) {
+
+          throw new Error("잘못된 URL");
+
+        }
+
+      } catch (error) {
+
+        alert(
+          "올바른 보고서 URL 또는 상대 경로를 입력하세요."
+        );
+
+        return;
+      }
+    }
+
+
+    // 신규 기록 생성
+    const newRecord = {
+
+      date: date,
+
+      people: people,
+
+      content: content,
+
+      reportName: reportName,
+
+      reportUrl: reportUrl
+
+    };
+
+
+    // 기존 기록에 추가
+    records.push(newRecord);
+
+
+    // 브라우저 임시 저장
+    try {
+
+      localStorage.setItem(
+        DRAFT_KEY,
+        JSON.stringify(records)
+      );
+
+    } catch (error) {
+
+      records.pop();
+
+      alert(
+        "임시 저장에 실패했습니다."
+      );
+
+      return;
+    }
+
+
+    // 화면 갱신 (통계 + 목록)
+    renderRecords();
+
+
+    // 입력 초기화
+    peopleInput.value = "";
+
+    document.getElementById("content").value = "";
+
+    document.getElementById("reportName").value = "";
+
+    document.getElementById("reportUrl").value = "";
+
+    document.getElementById("status").textContent =
+      "새 기록이 추가되었습니다. " +
+      "JSON 다운로드 후 GitHub에 업로드하세요.";
+
+  }
+
+
+  // ====================================
+  // 6. 활동 통계 계산
+  // ====================================
+
+  function updateStats() {
+
+    let totalPeople = 0;
+
+    let latestDate = "";
+
+    records.forEach(record => {
+
+      const people =
+        Number(record.people);
+
+      if (
+        Number.isFinite(people) &&
+        people > 0
+      ) {
+
+        totalPeople += people;
+
+      }
+
+      const date =
+        record.date;
+
+      if (
+        typeof date === "string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+        (!latestDate || date > latestDate)
+      ) {
+
+        latestDate = date;
+
+      }
+
+    });
+
+    document.getElementById("totalRecords")
+      .textContent = String(records.length);
+
+    document.getElementById("totalPeople")
+      .textContent = String(totalPeople);
+
+    document.getElementById("latestDate")
+      .textContent = latestDate || "-";
+
+    document.getElementById("recordCount")
+      .textContent = records.length + "건";
+  }
+
+
+  // ====================================
+  // 7. 활동 기록 목록 표시
+  // ====================================
+
+  function makeReportUrl(rawUrl) {
+
+    if (!rawUrl) {
+      return null;
+    }
+
+    try {
+
+      const url = new URL(
+        rawUrl,
+        window.location.href
+      );
+
+      if (
+        url.protocol === "https:" ||
+        url.protocol === "http:"
+      ) {
+
+        return url;
+
+      }
+
+    } catch (error) {
+
+      return null;
+
+    }
+
+    return null;
+  }
+
+
+  function renderRecords() {
+
+    updateStats();
+
+    const list =
+      document.getElementById("records");
+
+    list.replaceChildren();
+
+
+    if (records.length === 0) {
+
+      const empty =
+        document.createElement("p");
+
+      empty.className = "empty-state";
+
+      empty.textContent =
+        "등록된 활동 기록이 없습니다.";
+
+      list.appendChild(empty);
+
+      return;
+    }
+
+
+    records.forEach(record => {
+
+      const item =
+        document.createElement("article");
+
+      item.className = "record";
+
+
+      const top =
+        document.createElement("div");
+
+      top.className = "record-top";
+
+
+      const meta =
+        document.createElement("div");
+
+      meta.className = "record-meta";
+
+
+      // 날짜
+      const date =
+        document.createElement("span");
+
+      date.className = "record-date";
+
+      date.textContent =
+        record.date ?? "";
+
+      meta.appendChild(date);
+
+
+      // 참여 인원
+      if (
+        record.people !== undefined &&
+        record.people !== null &&
+        record.people !== ""
+      ) {
+
+        const people =
+          document.createElement("span");
+
+        people.className = "people-badge";
+
+        people.textContent =
+          record.people + "명";
+
+        meta.appendChild(people);
+      }
+
+      top.appendChild(meta);
+
+
+      // 보고서 링크
+      const report =
+        document.createElement("div");
+
+      report.className = "record-report";
+
+      const reportUrl =
+        typeof record.reportUrl === "string"
+          ? record.reportUrl.trim()
+          : "";
+
+      if (reportUrl) {
+
+        const url =
+          makeReportUrl(reportUrl);
+
+        if (url) {
+
+          const link =
+            document.createElement("a");
+
+          link.href = url.href;
+
+          link.textContent =
+            record.reportName || "보고서 보기";
+
+          link.target = "_blank";
+
+          link.rel =
+            "noopener noreferrer";
+
+          link.title = url.href;
+
+          report.appendChild(link);
+
+        } else {
+
+          report.textContent =
+            "유효하지 않은 링크";
+
+        }
+
+      } else if (record.reportName) {
+
+        report.textContent =
+          record.reportName;
+
+      } else {
+
+        report.textContent = "-";
+
+      }
+
+      top.appendChild(report);
+
+      item.appendChild(top);
+
+
+      // 활동 내용 (줄바꿈 보존)
+      const content =
+        document.createElement("p");
+
+      content.className = "record-content";
+
+      content.textContent =
+        record.content ?? "";
+
+      item.appendChild(content);
+
+      list.appendChild(item);
+
+    });
+  }
+
+
+  // ====================================
+  // 8. JSON 파일 다운로드
+  // ====================================
+
+  function downloadJSON() {
+
+    if (!loaded) {
+
+      alert(
+        "기존 기록을 먼저 불러와야 합니다."
+      );
+
+      return;
+    }
+
+    const jsonData = JSON.stringify(
+      records,
+      null,
+      2
+    );
+
+    const blob = new Blob(
+      [jsonData],
+      {
+        type: "application/json;charset=utf-8"
+      }
+    );
+
+    const url =
+      URL.createObjectURL(blob);
+
+    const a =
+      document.createElement("a");
+
+    a.href = url;
+
+    a.download = "activities.json";
+
+    document.body.appendChild(a);
+
+    a.click();
+
+    a.remove();
+
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 1000);
+
+    document.getElementById("status").textContent =
+      "activities.json 다운로드 완료. " +
+      "GitHub 저장소에 업로드하여 공유하세요.";
+  }
+
+
+  // ====================================
+  // 9. 페이지 접속 시 자동 실행
+  // ====================================
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    loadRecords
+  );
+
+</script>
+
+</body>
+</html>
