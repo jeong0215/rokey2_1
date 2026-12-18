@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ROS2 warehouse_hangman / factory_interface 코드 설명</title>
+<style>
+  :root {
+    --bg:#f6f8fb; --card:#ffffff; --ink:#1f2a37; --muted:#5b6b7f; --line:#d9e2ef;
+    --accent:#2563eb; --warn:#b45309; --good:#166534;
+    --codebg:#f1f5f9;
+  }
+  body { margin:0; font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { margin:0 0 8px; font-size: 2rem; }
+  .lead { color:var(--muted); margin:0 0 24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin:18px 0; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+  h2 { margin:0 0 12px; font-size:1.35rem; color:#0b3b8c; }
+  h3 { margin:18px 0 8px; font-size:1.05rem; color:#134e4a; }
+  p { margin:8px 0; }
+  ul, ol { margin:8px 0 8px 20px; padding:0; }
+  li { margin:6px 0; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.92em; }
+  code { background:#eef2f7; padding:2px 6px; border-radius:6px; color:#0f172a; }
+  pre { background:var(--codebg); border:1px solid #e2e8f0; border-radius:10px; padding:14px 16px; overflow:auto; margin:10px 0; white-space:pre-wrap; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:14px; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:0.82em; font-weight:700; margin-right:6px; }
+  .topic { background:#dbeafe; color:#1d4ed8; }
+  .srv { background:#dcfce7; color:#166534; }
+  .act { background:#fef3c7; color:#92400e; }
+  .node { background:#ede9fe; color:#6d28d9; }
+  .pkg { background:#e0f2fe; color:#075985; }
+  .note { border-left:5px solid var(--accent); background:#eff6ff; padding:12px 14px; border-radius:8px; margin:12px 0; }
+  .warn { border-left:5px solid var(--warn); background:#fffbeb; padding:12px 14px; border-radius:8px; margin:12px 0; }
+  .good { border-left:5px solid var(--good); background:#f0fdf4; padding:12px 14px; border-radius:8px; margin:12px 0; }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:0.96em; }
+  th, td { border:1px solid var(--line); padding:10px 12px; vertical-align:top; text-align:left; }
+  th { background:#f8fafc; color:#334155; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:14px 0; }
+  .box { border:2px solid #94a3b8; background:#fff; border-radius:12px; padding:10px 14px; min-width:140px; text-align:center; }
+  .box .title { font-weight:800; display:block; }
+  .box .sub { font-size:0.85em; color:var(--muted); }
+  .arrow { font-size:1.4em; color:#475569; font-weight:700; }
+  .arrow-label { font-size:0.82em; color:#1d4ed8; font-weight:700; text-align:center; display:block; }
+  .arrow-wrap { text-align:center; min-width:90px; }
+  .small { color:var(--muted); font-size:0.93em; }
+  .k { font-weight:700; color:#0f172a; }
+  .steps li { margin:10px 0; }
+  .file { font-weight:700; color:#0f766e; }
+  .toc a { color:#1d4ed8; text-decoration:none; }
+  .toc a:hover { text-decoration:underline; }
+  .code-card { border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:16px 0; background:#fbfdff; }
+  .code-card h3 { margin-top:0; color:#0b3b8c; }
+  pre code { background:transparent; padding:0; color:inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ROS2 <code>warehouse_hangman</code> / <code>factory_interface</code> 코드 설명</h1>
+  <p class="lead">대상 경로: <code>~/ros2_ws/src/warehouse_hangman</code>, <code>~/ros2_ws/src/factory_interface</code><br>
+  이 문서는 창고/주문 검사 예제가 <b>어떤 파일로 구성되고, 어떤 순서로 동작하며, 노드끼리 어떻게 데이터를 주고받는지</b>를 설명합니다. <code>factory_interface</code> 안에서도 <code>warehouse_hangman</code>이 실제로 사용하는 인터페이스만 다룹니다.</p>
+
+  <div class="card toc">
+    <h2>목차</h2>
+    <ul>
+      <li><a href="#overview">1. 한눈에 보는 전체 그림</a></li>
+      <li><a href="#packages">2. 두 패키지의 역할</a></li>
+      <li><a href="#interface">3. factory_interface: warehouse_hangman이 쓰는 통신 규격</a></li>
+      <li><a href="#nodes">4. warehouse_hangman: 두 개의 노드</a></li>
+      <li><a href="#procedure">5. 빌드와 실행 절차</a></li>
+      <li><a href="#effects">6. 데이터 흐름과 영향</a></li>
+      <li><a href="#concepts">7. ROS2 개념으로 이해하기</a></li>
+      <li><a href="#commands">8. 직접 확인하는 명령어</a></li>
+      <li><a href="#tips">9. 알아두면 좋은 점</a></li>
+      <li><a href="#summary">10. 요약</a></li>
+      <li><a href="#code-analysis">11. 코드 분석 — 코드 한 줄씩 주석</a></li>
+    </ul>
+  </div>
+
+  <div class="card" id="overview">
+    <h2>1. 한눈에 보는 전체 그림</h2>
+    <p>이 예제는 <b>주문서에 적힌 물품이 맞게 들어오는지 검사하는 시뮬레이션</b>입니다.</p>
+    <ul>
+      <li><span class="pill node">checker</span>가 주문 검사 액션 서버입니다. 주문 목록을 받고, 스캔된 물품을 확인합니다.</li>
+      <li>checker는 주문을 받으면 <span class="pill node">receipt_db</span>에게 "이 주문을 저장해줘"라고 서비스 요청을 보냅니다.</li>
+      <li>receipt_db는 id별 주문 내역을 메모리에 쌓아두고, 최근 주문 내역도 조회해줄 수 있습니다.</li>
+      <li>checker는 <code>/scanned_item</code> 토픽으로 들어오는 물품 이름을 받아서 주문과 맞는지 검사하고, 현장 상태를 <code>/on_air</code> 토픽으로 계속 내보냅니다.</li>
+    </ul>
+
+    <div class="flow">
+      <div class="box"><span class="title">액션 클라이언트</span><span class="sub">주문(order) 전달</span></div>
+      <div class="arrow-wrap"><span class="arrow">→</span><span class="arrow-label">Action<br>check_order</span></div>
+      <div class="box"><span class="title">checker</span><span class="sub">주문 검사 + 현장 상태 방송</span></div>
+      <div class="arrow-wrap"><span class="arrow">→</span><span class="arrow-label">Service<br>save_order</span></div>
+      <div class="box"><span class="title">receipt_db</span><span class="sub">주문 내역 저장/조회</span></div>
+    </div>
+    <div class="flow">
+      <div class="box"><span class="title">스캔 장치/테스트 노드</span><span class="sub">물품 이름 발행</span></div>
+      <div class="arrow-wrap"><span class="arrow">→</span><span class="arrow-label">Topic<br>/scanned_item</span></div>
+      <div class="box"><span class="title">checker</span><span class="sub">맞는 물품인지 검사</span></div>
+      <div class="arrow-wrap"><span class="arrow">→</span><span class="arrow-label">Topic<br>on_air</span></div>
+      <div class="box"><span class="title">모니터/담당자 화면</span><span class="sub">진행률/오류 상황 확인</span></div>
+    </div>
+
+    <div class="note">
+      <b>핵심:</b> <code>checker</code>는 한 노드 안에서 <b>토픽 구독</b>(스캔 입력), <b>토픽 발행</b>(현장 상태), <b>액션 서버</b>(주문 검사), <b>서비스 클라이언트</b>(DB 저장 요청)를 모두 합니다.
+      <code>receipt_db</code>는 <b>서비스 서버 2개</b>(저장, 최근 내역 조회)를 제공합니다.
+    </div>
+  </div>
+
+  <div class="card" id="packages">
+    <h2>2. 두 패키지의 역할</h2>
+    <div class="grid">
+      <div class="box" style="text-align:left;">
+        <span class="title"><span class="pill pkg">factory_interface</span></span>
+        <p><b>통신 규격서</b>입니다.</p>
+        <ul>
+          <li><code>.msg</code>, <code>.srv</code>, <code>.action</code> 파일로 데이터 모양을 정의합니다.</li>
+          <li>실행되는 노드 코드는 없습니다.</li>
+          <li>CMake(<code>ament_cmake</code>)로 빌드하면서 Python/C++에서 쓸 타입 코드를 생성합니다.</li>
+          <li>이 문서에서는 <code>warehouse_hangman</code>이 쓰는 <code>SaveOrder</code>, <code>GetRecentOrders</code>, <code>CheckOrder</code>만 설명합니다.</li>
+        </ul>
+      </div>
+      <div class="box" style="text-align:left;">
+        <span class="title"><span class="pill pkg">warehouse_hangman</span></span>
+        <p><b>실제 동작</b>입니다.</p>
+        <ul>
+          <li>Python(<code>rclpy</code>, <code>ament_python</code>)으로 노드를 작성했습니다.</li>
+          <li><code>receipt_db.py</code>: 주문 내역을 저장/조회하는 DB 역할 노드.</li>
+          <li><code>checker.py</code>: 주문을 받고 스캔 결과를 검사하는 노드.</li>
+          <li>launch 파일은 없고, <code>ros2 run</code>으로 노드를 실행합니다.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="good">
+      규격(<code>factory_interface</code>)과 동작(<code>warehouse_hangman</code>)을 분리하면, 같은 서비스/액션 타입을 다른 노드에서도 재사용할 수 있습니다.
+    </div>
+  </div>
+
+  <div class="card" id="interface">
+    <h2>3. factory_interface: warehouse_hangman이 쓰는 통신 규격</h2>
+
+    <h3>3-1. CMakeLists.txt에서 관련 부분</h3>
+    <pre>rosidl_generate_interfaces(${PROJECT_NAME}
+  "msg/Vibration.msg"
+  "msg/CarryReport.msg"
+  "srv/TallyMode.srv"
+  "srv/GetRecentOrders.srv"   # warehouse_hangman 사용
+  "srv/SaveOrder.srv"         # warehouse_hangman 사용
+  "action/TallyGoal.action"
+  "action/CheckOrder.action"  # warehouse_hangman 사용
+  DEPENDENCIES
+    builtin_interfaces
+    action_msgs
+    unique_identifier_msgs
+)</pre>
+    <p><code>factory_interface</code>에는 여러 인터페이스가 들어 있지만, <code>warehouse_hangman</code>은 위 표시한 세 개만 import해서 사용합니다.</p>
+
+    <h3>3-2. 사용되는 인터페이스 3개</h3>
+    <table>
+      <tr><th>파일</th><th>종류</th><th>정의</th><th>쓰임</th></tr>
+      <tr>
+        <td class="file">srv/SaveOrder.srv</td>
+        <td><span class="pill srv">Service</span></td>
+        <td><pre>string id
+string[] items
+---
+bool success
+string message</pre></td>
+        <td>
+          주문을 저장할 때 사용합니다.
+          <ul>
+            <li>요청: <code>id</code>(주문/사용자 식별자), <code>items</code>(주문 물품 목록)</li>
+            <li>응답: <code>success</code>(성공 여부), <code>message</code>(설명 메시지)</li>
+          </ul>
+          checker가 클라이언트, receipt_db가 서버입니다.
+        </td>
+      </tr>
+      <tr>
+        <td class="file">srv/GetRecentOrders.srv</td>
+        <td><span class="pill srv">Service</span></td>
+        <td><pre>string id
+int32 count
+---
+string[] items
+bool success
+string message</pre></td>
+        <td>
+          최근 주문 내역을 조회할 때 사용합니다.
+          <ul>
+            <li>요청: <code>id</code>, <code>count</code>(최근 몇 개를 볼지)</li>
+            <li>응답: <code>items</code>(최근 항목들), <code>success</code>, <code>message</code></li>
+          </ul>
+          receipt_db가 서버로 제공합니다.
+        </td>
+      </tr>
+      <tr>
+        <td class="file">action/CheckOrder.action</td>
+        <td><span class="pill act">Action</span></td>
+        <td><pre>string[] order
+---
+bool complete
+string coupon
+string message
+---
+string item
+float32 progress</pre></td>
+        <td>
+          주문 검사를 시작하고 진행 상황을 받는 액션입니다.
+          <ul>
+            <li>Goal: <code>order</code>(검사할 주문 목록)</li>
+            <li>Result: <code>complete</code>, <code>coupon</code>, <code>message</code></li>
+            <li>Feedback: <code>item</code>(최근 스캔 물품), <code>progress</code>(진행률)</li>
+          </ul>
+          checker가 액션 서버입니다.
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card" id="nodes">
+    <h2>4. warehouse_hangman: 두 개의 노드</h2>
+
+    <h3>4-1. 패키지 설정</h3>
+    <table>
+      <tr><th>파일</th><th>역할</th></tr>
+      <tr>
+        <td class="file">package.xml</td>
+        <td>패키지 이름/메타정보를 선언합니다. 빌드 타입은 <code>ament_python</code>입니다.</td>
+      </tr>
+      <tr>
+        <td class="file">setup.py</td>
+        <td>
+          실행 엔트리포인트를 등록합니다.
+          <pre>console_scripts = [
+    'checker= warehouse_hangman.checker:main',
+    'receipt_db= warehouse_hangman.receipt_db:main',
+]</pre>
+          이 덕분에 <code>ros2 run warehouse_hangman checker</code>, <code>ros2 run warehouse_hangman receipt_db</code>가 가능합니다.
+        </td>
+      </tr>
+    </table>
+
+    <h3>4-2. receipt_db.py — 주문 내역을 저장하는 서비스 서버</h3>
+    <p><span class="pill srv">Service Server</span> <span class="pill node">노드 이름: receipt_db</span></p>
+    <table>
+      <tr><th>항목</th><th>내용</th></tr>
+      <tr><td>역할</td><td>주문 내역을 id별로 메모리에 저장하고, 최근 n개를 조회해주는 간단한 DB 역할 노드.</td></tr>
+      <tr><td>서비스 1</td><td><code>save_order</code> (<code>SaveOrder</code>) — 주문 내역 저장/누적</td></tr>
+      <tr><td>서비스 2</td><td><code>get_recent_orders</code> (<code>GetRecentOrders</code>) — 최근 내역 조회</td></tr>
+      <tr><td>내부 상태</td><td><code>self._db</code> 딕셔너리: <code>{id: [item, item, ...]}</code></td></tr>
+    </table>
+
+    <pre>self._db: dict[str, list[str]] = {}
+self.create_service(SaveOrder, 'save_order', self.on_save_order)
+self.create_service(GetRecentOrders, 'get_recent_orders', self.on_get_recent_orders)</pre>
+
+    <p><b>save_order 동작:</b></p>
+    <ul>
+      <li>요청의 <code>id</code>가 비어 있으면 실패 응답을 돌려줍니다.</li>
+      <li>id가 처음이면 새 리스트를 만들고, 이미 있으면 기존 리스트에 <code>extend()</code>로 이어 붙입니다.</li>
+      <li>즉, 같은 id로 여러 번 저장하면 주문 내역이 누적됩니다.</li>
+    </ul>
+    <pre>history = self._db.setdefault(order_id, [])
+history.extend(items)</pre>
+
+    <p><b>get_recent_orders 동작:</b></p>
+    <ul>
+      <li>요청한 <code>id</code>의 기록을 찾습니다.</li>
+      <li><code>count</code>가 0 이하이면 빈 리스트를 반환합니다.</li>
+      <li><code>count</code>가 양수이면 <code>history[-count:]</code>로 최근 n개를 반환합니다.</li>
+    </ul>
+    <pre>if count &lt;= 0:
+    response.items = []
+else:
+    response.items = history[-count:]  # 최근 항목 n개</pre>
+
+    <div class="note">
+      이 노드는 저장소 역할만 합니다. 스캔 검사 자체는 하지 않고, 다른 노드가 서비스로 요청할 때만 응답합니다.
+    </div>
+
+    <h3>4-3. checker.py — 주문을 받고 스캔을 검사하는 노드</h3>
+    <p><span class="pill topic">Subscriber</span> <span class="pill topic">Publisher</span> <span class="pill act">Action Server</span> <span class="pill srv">Service Client</span> <span class="pill node">노드 이름: checker</span></p>
+
+    <table>
+      <tr><th>기능</th><th>이름/대상</th><th>역할</th></tr>
+      <tr><td>토픽 구독</td><td><code>/scanned_item</code> (<code>std_msgs/String</code>)</td><td>스캔된 물품 이름을 받음</td></tr>
+      <tr><td>토픽 발행</td><td><code>on_air</code> (<code>std_msgs/String</code>)</td><td>현재 현장 상태/진행 상황을 방송</td></tr>
+      <tr><td>액션 서버</td><td><code>check_order</code> (<code>CheckOrder</code>)</td><td>주문을 받고 검사 진행/완료 처리</td></tr>
+      <tr><td>서비스 클라이언트</td><td><code>/save_order</code> (<code>SaveOrder</code>)</td><td>받은 주문을 receipt_db에 저장 요청</td></tr>
+    </table>
+
+    <h4>상태 변수</h4>
+    <pre>self.receipt = []          # 선언만 되어 있고 현재 로직에서는 사용되지 않음
+self.order = []            # 현재 검사 중인 주문 목록
+self.left = ['coke','onion'] # 아직 확인되지 않은 남은 물품 목록
+self.wrong = 0             # 잘못 스캔된 횟수
+self.wrong_item = ""       # 최근 잘못 스캔된 물품 이름
+self.latest_item = ""      # 최근 정상 스캔된 물품 이름
+self.max_wrong = 3         # 허용 가능한 최대 오류 횟수
+self.manager_call = False  # 관리자 호출 상태 플래그</pre>
+
+    <h4>액션 서버: 주문을 받는 흐름</h4>
+    <pre>ActionServer(self, CheckOrder, "check_order", self.execute_cb, callback_group=self.group)</pre>
+    <p><code>execute_cb()</code>는 액션 goal이 들어오면 실행됩니다.</p>
+    <ol class="steps">
+      <li>goal에 들어온 주문(<code>goal.request.order</code>)을 <code>self.order</code>와 <code>self.left</code>에 복사합니다.</li>
+      <li><code>/save_order</code> 서비스가 준비될 때까지 기다린 뒤, 주문을 receipt_db에 저장 요청합니다.</li>
+      <li>오류 카운터와 최근 아이템 상태를 초기화합니다.</li>
+      <li>남은 물품(<code>self.left</code>)이 없어질 때까지 1초마다 피드백을 보냅니다.</li>
+      <li>모든 물품이 확인되면 액션을 성공 처리하고 결과(<code>complete</code>, <code>coupon</code>, <code>message</code>)를 반환합니다.</li>
+    </ol>
+    <pre>self.order = list(goal.request.order)
+...
+req = SaveOrder.Request()
+req.id = "rokey"
+req.items = self.order
+future = self.cli.call_async(req)
+rclpy.spin_until_future_complete(self, future)</pre>
+    <p>주문 저장 시 id는 현재 코드에서 <code>"rokey"</code>로 고정되어 있습니다.</p>
+
+    <h4>토픽 구독: 스캔된 물품 검사</h4>
+    <pre>self.create_subscription(String, "/scanned_item", self.on_scan, 10)</pre>
+    <p><code>/scanned_item</code>에 물품 이름이 들어오면 <code>on_scan()</code>이 실행됩니다.</p>
+    <ul>
+      <li>스캔된 물품이 <code>self.left</code>에 있으면: 남은 목록에서 제거하고, <code>latest_item</code>을 갱신합니다.</li>
+      <li>스캔된 물품이 없으면: <code>wrong</code> 횟수를 늘리고, <code>wrong_item</code>을 기록합니다.</li>
+      <li>잘못된 횟수가 <code>max_wrong</code>(3) 이상이면 관리자 호출 로그를 남기고 <code>manager_call = True</code>로 바꿉니다.</li>
+      <li>마지막에는 항상 <code>board()</code>를 호출해 현장 상태를 발행합니다.</li>
+    </ul>
+
+    <h4>토픽 발행: 현장 상태 방송</h4>
+    <pre>msg.data = f"남은 품목 비율 : {len(self.left)/len(self.order)} === wrong : {self.wrong} === wrong item : {self.wrong_item}"
+self.pub.publish(msg)</pre>
+    <ul>
+      <li>주문이 없으면 <code>"주문이 없습니다"</code>를 보냅니다.</li>
+      <li>관리자 호출 상태면 긴급 메시지를 보냅니다.</li>
+      <li>그 외에는 남은 품목 비율, 잘못된 횟수, 최근 잘못된 물품명을 보냅니다.</li>
+    </ul>
+
+    <div class="warn">
+      <b>코드를 읽을 때 볼 점:</b> <code>execute_cb()</code>의 while 루프는 <code>self.left</code>가 비면 종료됩니다. 잘못된 스캔이 3번 이상이어도 <code>manager_call</code>만 켜지고 루프 자체가 바로 끝나지는 않습니다. 또한 액션 콜백 안에서 <code>rclpy.spin_until_future_complete()</code>를 사용하므로, 멀티스레드 실행기(<code>MultiThreadedExecutor</code>)와 콜백 그룹 설정이 중요합니다.
+    </div>
+  </div>
+
+  <div class="card" id="procedure">
+    <h2>5. 빌드와 실행 절차</h2>
+
+    <h3>5-1. 빌드</h3>
+    <pre>cd ~/ros2_ws
+colcon build --packages-select factory_interface warehouse_hangman
+source install/setup.bash</pre>
+    <ul>
+      <li><code>factory_interface</code>가 먼저 빌드되어 <code>SaveOrder</code>, <code>GetRecentOrders</code>, <code>CheckOrder</code> 타입이 생성되어야 합니다.</li>
+      <li><code>warehouse_hangman</code>은 이 타입들을 import하므로 인터페이스 빌드가 필요합니다.</li>
+      <li>코드를 바꾼 뒤에는 다시 빌드하고 <code>source install/setup.bash</code>를 해야 합니다.</li>
+    </ul>
+
+    <h3>5-2. 실행</h3>
+    <p>이 패키지에는 launch 파일이 없으므로 노드를 따로 실행합니다.</p>
+    <pre># 터미널 1: DB 역할 노드
+ros2 run warehouse_hangman receipt_db
+
+# 터미널 2: 검사 노드
+ros2 run warehouse_hangman checker</pre>
+
+    <h3>5-3. 동작 순서</h3>
+    <ol class="steps">
+      <li><code>receipt_db</code>가 시작되면 <code>save_order</code>, <code>get_recent_orders</code> 서비스 서버를 엽니다.</li>
+      <li><code>checker</code>가 시작되면 <code>/scanned_item</code> 구독, <code>on_air</code> 발행, <code>check_order</code> 액션 서버, <code>/save_order</code> 서비스 클라이언트를 준비합니다.</li>
+      <li>액션 클라이언트가 <code>check_order</code> goal로 주문 목록을 보냅니다.</li>
+      <li>checker는 주문을 receipt_db에 저장 요청한 뒤, <code>self.left</code>를 채우고 피드백 루프를 시작합니다.</li>
+      <li>누군가 <code>/scanned_item</code>에 물품 이름을 publish하면 checker가 맞는지 검사합니다.</li>
+      <li>checker는 검사 결과를 <code>on_air</code>로 계속 알리고, 남은 물품이 모두 사라지면 액션 결과를 반환합니다.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="effects">
+    <h2>6. 데이터 흐름과 영향</h2>
+    <table>
+      <tr><th>통신</th><th>보내는 쪽</th><th>받는 쪽</th><th>전달 값</th><th>결과</th></tr>
+      <tr>
+        <td><span class="pill act">Action</span> <code>check_order</code></td>
+        <td>액션 클라이언트</td>
+        <td>checker</td>
+        <td>Goal: <code>order[]</code> / Feedback: <code>item, progress</code> / Result: <code>complete, coupon, message</code></td>
+        <td>checker가 어떤 주문을 검사할지 결정하고, 검사 진행 상황과 최종 결과를 돌려줍니다.</td>
+      </tr>
+      <tr>
+        <td><span class="pill srv">Service</span> <code>save_order</code></td>
+        <td>checker</td>
+        <td>receipt_db</td>
+        <td>요청: <code>id, items[]</code> / 응답: <code>success, message</code></td>
+        <td>receipt_db의 <code>_db</code>에 주문 내역이 누적됩니다.</td>
+      </tr>
+      <tr>
+        <td><span class="pill srv">Service</span> <code>get_recent_orders</code></td>
+        <td>서비스 클라이언트(테스트/다른 노드)</td>
+        <td>receipt_db</td>
+        <td>요청: <code>id, count</code> / 응답: <code>items[], success, message</code></td>
+        <td>특정 id의 최근 주문 내역을 조회할 수 있습니다.</td>
+      </tr>
+      <tr>
+        <td><span class="pill topic">Topic</span> <code>/scanned_item</code></td>
+        <td>스캔 장치/테스트 퍼블리셔</td>
+        <td>checker</td>
+        <td><code>String.data</code> (물품 이름)</td>
+        <td>checker가 <code>left</code>에서 제거하거나 <code>wrong</code> 횟수를 증가시킵니다.</td>
+      </tr>
+      <tr>
+        <td><span class="pill topic">Topic</span> <code>on_air</code></td>
+        <td>checker</td>
+        <td>모니터/테스트 구독자</td>
+        <td><code>String.data</code> (상태 메시지)</td>
+        <td>현재 진행률, wrong 횟수, 잘못된 물품, 관리자 호출 상태를 외부에서 볼 수 있습니다.</td>
+      </tr>
+    </table>
+
+    <div class="note">
+      <b>상태를 가진 노드:</b> <code>receipt_db</code>는 주문 기록을, <code>checker</code>는 현재 주문/남은 물품/오류 횟수를 메모리에 들고 있습니다. 둘 다 노드가 다시 시작되면 메모리 상태는 초기화됩니다.
+    </div>
+  </div>
+
+  <div class="card" id="concepts">
+    <h2>7. ROS2 개념으로 이해하기</h2>
+    <table>
+      <tr><th>개념</th><th>이 예제</th><th>쉽게 말하면</th></tr>
+      <tr><td><b>Node</b></td><td><code>checker</code>, <code>receipt_db</code></td><td>각자 역할을 가진 실행 단위.</td></tr>
+      <tr><td><b>Topic</b></td><td><code>/scanned_item</code>, <code>on_air</code></td><td>계속 흘러가는 데이터 통로. 발행/구독 방식.</td></tr>
+      <tr><td><b>Service</b></td><td><code>save_order</code>, <code>get_recent_orders</code></td><td>요청하면 응답이 오는 1회성 호출.</td></tr>
+      <tr><td><b>Action</b></td><td><code>check_order</code></td><td>목표를 주고, 진행 상황과 최종 결과를 받는 긴 작업.</td></tr>
+      <tr><td><b>Action Server</b></td><td>checker의 <code>check_order</code></td><td>goal을 받아 처리하고 feedback/result를 보냄.</td></tr>
+      <tr><td><b>Service Server</b></td><td>receipt_db의 두 서비스</td><td>요청을 받고 결과를 반환함.</td></tr>
+      <tr><td><b>Callback Group / Executor</b></td><td>checker의 <code>ReentrantCallbackGroup</code>, <code>MultiThreadedExecutor</code></td><td>액션 처리 중에도 토픽/서비스 콜백이 막히지 않게 함.</td></tr>
+      <tr><td><b>Interface package</b></td><td><code>factory_interface</code></td><td>노드들이 공통으로 쓰는 메시지/서비스/액션 규격.</td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="commands">
+    <h2>8. 직접 확인하는 명령어</h2>
+    <pre># 노드 실행
+ros2 run warehouse_hangman receipt_db
+ros2 run warehouse_hangman checker
+
+# 노드/토픽/서비스/액션 확인
+ros2 node list
+ros2 topic list
+ros2 service list
+ros2 action list
+ros2 action info /check_order
+
+# 스캔 물품 테스트 (checker가 구독)
+ros2 topic pub --once /scanned_item std_msgs/msg/String "{data: 'coke'}"
+ros2 topic pub --once /scanned_item std_msgs/msg/String "{data: 'onion'}"
+
+# checker 상태 보기
+ros2 topic echo /on_air
+
+# 주문 검사 액션 보내기
+ros2 action send_goal /check_order factory_interface/action/CheckOrder "{order: ['coke', 'onion']}" --feedback
+
+# 주문 저장 서비스 직접 호출
+ros2 service call /save_order factory_interface/srv/SaveOrder "{id: 'rokey', items: ['coke', 'onion']}"
+
+# 최근 주문 조회
+ros2 service call /get_recent_orders factory_interface/srv/GetRecentOrders "{id: 'rokey', count: 5}"</pre>
+
+    <div class="good">
+      <b>추천 확인 순서:</b> receipt_db와 checker 실행 → <code>/on_air</code> echo → <code>check_order</code> 액션 goal 전송 → 다른 터미널에서 <code>/scanned_item</code>을 publish → 마지막에 <code>get_recent_orders</code>로 저장 결과 확인.
+    </div>
+  </div>
+
+  <div class="card" id="tips">
+    <h2>9. 알아두면 좋은 점</h2>
+    <ul>
+      <li><code>checker.py</code>의 <code>self.receipt</code>는 선언만 되어 있고 실제로 사용되지는 않습니다.</li>
+      <li><code>checker.py</code>는 주문 id를 <code>"rokey"</code>로 고정해서 저장합니다.</li>
+      <li><code>execute_cb()</code>는 <code>self.left</code>가 비어야 끝납니다. 잘못 스캔이 많아져도(<code>wrong &gt;= 3</code>) 관리자 호출 상태만 표시하고, 루프 자체를 즉시 종료하지는 않습니다.</li>
+      <li><code>on_scan()</code>은 주문이 없는 상태에서도 스캔 메시지를 받으면 wrong 카운트를 올릴 수 있습니다. 다만 <code>board()</code>가 "주문이 없습니다"를 발행합니다.</li>
+      <li><code>receipt_db</code>는 같은 id에 주문을 덮어쓰지 않고 <code>extend()</code>로 누적합니다.</li>
+      <li>두 노드 모두 상태를 메모리에만 저장하므로, 재시작하면 기록과 검사 상태가 초기화됩니다.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="summary">
+    <h2>10. 요약</h2>
+    <table>
+      <tr><th>노드</th><th>역할</th><th>사용하는 통신</th></tr>
+      <tr>
+        <td><b>receipt_db</b></td>
+        <td>id별 주문 내역 저장/최근 내역 조회</td>
+        <td>Service 서버: <code>save_order</code>, <code>get_recent_orders</code></td>
+      </tr>
+      <tr>
+        <td><b>checker</b></td>
+        <td>주문 검사, 스캔 판정, 현장 상태 방송</td>
+        <td>Action 서버: <code>check_order</code> / Topic 구독: <code>/scanned_item</code> / Topic 발행: <code>on_air</code> / Service 클라이언트: <code>/save_order</code></td>
+      </tr>
+    </table>
+    <p>
+      <code>factory_interface</code>는 <code>SaveOrder</code>, <code>GetRecentOrders</code>, <code>CheckOrder</code>라는 공통 규격을 제공하고,
+      <code>warehouse_hangman</code>은 그 규격을 사용해 <b>주문 저장(DB 역할)</b>과 <b>스캔 검사(현장 검사 역할)</b>를 나눠 처리합니다.
+    </p>
+    <p class="small">기준 파일: <code>factory_interface/srv/SaveOrder.srv</code>, <code>factory_interface/srv/GetRecentOrders.srv</code>, <code>factory_interface/action/CheckOrder.action</code>, <code>warehouse_hangman/warehouse_hangman/{receipt_db,checker}.py</code>, <code>warehouse_hangman/setup.py</code>, <code>warehouse_hangman/package.xml</code>.</p>
+  </div>
+
+  <div class="card" id="code-analysis">
+    <h2>11. 코드 분석 — 코드 한 줄씩 주석</h2>
+    <p class="lead">아래는 warehouse_hangman의 두 파일 실제 코드입니다. 각 줄 옆의 주석이 "이 줄이 왜 있는지"를 알려줍니다.</p>
+
+    <div class="code-card">
+      <h3>receipt_db.py</h3>
+      <pre><code>import rclpy                                      # ROS2 파이썬 라이브러리
+from rclpy.executors import ExternalShutdownException  # 외부 종료 시 예외 타입
+from rclpy.node import Node                       # Node 기본 클래스
+
+from factory_interface.srv import GetRecentOrders, SaveOrder  # 사용할 서비스 타입 2개 가져오기
+
+
+class ReceiptDB(Node):                            # ReceiptDB 노드 클래스 정의
+    """DB 역할 노드.
+
+    - SaveOrder: 들어온 id의 리스트에 주문 내역(아이템)을 이어 붙여 저장
+    - GetRecentOrders: 해당 id 리스트에서 최근 n개 아이템을 반환
+    """                                           # 클래스 역할 설명(문서 문자열)
+
+    def __init__(self):                           # 생성자: 노드가 만들어질 때 실행
+        super().__init__('receipt_db')           # 노드 이름을 receipt_db로 초기화
+        # {id: [item, item, ...]}  <- id별로 주문 내역이 한 리스트에 누적됨  # 데이터 구조 설명
+        self._db: dict[str, list[str]] = {}      # 메모리 DB 역할 딕셔너리(키=id, 값=아이템 리스트)
+
+        self.create_service(SaveOrder, 'save_order', self.on_save_order)  # 저장 서비스 서버 생성
+        self.create_service(GetRecentOrders, 'get_recent_orders', self.on_get_recent_orders)  # 조회 서비스 서버 생성
+
+        self.get_logger().info('ReceiptDB node started (services: save_order, get_recent_orders)')  # 시작 로그
+
+    def on_save_order(
+        self, request: SaveOrder.Request, response: SaveOrder.Response
+    ) -> SaveOrder.Response:                      # save_order 요청이 오면 실행되는 콜백
+        order_id = request.id.strip()             # 요청 id에서 앞뒤 공백 제거
+        items = list(request.items)               # 요청 items를 리스트로 복사
+
+        if not order_id:                          # id가 비어 있으면
+            response.success = False              # 실패 처리
+            response.message = 'id is empty'      # 실패 이유 메시지
+            self.get_logger().warn('SaveOrder rejected: empty id')  # 경고 로그
+            return response                       # 실패 응답 반환
+
+        # 기존 리스트에 그대로 합침(extend). 새 주문으로 덮어쓰지 않음.  # 누적 저장 의도
+        history = self._db.setdefault(order_id, [])  # id가 없으면 빈 리스트 생성 후 가져옴
+        history.extend(items)                     # 기존 내역 뒤에 새 items를 이어 붙임
+
+        response.success = True                   # 성공 표시
+        response.message = (                      # 성공 메시지 생성
+            f'merged {len(items)} item(s) into id="{order_id}" '
+            f'(total accumulated={len(history)})'
+        )
+        self.get_logger().info(                   # 저장 결과 로그
+            f'SaveOrder: id="{order_id}", added={items}, accumulated={history}'
+        )
+        return response                           # 응답 반환
+
+    def on_get_recent_orders(
+        self, request: GetRecentOrders.Request, response: GetRecentOrders.Response
+    ) -> GetRecentOrders.Response:                # get_recent_orders 요청이 오면 실행되는 콜백
+        order_id = request.id.strip()             # 요청 id 공백 제거
+        count = int(request.count)                # 요청 count를 정수로 변환
+
+        if not order_id:                          # id가 비어 있으면
+            response.success = False              # 실패 처리
+            response.message = 'id is empty'      # 실패 이유 메시지
+            response.items = []                   # 반환할 items는 빈 리스트
+            self.get_logger().warn('GetRecentOrders rejected: empty id')  # 경고 로그
+            return response                       # 실패 응답 반환
+
+        history = self._db.get(order_id, [])      # 해당 id의 누적 내역 가져오기(없으면 빈 리스트)
+
+        if count &lt;= 0:                          # count가 0 이하이면
+            response.items = []                   # 빈 리스트 반환
+        else:
+            response.items = history[-count:]     # 뒤에서 count개(최근 n개) 잘라서 반환
+
+        response.success = True                   # 성공 표시
+        response.message = (                      # 조회 결과 메시지 생성
+            f'returned {len(response.items)} item(s) for id="{order_id}" '
+            f'(requested={count}, available={len(history)})'
+        )
+        self.get_logger().info(                   # 조회 로그
+            f'GetRecentOrders: id="{order_id}", requested={count}, '
+            f'returned={response.items}'
+        )
+        return response                           # 응답 반환
+
+
+def main(args=None):                              # 실행 진입점
+    rclpy.init(args=args)                         # ROS2 초기화
+    node = ReceiptDB()                            # ReceiptDB 노드 생성
+    try:
+        rclpy.spin(node)                          # 노드를 계속 실행하며 서비스 요청을 기다림
+    except (KeyboardInterrupt, ExternalShutdownException):  # Ctrl+C 또는 외부 종료 처리
+        pass                                      # 예외를 무시하고 종료 절차로 이동
+    finally:
+        node.destroy_node()                       # 노드 자원 해제
+        if rclpy.ok():                            # ROS 컨텍스트가 아직 살아 있으면
+            rclpy.shutdown()                      # ROS 종료
+
+
+if __name__ == '__main__':                        # 직접 실행일 때만
+    main()                                        # main 호출</code></pre>
+    </div>
+
+    <div class="code-card">
+      <h3>checker.py</h3>
+      <pre><code>import rclpy                                      # ROS2 파이썬 라이브러리
+from rclpy.node import Node                       # Node 기본 클래스
+from std_msgs.msg import String                   # 문자열 메시지 타입(스캔 입력/상태 출력에 사용)
+from rclpy.action import ActionServer             # 액션 서버 클래스
+from rclpy.callback_groups import ReentrantCallbackGroup  # 재진입 가능한 콜백 그룹
+from rclpy.executors import MultiThreadedExecutor         # 멀티스레드 실행기
+from factory_interface.action import CheckOrder   # CheckOrder 액션 타입
+import time                                       # 대기(sleep)용
+from factory_interface.srv import SaveOrder       # SaveOrder 서비스 타입
+
+class Checker(Node):                              # Checker 노드 클래스 정의
+    def __init__(self): #구독 topic : /scanned_item  # 생성자 (원본 주석: 구독 토픽 표시)
+        super().__init__("checker")               # 노드 이름을 checker로 초기화
+        self.receipt = []                         # 영수증/기록용으로 보이는 리스트(현재 로직에서 사용 안 됨)
+        self.order = []                           # 현재 검사 중인 주문 전체 목록
+        self.left = ['coke','onion']              # 아직 확인되지 않은 남은 물품 목록(초기값)
+        self.group = ReentrantCallbackGroup()     # 액션/콜백 동시 처리를 위한 콜백 그룹
+        self.wrong = 0                            # 잘못 스캔된 횟수
+        self.wrong_item = ""                      # 가장 최근에 잘못 스캔된 물품명
+        self.latest_item = ""                     # 가장 최근에 정상 스캔된 물품명
+        self.max_wrong = 3                        # 허용 최대 오류 횟수
+        self.manager_call = False                 # 관리자 호출 필요 여부 플래그
+        self.create_subscription(String, "/scanned_item", self.on_scan, 10)  # 스캔 물품 구독
+        self.pub = self.create_publisher(String, "on_air", 10)  # 현장 상태 발행 퍼블리셔
+        ActionServer(self, CheckOrder,"check_order",self.execute_cb, callback_group=self.group)  # 주문 검사 액션 서버 생성
+        self.cli= self.create_client(SaveOrder,"/save_order")  # receipt_db의 save_order 서비스 클라이언트 생성
+
+
+    def execute_cb(self, goal):                   # check_order 액션 goal이 오면 실행되는 콜백
+        self.order = list(goal.request.order)     # 요청 주문 목록을 self.order에 복사
+        self.cli.wait_for_service()               # save_order 서비스 서버가 준비될 때까지 대기
+        req=SaveOrder.Request()                   # SaveOrder 요청 객체 생성
+        req.id ="rokey"                           # 저장할 id를 "rokey"로 지정
+        req.items = self.order                    # 요청 items에 주문 목록 넣기
+        future = self.cli.call_async(req)         # save_order 서비스 비동기 호출
+        rclpy.spin_until_future_complete(self,future)  # 저장 응답이 올 때까지 기다림
+        pass                                      # 아무 동작도 하지 않는 자리표시 줄
+        self.left = list(goal.request.order)      # 남은 물품 목록을 주문으로 초기화
+        self.wrong = 0                            # 오류 횟수 초기화
+        self.wrong_item = ""                      # 최근 오류 물품 초기화
+        self.latest_item = ""                     # 최근 정상 물품 초기화
+        fb = CheckOrder.Feedback()                # 액션 피드백 객체 생성
+        while True:                               # 검사 루프 시작
+            # 주문 항목 모두 없어졌을때             # 원본 주석: 종료 조건 설명
+            # max_wrong을 넘어서 더 이상 작업을 못할때  # 원본 주석: 의도 설명(실제 break 조건은 left가 빌 때)
+            if not self.left: break               # 남은 물품이 없으면 루프 종료
+            time.sleep(1)                         # 1초 대기
+            fb.item = self.latest_item            # 피드백에 최근 정상 스캔 물품 넣기
+            fb.progress = 1-len(self.left)/len(self.order)  # 진행률 계산(전체 대비 처리된 비율)
+            goal.publish_feedback(fb)             # watcher/클라이언트에게 피드백 전송
+        goal.succeed()                            # 액션 성공 처리
+        result = CheckOrder.Result()              # 결과 객체 생성
+        result.complete = True                    # 완료 여부 true
+        result.coupon = "90%할인 쿠폰"             # 쿠폰 문자열 설정
+        result.message = "이용해 주셔서 감사합니다"  # 완료 메시지 설정
+        return result                             # 액션 결과 반환
+
+    def on_scan(self, msg):                       # /scanned_item 메시지가 들어오면 실행
+        item = msg.data                           # 스캔된 물품명(String.data) 꺼내기
+        # 아이템이 left 항목에 있는건가 -> 있으면 left에서 제거  # 원본 주석
+        if item in self.left:                     # 스캔 물품이 남은 주문 목록에 있으면
+            self.left.remove(item)                # 남은 목록에서 해당 물품 1개 제거
+            self.latest_item = item               # 최근 정상 물품으로 기록
+            self.get_logger().info(f"포장박스에 {item} 추가")  # 정상 처리 로그
+        else:
+            self.wrong += 1                       # 잘못된 스캔 횟수 증가
+            self.wrong_item = item                # 최근 잘못된 물품명 기록
+            self.get_logger().info(f"아이템 {item}가 잘못 들어옴")  # 잘못된 입력 로그
+            if self.wrong &gt;= self.max_wrong:     # 오류 횟수가 최대치 이상이면
+                self.get_logger().error("여기 문제있음. 관리자 소환")  # 관리자 호출 로그
+                self.manager_call = True          # 관리자 호출 상태 true
+        # 엉뚱한게 들어오면 잘못 횟수에 기록하자, 마지막 엉뚱 물품명은 표시하자  # 원본 주석
+        # 현장 상황을 담당자가 파악하기 힘들다 -> 현장 모니터링 정보를 보내주세요!  # 원본 주석
+        self.board()                              # 현재 상태를 on_air 토픽으로 발행
+
+    def board(self):                              # 현장 상태 메시지를 만드는 함수
+        # 지금 진행중인 주문에 대해서 몇% 처리되었는지, wrong 횟수, 최근 잘못 찍힌 아이템 명도 보내주세요  # 원본 주석
+        msg = String()                            # 발행할 String 메시지 객체 생성
+        if self.order:                            # 현재 주문이 있으면
+            if self.manager_call:                 # 관리자 호출 상태이면
+                msg.data = f"긴급 상황 ==========&gt; 현장으로 담당자님 빨리 오셔야 합니다!!!!!!!!!!"  # 긴급 메시지
+            else:
+                msg.data = f"남은 품목 비율 : {len(self.left)/len(self.order)} === wrong : {self.wrong} === wrong item : {self.wrong_item}"  # 상태 메시지
+        else: msg.data = "주문이 없습니다"         # 주문이 없으면 기본 메시지
+        self.pub.publish(msg)                     # on_air 토픽으로 상태 메시지 발행
+
+def main():                                       # 실행 진입점
+    rclpy.init()                                  # ROS2 초기화
+    node = Checker()                              # Checker 노드 생성
+    # rclpy.spin(node)                            # 원본 주석 처리: 단일 스레드 spin
+    executor = MultiThreadedExecutor()            # 멀티스레드 실행기 생성
+    executor.add_node(node)                       # 실행기에 노드 등록
+    executor.spin()                               # 콜백 처리 시작
+    node.destroy_node()                           # 노드 해제
+    rclpy.shutdown()                              # ROS2 종료
+
+if __name__=="__main__":                          # 직접 실행일 때만
+    main()                                        # main 호출</code></pre>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
