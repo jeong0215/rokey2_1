@@ -1,0 +1,4 @@
+# Require review for workflow, automation script, and generated resource list.
+/.github/workflows/ @mjy7255
+/scripts/ @mjy7255
+/html모음집/resources.json @mjy7255
