@@ -1,0 +1,2798 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROS2 입문 3~7차시 | 요구사항 · 구조도 · 테스트 · 출력예시</title><style>
+:root{color-scheme:light;--bg:#f4f7f9;--panel:#fff;--text:#20313c;--sub:#5b6f7b;--line:#dbe5ea;--accent:#14627e;--ink:#0b3347;--nav:#102d3d;--code:#142c3a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans CJK KR","Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;font-size:15px;line-height:1.75}a{color:var(--accent)}
+.layout{display:grid;grid-template-columns:278px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;background:var(--nav);color:#f1f9fa;padding:25px 18px 30px;scrollbar-color:#54717e var(--nav)}
+.brand{padding:0 9px 16px;margin-bottom:10px;border-bottom:1px solid #3c5965}.brand b{font-size:19px;letter-spacing:-.03em}.brand small{display:block;color:#afc6d1;font-size:12px}
+nav a{display:block;color:#cbe1e9;text-decoration:none;border-left:2px solid transparent;padding:7px 10px;line-height:1.5;border-radius:4px;font-size:13px}
+nav a:hover,nav a:focus-visible,nav a.active{color:#fff;background:#24495a;border-left-color:#9fdbeb}
+nav .nav-h2{font-weight:700;color:#f8fbfd;margin-top:12px;font-size:13px}
+nav .nav-h3{padding-left:20px;font-size:12px}main{width:100%;max-width:1140px;margin:0 auto;padding:40px 48px 70px;min-width:0}
+h1,h2,h3,h4{line-height:1.4;letter-spacing:-.025em;color:var(--ink)}
+h1{font-size:34px;margin:0 0 16px;padding-bottom:18px;border-bottom:3px solid #287d96}
+h2{font-size:25px;margin:40px 0 15px;padding:14px 20px;color:#f6fbfd;background:var(--nav);border-radius:8px}
+h3{font-size:21px;margin:24px 0 14px}h4{font-size:16px;color:#14627e;margin:24px 0 12px;display:flex;gap:9px;align-items:center}
+h4:before{content:"";width:4px;height:18px;border-radius:2px;background:#1b8099;flex:none}
+section.level3{background:#fff;border:1px solid var(--line);padding:22px 24px;margin:20px 0 26px;border-radius:10px;box-shadow:0 2px 8px #203b4a08}
+section.level3>h3{margin-top:0;border-bottom:1px solid var(--line);padding-bottom:13px}
+section.level4{margin:0 0 16px}p{margin:10px 0 13px}strong{font-weight:700}hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+blockquote{margin:18px 0;padding:13px 18px;border-left:4px solid #80b8c8;background:#e9f3f6;color:#365564;border-radius:0 6px 6px 0}
+blockquote p{margin:0}figure.diagram{margin:18px 0 20px;border:1px solid #d7e4eb;border-radius:8px;background:#f9fbfc;padding:14px}
+.diagram-scroll{overflow-x:auto;text-align:center}
+.diagram svg{max-width:100%;height:auto;vertical-align:middle;display:inline-block}
+.diagram svg text{font-family:"Noto Sans CJK KR","Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif}
+.table-scroll{overflow-x:auto;margin:15px 0 20px;border:1px solid #dae4e8;border-radius:7px}table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th{background:#e7f1f5;color:#214c60;font-weight:700;text-align:left;white-space:nowrap}th,td{padding:10px 13px;border-bottom:1px solid #dfebef;vertical-align:top}
+tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#f8fbfc}td code{white-space:normal;overflow-wrap:anywhere}
+code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:.92em;color:#25516a;background:#e9f1f5;border-radius:3px;padding:2px 5px}
+.code-wrap{margin:15px 0 18px;border-radius:8px;overflow:hidden;background:var(--code);border:1px solid #2b4554}
+.code-bar{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:#1e3949;color:#bdd2dc;font-size:11px;font-weight:700;letter-spacing:.08em}
+.copy-btn{font:inherit;letter-spacing:0;background:transparent;color:#e5f4f8;padding:4px 10px;border:1px solid #627c8a;border-radius:5px;cursor:pointer}.copy-btn:hover{background:#426479}.copy-btn:focus-visible{outline:2px solid #a9e4f1}
+pre{margin:0;padding:15px 16px;overflow:auto;line-height:1.65;tab-size:4}pre code{padding:0;background:none;color:#eff7f9;font-size:13px;white-space:pre}
+ul,ol{padding-left:24px}li{margin:4px 0}.footer{color:var(--sub);font-size:13px;margin-top:35px;padding-top:15px;border-top:1px solid var(--line)}
+@media(max-width:980px){.layout{grid-template-columns:220px minmax(0,1fr)}main{padding:28px 24px 48px}aside{padding:18px 11px}}
+@media(max-width:700px){.layout{display:block}aside{position:relative;height:auto;max-height:260px;padding:14px;background:var(--nav)}.brand{margin:0 0 6px;padding-bottom:7px}aside nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}nav .nav-h2{margin:0}nav .nav-h3{padding-left:8px}main{padding:24px 12px 40px}h1{font-size:25px}h2{font-size:20px;padding:12px}h3{font-size:19px}section.level3{padding:16px 13px}.diagram{padding:7px!important}.diagram svg{max-width:none;min-width:0;max-height:none}.diagram-scroll{overflow:auto}th,td{padding:9px}}
+@media print{body{background:#fff;font-size:11pt}.layout{display:block}aside,.copy-btn{display:none}main{padding:0;max-width:none}h1{font-size:23pt}h2{background:#edf3f6;color:#16364c;break-after:avoid}h3,h4{break-after:avoid}section.level3{padding:8px 0;box-shadow:none;border:0}.diagram{break-inside:avoid}.diagram svg{max-width:100%}.code-wrap{background:#f4f8fa;color:#213c48;break-inside:avoid;border-color:#cbd9e0}.code-bar{background:#e0ebf1;color:#213c48}.code-wrap pre code{color:#213c48;white-space:pre-wrap;overflow-wrap:anywhere}table{font-size:10pt}tr{break-inside:avoid}}
+
+.req-intro{color:#4c6471;background:#eef5f7;padding:12px 16px;border-radius:7px;border-left:3px solid #277e98}
+.toggle-controls{display:flex;gap:8px;padding:7px 6px 12px}
+.toggle-controls button{font:inherit;font-size:12px;font-weight:600;flex:1;color:#e5f4f7;background:#24495a;border:1px solid #527382;border-radius:6px;padding:7px 5px;cursor:pointer}
+.toggle-controls button:hover{background:#366173}
+.nav-requirements{color:#b8e8e2;font-weight:700}
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{display:none}
+.chapter-summary,.topic-summary{display:flex;align-items:center;gap:13px}
+.chapter-summary>h2,.topic-summary>h3{flex:1;min-width:0;background:none;border:0;padding:0;margin:0}
+.chapter-summary{color:#f6fbfd;background:var(--nav);border-radius:8px;padding:15px 20px;margin:30px 0 17px}
+.chapter-summary>h2{font-size:23px;color:#f6fbfd}
+.chapter-summary::after,.topic-summary::after{content:"＋";display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;min-width:27px;height:27px;border-radius:6px;font-weight:500;flex:none}
+.chapter-summary::after{color:#c2e0e9;background:#244b5e}
+.topic-summary::after{color:#14627e;background:#ebf4f7}
+details[open]>.chapter-summary::after,details[open]>.topic-summary::after{content:"−"}
+.chapter-summary:focus-visible,.topic-summary:focus-visible{outline:3px solid #60a8bd;outline-offset:3px}
+section.level3{padding:0;margin:13px 0 19px;overflow:hidden}
+.topic-summary{padding:17px 22px}
+.topic-summary>h3{font-size:19px}
+.topic-toggle[open]>.topic-summary{border-bottom:1px solid var(--line)}
+.topic-body{padding:7px 23px 20px}
+section.level3.requirement-section{border-color:#a0c9cc}
+.requirement-section .topic-summary{background:#edf7f5}
+.requirement-section .topic-summary>h3{color:#17675f}
+.requirement-summary{background:#edf7f5!important}
+.req-table td:first-child{white-space:nowrap}.req-table td:nth-child(2){min-width:85px;font-weight:600}
+.req-table td:last-child{min-width:110px}.req-table td code{color:#1e6058;background:#e2f1ed}
+.test-link{display:inline-block;color:#126b82;text-decoration:underline;text-underline-offset:2px}
+.design-note{background:#e9f3f6;border-left:3px solid #43869b;padding:11px 14px;border-radius:0 6px 6px 0}
+@media(max-width:700px){.chapter-summary{padding:12px 13px}.chapter-summary>h2{font-size:19px}.topic-summary{padding:13px}.topic-summary>h3{font-size:17px}.topic-body{padding:5px 13px 14px}.req-table{overflow:auto}.req-table table{min-width:660px}}
+@media print{.toggle-controls{display:none}.chapter-summary{background:#edf3f6;color:#16364c;margin:20px 0 10px;padding:9px}.chapter-summary>h2{color:#16364c}.chapter-summary::after,.topic-summary::after{display:none!important}.topic-body{padding:0}.topic-summary{padding:9px 0}.topic-summary,.requirement-section .topic-summary{background:none}.level3{overflow:visible!important}}
+
+.output-guide{background:#edf6f1;color:#345d4a;border-left:3px solid #4b9872;border-radius:0 7px 7px 0;padding:11px 14px}
+.output-wrap{margin:13px 0 17px;border:1px solid #386b51;border-radius:8px;overflow:hidden;background:#142d25}
+.output-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;padding:8px 12px;background:#204236;color:#d5ebde;font-size:12px}
+.output-type{font-weight:700;font-size:11px;letter-spacing:.065em;color:#c0e5cf}.output-title{font-size:12px;font-weight:600}
+.output-wrap pre{padding:14px 16px;line-height:1.65;overflow:auto;background:#142d25}
+.output-wrap pre code{color:#d4f0dd;font:13px/1.65 "SFMono-Regular",Consolas,"Liberation Mono","Noto Sans Mono CJK KR",monospace;white-space:pre;background:none}
+@media print{.output-wrap{background:#f0f7f2;border-color:#a5c1ae;break-inside:avoid}.output-bar{background:#deeee3;color:#315e46}.output-type{color:#245741}.output-wrap pre{background:#f3f8f4}.output-wrap pre code{color:#234735;white-space:pre-wrap;overflow-wrap:anywhere}}
+</style></head><body><div class="layout"><aside><div class="brand"><b>ROS2 입문 실습</b><small>3~7차시 · 요구사항 · 구조 · 테스트 · 출력</small></div><div class="toggle-controls"><button type="button" id="expand-all">모두 펼치기</button><button type="button" id="collapse-all">모두 접기</button></div><nav aria-label="차시별 목차"><a class="nav-h2" href="#00--%EA%B3%B5%ED%86%B5-%EC%8B%A4%EC%8A%B5-%EC%A4%80%EB%B9%84">00 | 공통 실습 준비</a><a class="nav-h3" href="#%EC%8B%A4%ED%96%89-%ED%99%98%EA%B2%BD">실행 환경</a><a class="nav-h3" href="#%EA%B3%B5%ED%86%B5-%ED%99%95%EC%9D%B8-%EB%AA%85%EB%A0%B9">공통 확인 명령</a><a class="nav-h2" href="#01--%EC%9E%85%EB%AC%B8-3%EC%B0%A8%EC%8B%9C--%ED%86%A0%ED%94%BD-%EC%84%9C%EB%B9%84%EC%8A%A4-%ED%8C%A8%ED%82%A4%EC%A7%80">01 | 입문 3차시 — 토픽, 서비스 패키지</a><a href="#requirements-3" class="nav-h3 nav-requirements">3.0 | 요구사항 분석 및 기능 정의</a><a class="nav-h3" href="#31--topic-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%83%9D%EC%84%B1">3.1 | Topic 패키지 생성</a><a class="nav-h3" href="#32--service-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%83%9D%EC%84%B1">3.2 | Service 패키지 생성</a><a class="nav-h3" href="#33--topic-service-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%8B%A4%EC%8A%B5">3.3 | Topic, Service 패키지 실습</a><a class="nav-h2" href="#02--%EC%9E%85%EB%AC%B8-4%EC%B0%A8%EC%8B%9C--rclpy-executor-launch">02 | 입문 4차시 — rclpy, Executor, Launch</a><a href="#requirements-4" class="nav-h3 nav-requirements">4.0 | 요구사항 분석 및 기능 정의</a><a class="nav-h3" href="#41--rclpy">4.1 | rclpy</a><a class="nav-h3" href="#42--multithread-executor">4.2 | MultiThread, Executor</a><a class="nav-h3" href="#43--launch-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D">4.3 | Launch 프로그래밍</a><a class="nav-h2" href="#03--%EC%9E%85%EB%AC%B8-5%EC%B0%A8%EC%8B%9C--action-parameters">03 | 입문 5차시 — Action, Parameters</a><a href="#requirements-5" class="nav-h3 nav-requirements">5.0 | 요구사항 분석 및 기능 정의</a><a class="nav-h3" href="#51--action-%ED%8C%A8%ED%82%A4%EC%A7%80">5.1 | Action 패키지</a><a class="nav-h3" href="#52--action-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%8B%A4%EC%8A%B5">5.2 | Action 패키지 실습</a><a class="nav-h3" href="#53--parameters-%EC%83%9D%EC%84%B1">5.3 | Parameters 생성</a><a class="nav-h2" href="#04--%EC%9E%85%EB%AC%B8-6%EC%B0%A8%EC%8B%9C--%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D%EC%9D%91%EC%9A%A9-1">04 | 입문 6차시 — 인터페이스 프로그래밍(응용 1)</a><a href="#requirements-6" class="nav-h3 nav-requirements">6.0 | 요구사항 분석 및 기능 정의</a><a class="nav-h3" href="#61--%EC%9A%B4%EB%B0%98%EB%9F%89-%EC%A7%91%EA%B3%84-ex_calculator">6.1 | 운반량 집계 (ex_calculator)</a><a class="nav-h3" href="#62--%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D-%EC%8B%A4%EC%8A%B5">6.2 | 인터페이스 프로그래밍 실습</a><a class="nav-h2" href="#05--%EC%9E%85%EB%AC%B8-7%EC%B0%A8%EC%8B%9C--%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D%EC%9D%91%EC%9A%A9-2">05 | 입문 7차시 — 인터페이스 프로그래밍(응용 2)</a><a href="#requirements-7" class="nav-h3 nav-requirements">7.0 | 요구사항 분석 및 기능 정의</a><a class="nav-h3" href="#71--%EC%A3%BC%EB%AC%B8-%EA%B2%80%EC%88%98-hangman">7.1 | 주문 검수 (hangman)</a><a class="nav-h3" href="#72--%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D-%EC%8B%A4%EC%8A%B5">7.2 | 인터페이스 프로그래밍 실습</a><a class="nav-h2" href="#06--%ED%95%99%EC%8A%B5-%EB%B0%8F-%EA%B2%80%EC%A6%9D-%ED%9D%90%EB%A6%84-%EC%A2%85%ED%95%A9">06 | 학습 및 검증 흐름 종합</a></nav></aside><main><section id="ros2-입문-37차시--통신-구조도-및-단계별-테스트" class="level1">
+<h1>ROS2 입문 3~7차시 | 통신 구조도 및 단계별 테스트</h1>
+<p>각 강의의 세부 목차에 맞춰 <strong>문제 정의 → 기능 요구사항 → 구조 파악 → 인터페이스 확인 → 테스트 실행 → 정상 판단</strong> 순서로 구성한 실습 자료입니다.</p><p class="req-intro">요구사항 ID는 강의의 실습 시나리오와 구현 기능을 분석하여 부여한 것이며, 각 요구사항을 기존 테스트 항목에 연결합니다.</p><p class="output-guide">BASH는 실행할 명령어, INPUT은 직접 입력할 값, OUTPUT은 정상 실행 시 예상되는 터미널 출력의 예시입니다. 시각(&lt;시각&gt;), Goal ID, 위치·거리·난수·소요 시간은 실행 환경에 따라 달라질 수 있으며, 일부 반복 로그는 생략했습니다.</p><section id="00--공통-실습-준비" class="level2">
+<details class="chapter-toggle" open=""><summary class="chapter-summary"><h2>00 | 공통 실습 준비</h2>
+</summary><div class="chapter-body"><section id="실행-환경" class="level3">
+<details class="topic-toggle" open=""><summary class="topic-summary"><h3>실행 환경</h3>
+</summary><div class="topic-body"><p>해당 항목의 코드와 실행 파일 등록을 완료한 후 빌드합니다. 각 차시의
+중간 코드와 최종 코드는 동작이 달라질 수 있습니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code>cd ~/ros2_ws
+colcon build
+source install/setup.bash</code></pre>
+</div><p>새 터미널을 열 때도 동일한 작업 공간에서
+<code>source install/setup.bash</code>를 실행합니다. 터미널 A, B, C, D는
+별도의 터미널을 의미하며, 지속 실행 노드는 종료하지 않은 상태에서 다음
+터미널의 명령을 수행합니다. 다른 테스트로 넘어갈 때 불필요한 노드는
+Ctrl+C로 종료합니다.</p>
+</div></details></section>
+<section id="공통-확인-명령" class="level3">
+<details class="topic-toggle"><summary class="topic-summary"><h3>공통 확인 명령</h3>
+</summary><div class="topic-body"><div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>대상</th>
+<th>명령어</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Node</td>
+<td><code>ros2 node list</code>,
+<code>ros2 node info /노드명</code></td>
+</tr>
+<tr class="even">
+<td>Topic</td>
+<td><code>ros2 topic list -t</code>,
+<code>ros2 topic info /토픽명</code></td>
+</tr>
+<tr class="odd">
+<td>Service</td>
+<td><code>ros2 service list -t</code>,
+<code>ros2 service type /서비스명</code></td>
+</tr>
+<tr class="even">
+<td>Action</td>
+<td><code>ros2 action list -t</code>,
+<code>ros2 action info /액션명</code></td>
+</tr>
+<tr class="odd">
+<td>Parameter</td>
+<td><code>ros2 param list</code>,
+<code>ros2 param get /노드명 파라미터명</code></td>
+</tr>
+<tr class="even">
+<td>Graph</td>
+<td><code>ros2 run rqt_graph rqt_graph</code> (설치되어 있는 경우)</td>
+</tr>
+</tbody>
+</table>
+</div><blockquote>
+<p>도식에서 실선 단방향은 Topic 데이터 전달, 양방향은 Service 요청·응답
+또는 Action 목표·피드백·결과를 의미합니다. 점선은 설정 또는 실행
+관계입니다. 시스템 기본 토픽·서비스 및 액션 내부의 통신 채널은
+생략하였습니다.</p>
+</blockquote>
+<hr>
+</div></details></section>
+</div></details></section>
+<section id="01--입문-3차시--토픽-서비스-패키지" class="level2">
+<details class="chapter-toggle" open=""><summary class="chapter-summary"><h2>01 | 입문 3차시 — 토픽, 서비스 패키지</h2>
+</summary><div class="chapter-body"><p><strong>패키지:</strong> carrier, my_interfaces</p>
+<section id="requirements-3" class="level3 requirement-section"><details class="topic-toggle" open=""><summary class="topic-summary"><h3>3.0 | 요구사항 분석 및 기능 정의</h3></summary><div class="topic-body"><h4>① 문제 정의</h4><p>운반 로봇이 이동 명령을 수행하면서 지정된 정류장을 지나치는 문제를 해결합니다. 현재 위치를 기반으로 이동·정지를 판단하고 외부에서 작업 상태를 제어할 수 있어야 합니다.</p><h4>② 요구사항 도출 과정</h4><div class="table-scroll"><table><thead><tr><th>문제·운영 조건</th><th>도출할 기능</th></tr></thead><tbody><tr><td>이동 명령을 반복하여 보내야 함</td><td>속도 명령 발행</td></tr><tr><td>현재 위치와 이동 상태를 계속 확인해야 함</td><td>위치 수신 및 상태 보고</td></tr><tr><td>작업 시작·정지 의도를 명시해야 함</td><td>요청·응답 및 중복 요청 처리</td></tr><tr><td>목표 위치를 넘기지 않고 정지해야 함</td><td>위치 기반 이동·정지 판단</td></tr></tbody></table></div><h4>③ 기능 요구사항 및 검증 연계</h4><div class="table-scroll req-table"><table><thead><tr><th>요구사항 ID</th><th>기능</th><th>요구사항</th><th>정상 판단 기준</th><th>실습·테스트</th></tr></thead><tbody><tr><td><code>FR-3-01</code></td><td>속도 명령</td><td>이동 명령을 0.5초마다 발행할 수 있어야 합니다.</td><td>linear.x=1.0, 약 2 Hz, 거북이 이동</td><td><a href="#31--topic-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%83%9D%EC%84%B1" class="test-link">3.1 · Test 1</a></td></tr><tr><td><code>FR-3-02</code></td><td>위치 및 상태 보고</td><td>현재 위치를 수신하고 위치와 이동 여부를 상태 정보로 제공해야 합니다.</td><td>이동 중 working=true, 정지 후 false</td><td><a href="#31--topic-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%83%9D%EC%84%B1" class="test-link">3.1 · Test 2</a></td></tr><tr><td><code>FR-3-03</code></td><td>작업 상태 변경</td><td>외부 요청에 따라 작업 시작·정지를 처리하고 결과를 응답해야 합니다.</td><td>최초 시작 및 해제 요청의 ok=true</td><td><a href="#32--service-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%83%9D%EC%84%B1" class="test-link">3.2 · Test 1, 2</a></td></tr><tr><td><code>FR-3-04</code></td><td>중복 요청 처리</td><td>동일 작업 상태를 반복 요청하면 상태가 변경되지 않았음을 알려야 합니다.</td><td>독립 work_server에서 ok=false, no change</td><td><a href="#32--service-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%83%9D%EC%84%B1" class="test-link">3.2 · Test 1</a></td></tr><tr><td><code>FR-3-05</code></td><td>자동 정지</td><td>작업 중 x=9.0에 도달하면 속도 명령을 0으로 변경하고 작업을 종료해야 합니다.</td><td>최종 x가 9.0 근처, 정지 상태 확인</td><td><a href="#33--topic-service-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%8B%A4%EC%8A%B5" class="test-link">3.3 · Test 1</a></td></tr><tr><td><code>FR-3-06</code></td><td>수동 정지</td><td>이동 중 외부에서 작업 해제를 요청하면 정지 명령을 발행해야 합니다.</td><td>off 요청 이후 이동 정지</td><td><a href="#33--topic-service-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%8B%A4%EC%8A%B5" class="test-link">3.3 · Test 1</a></td></tr><tr><td><code>FR-3-07</code></td><td>명령 충돌 방지</td><td>정상 제어에서는 속도 명령 발행 주체를 하나로 유지해야 합니다.</td><td>정상 구성 Publisher 1개, 충돌 실험 후 기존 노드 종료</td><td><a href="#33--topic-service-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%8B%A4%EC%8A%B5" class="test-link">3.3 · Test 2</a></td></tr></tbody></table></div><h4>④ 구조 설계 방향</h4><p class="design-note">연속적인 위치·속도·상태 데이터는 Topic, 작업 시작 및 정지처럼 응답이 필요한 명령은 Service로 분리합니다. 위치 기반 정지 판정은 stop_at에 배치합니다.</p></div></details></section><section id="31--topic-패키지-생성" class="level3">
+<details class="topic-toggle"><summary class="topic-summary"><h3>3.1 | Topic 패키지 생성</h3>
+</summary><div class="topic-body"><section id="①-구조-파악" class="level4">
+<h4>① 구조 파악</h4>
+<figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 1" width="329" height="513" viewbox="0.00 0.00 247.30 384.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d1-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 370.4)">
+<title>G</title>
+<!-- M&#45;&gt;T -->
+<g id="d1-edge1" class="edge">
+<title>M-&gt;T</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M73.5,-319.7C73.5,-303.19 73.5,-278.14 73.5,-259.57"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="76.13,-259.55 73.5,-252.05 70.88,-259.55 76.13,-259.55"></polygon>
+<text text-anchor="middle" x="137.5" y="-283.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /turtle1/cmd_vel · Twist  </text>
+</g>
+<!-- T&#45;&gt;S -->
+<g id="d1-edge2" class="edge">
+<title>T-&gt;S</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M73.5,-215.97C73.5,-199.72 73.5,-174.92 73.5,-155.62"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="76.13,-155.5 73.5,-148 70.88,-155.5 76.13,-155.5"></polygon>
+<text text-anchor="middle" x="127.5" y="-179.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /turtle1/pose · Pose  </text>
+</g>
+<!-- S&#45;&gt;C -->
+<g id="d1-edge3" class="edge">
+<title>S-&gt;C</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M73.5,-103.8C73.5,-86.62 73.5,-62.36 73.5,-44.18"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="76.13,-43.81 73.5,-36.31 70.88,-43.81 76.13,-43.81"></polygon>
+<text text-anchor="middle" x="146" y="-67.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /robot_status · RobotStatus  </text>
+</g>
+<!-- M -->
+<g id="d1-node1" class="node">
+<title>M</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M129,-356C129,-356 18,-356 18,-356 12,-356 6,-350 6,-344 6,-344 6,-332 6,-332 6,-326 12,-320 18,-320 18,-320 129,-320 129,-320 135,-320 141,-326 141,-332 141,-332 141,-344 141,-344 141,-350 135,-356 129,-356"></path>
+<text text-anchor="middle" x="73.5" y="-334.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/mover · Publisher</text>
+</g>
+<!-- T -->
+<g id="d1-node2" class="node">
+<title>T</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M103.5,-252C103.5,-252 43.5,-252 43.5,-252 37.5,-252 31.5,-246 31.5,-240 31.5,-240 31.5,-228 31.5,-228 31.5,-222 37.5,-216 43.5,-216 43.5,-216 103.5,-216 103.5,-216 109.5,-216 115.5,-222 115.5,-228 115.5,-228 115.5,-240 115.5,-240 115.5,-246 109.5,-252 103.5,-252"></path>
+<text text-anchor="middle" x="73.5" y="-230.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/turtlesim</text>
+</g>
+<!-- S -->
+<g id="d1-node3" class="node">
+<title>S</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M135,-148C135,-148 12,-148 12,-148 6,-148 0,-142 0,-136 0,-136 0,-116 0,-116 0,-110 6,-104 12,-104 12,-104 135,-104 135,-104 141,-104 147,-110 147,-116 147,-116 147,-136 147,-136 147,-142 141,-148 135,-148"></path>
+<text text-anchor="middle" x="73.5" y="-129.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/status · Subscriber /</text>
+<text text-anchor="middle" x="73.5" y="-116.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">Publisher</text>
+</g>
+<!-- C -->
+<g id="d1-node4" class="node">
+<title>C</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M126.5,-36C126.5,-36 20.5,-36 20.5,-36 14.5,-36 8.5,-30 8.5,-24 8.5,-24 8.5,-12 8.5,-12 8.5,-6 14.5,0 20.5,0 20.5,0 126.5,0 126.5,0 132.5,0 138.5,-6 138.5,-12 138.5,-12 138.5,-24 138.5,-24 138.5,-30 132.5,-36 126.5,-36"></path>
+<text text-anchor="middle" x="73.5" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">CLI · 상태 모니터링</text>
+</g>
+</g>
+</svg></div></figure>
+
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>노드</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>mover</td>
+<td>0.5초 주기로 전진 속도 명령 발행</td>
+</tr>
+<tr class="even">
+<td>turtlesim</td>
+<td>이동 명령 수신 및 위치 정보 발행</td>
+</tr>
+<tr class="odd">
+<td>status</td>
+<td>위치·속도 정보를 읽어 로봇 상태로 변환·발행</td>
+</tr>
+</tbody>
+</table>
+</div><div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>Topic</th>
+<th>메시지 타입</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>/turtle1/cmd_vel</td>
+<td>geometry_msgs/msg/Twist</td>
+</tr>
+<tr class="even">
+<td>/turtle1/pose</td>
+<td>turtlesim/msg/Pose</td>
+</tr>
+<tr class="odd">
+<td>/robot_status</td>
+<td>my_interfaces/msg/RobotStatus</td>
+</tr>
+</tbody>
+</table>
+</div></section>
+<section id="②-테스트-진행" class="level4">
+<h4>② 테스트 진행</h4>
+<p><strong>Test 1 — mover: 속도 명령 및 발행 주기</strong></p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 A
+ros2 run turtlesim turtlesim_node
+
+# 터미널 B
+ros2 run carrier mover
+
+# 터미널 C
+ros2 topic info /turtle1/cmd_vel
+ros2 topic echo /turtle1/cmd_vel --once
+ros2 topic hz /turtle1/cmd_vel</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">토픽 정보 · 속도값 · 발행 주기</span></div><pre class="terminal-output"><code># ros2 topic info /turtle1/cmd_vel
+Type: geometry_msgs/msg/Twist
+Publisher count: 1
+Subscription count: 1
+
+# ros2 topic echo /turtle1/cmd_vel --once
+linear:
+  x: 1.0
+  y: 0.0
+  z: 0.0
+angular:
+  x: 0.0
+  y: 0.0
+  z: 0.0
+---
+
+# ros2 topic hz /turtle1/cmd_vel
+average rate: 2.000
+    min: 0.499s max: 0.501s std dev: 0.001s window: 4
+</code></pre></div><p>정상 판단: Publisher 1개, 모니터링 전 Subscriber 1개, linear.x=1.0,
+약 2 Hz, 거북이가 오른쪽으로 이동합니다. hz 확인 후 Ctrl+C로
+종료합니다.</p>
+<p><strong>Test 2 — status: 위치 수신 및 상태 발행</strong></p>
+<p>mover를 종료하고 turtlesim을 유지합니다. 필요하면 터미널 C에서
+<code>ros2 service call /reset std_srvs/srv/Empty</code>로
+초기화합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 B
+ros2 run carrier status
+
+# 터미널 C: 계속 모니터링
+ros2 node info /status
+ros2 topic echo /robot_status
+
+# 터미널 D: 이동 명령 1회 발행
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 1.0}}"</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">이동 중 / 정지 후 상태 메시지</span></div><pre class="terminal-output"><code># /status 노드 정보 중 주요 부분
+Subscribers:
+  /turtle1/pose: turtlesim/msg/Pose
+Publishers:
+  /robot_status: my_interfaces/msg/RobotStatus
+
+# 이동 중
+robot_name: carrier1
+x: 5.928
+working: true
+---
+# 정지 후 (위치는 예시)
+robot_name: carrier1
+x: 6.536
+working: false
+---
+</code></pre></div><p>정상 판단: 위치 x 변화 및 이동 중 working=true, 정지 후 working=false
+확인.</p>
+</section>
+</div></details></section>
+<section id="32--service-패키지-생성" class="level3">
+<details class="topic-toggle"><summary class="topic-summary"><h3>3.2 | Service 패키지 생성</h3>
+</summary><div class="topic-body"><section id="①-구조-파악-1" class="level4">
+<h4>① 구조 파악</h4>
+<figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 2" width="619" height="191" viewbox="0.00 0.00 463.80 142.94" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d2-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 128.54)">
+<title>G</title>
+<!-- C&#45;&gt;S -->
+<g id="d2-edge1" class="edge">
+<title>C:ne-&gt;S:nw</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M145,-80.14C172.66,-107.8 287.93,-109.42 325.86,-85"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="327.75,-86.85 332,-80.14 324.49,-82.73 327.75,-86.85"></polygon>
+<text text-anchor="middle" x="239" y="-105.74" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Request · working  </text>
+</g>
+<!-- S&#45;&gt;C -->
+<g id="d2-edge2" class="edge">
+<title>S:sw-&gt;C:se</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M332.5,-44.14C275.72,12.64 208.93,14.42 151.53,-38.81"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="149.58,-37.04 146,-44.14 153.22,-40.82 149.58,-37.04"></polygon>
+<text text-anchor="middle" x="239" y="-24.74" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Response · ok, message  </text>
+</g>
+<!-- C -->
+<g id="d2-node1" class="node">
+<title>C</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M134,-80.14C134,-80.14 12,-80.14 12,-80.14 6,-80.14 0,-74.14 0,-68.14 0,-68.14 0,-56.14 0,-56.14 0,-50.14 6,-44.14 12,-44.14 12,-44.14 134,-44.14 134,-44.14 140,-44.14 146,-50.14 146,-56.14 146,-56.14 146,-68.14 146,-68.14 146,-74.14 140,-80.14 134,-80.14"></path>
+<text text-anchor="middle" x="73" y="-59.04" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">CLI 또는 /work_client</text>
+</g>
+<!-- S -->
+<g id="d2-node2" class="node">
+<title>S</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M423,-80.14C423,-80.14 344,-80.14 344,-80.14 338,-80.14 332,-74.14 332,-68.14 332,-68.14 332,-56.14 332,-56.14 332,-50.14 338,-44.14 344,-44.14 344,-44.14 423,-44.14 423,-44.14 429,-44.14 435,-50.14 435,-56.14 435,-56.14 435,-68.14 435,-68.14 435,-74.14 429,-80.14 423,-80.14"></path>
+<text text-anchor="middle" x="383.5" y="-59.04" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/work_server</text>
+</g>
+</g>
+</svg></div></figure>
+
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>인터페이스</th>
+<th>요청</th>
+<th>응답</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>/set_working</td>
+<td>my_interfaces/srv/SetWorking</td>
+<td>working</td>
+<td>ok, message</td>
+</tr>
+</tbody>
+</table>
+</div><p>work_server는 작업 상태를 기억하고 요청을 처리합니다. work_client는
+서버를 찾은 후 요청을 보내고 응답을 수신합니다.</p>
+</section>
+<section id="②-테스트-진행-1" class="level4">
+<h4>② 테스트 진행</h4>
+<p><strong>Test 1 — work_server: 서비스 요청·응답 및 중복
+요청</strong></p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 A
+ros2 run carrier work_server
+
+# 터미널 B
+ros2 service type /set_working
+ros2 interface show my_interfaces/srv/SetWorking
+
+ros2 service call /set_working my_interfaces/srv/SetWorking "{working: true}"
+ros2 service call /set_working my_interfaces/srv/SetWorking "{working: true}"
+ros2 service call /set_working my_interfaces/srv/SetWorking "{working: false}"</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">서비스 타입 · 요청별 응답</span></div><pre class="terminal-output"><code># ros2 service type /set_working
+my_interfaces/srv/SetWorking
+
+# ros2 interface show
+bool working
+---
+bool ok
+string message
+
+# 최초 true (응답)
+my_interfaces.srv.SetWorking_Response(ok=True, message='working=True')
+
+# 중복 true (응답)
+my_interfaces.srv.SetWorking_Response(ok=False, message='no change')
+
+# false (응답)
+my_interfaces.srv.SetWorking_Response(ok=True, message='working=False')
+</code></pre></div><div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>입력 순서</th>
+<th>정상 판단</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>true (최초)</td>
+<td>ok=true</td>
+</tr>
+<tr class="even">
+<td>true (중복)</td>
+<td>ok=false, no change</td>
+</tr>
+<tr class="odd">
+<td>false</td>
+<td>ok=true</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Test 2 — work_client: 요청 및 응답 수신</strong></p>
+<p>work_server를 켜 둔 상태에서 실행합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 B
+ros2 run carrier work_client
+ros2 run carrier work_client off</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">클라이언트 시작·정지 로그</span></div><pre class="terminal-output"><code># work_client (작업 시작)
+[INFO] [&lt;시각&gt;] [work_client]: ok=True working=True
+
+# work_client off (작업 정지)
+[INFO] [&lt;시각&gt;] [work_client]: ok=True working=False
+
+# 서버가 꺼져 있을 때
+[INFO] [&lt;시각&gt;] [work_client]: waiting for set_working
+...
+</code></pre></div><p>정상 판단: 시작·정지 요청에 대한 응답이 출력됩니다. 서버를 끈
+상태에서 클라이언트를 실행하면 대기 로그가 나오고 서버를 다시 켜면
+연결되는지도 확인합니다.</p>
+</section>
+</div></details></section>
+<section id="33--topic-service-패키지-실습" class="level3">
+<details class="topic-toggle"><summary class="topic-summary"><h3>3.3 | Topic, Service 패키지 실습</h3>
+</summary><div class="topic-body"><section id="①-구조-파악-2" class="level4">
+<h4>① 구조 파악</h4>
+<figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 3" width="353" height="705" viewbox="0.00 0.00 264.98 528.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d3-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 514.4)">
+<title>G</title>
+<!-- W&#45;&gt;S -->
+<g id="d3-edge1" class="edge">
+<title>W-&gt;S</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M88.18,-456.11C88.18,-437.04 88.18,-410.84 88.18,-391.79"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="85.56,-456.19 88.18,-463.69 90.81,-456.19 85.56,-456.19"></polygon>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="90.81,-391.6 88.18,-384.1 85.56,-391.6 90.81,-391.6"></polygon>
+<text text-anchor="middle" x="125.18" y="-427.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Service:</text>
+<text text-anchor="middle" x="125.18" y="-415.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /set_working  </text>
+</g>
+<!-- S&#45;&gt;T -->
+<g id="d3-edge2" class="edge">
+<title>S:sw-&gt;T:nw</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M19.18,-348C-4.09,-324.72 -5.82,-297.53 14,-273.67"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="16.06,-275.31 19.18,-268 12.19,-271.76 16.06,-275.31"></polygon>
+<text text-anchor="middle" x="48.18" y="-311.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Topic:</text>
+<text text-anchor="middle" x="48.18" y="-299.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /turtle1/cmd_vel  </text>
+</g>
+<!-- T&#45;&gt;S -->
+<g id="d3-edge3" class="edge">
+<title>T:ne-&gt;S:se</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M103.18,-268C131.5,-296.32 180.45,-315.05 162.14,-342.1"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="160,-340.57 157.18,-348 164.02,-343.95 160,-340.57"></polygon>
+<text text-anchor="middle" x="199.18" y="-311.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Topic:</text>
+<text text-anchor="middle" x="199.18" y="-299.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /turtle1/pose  </text>
+</g>
+<!-- T&#45;&gt;R -->
+<g id="d3-edge4" class="edge">
+<title>T-&gt;R</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M61.18,-231.69C61.18,-212.49 61.18,-181.38 61.18,-159.65"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="63.81,-159.6 61.18,-152.1 58.56,-159.6 63.81,-159.6"></polygon>
+<text text-anchor="middle" x="98.18" y="-195.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Topic:</text>
+<text text-anchor="middle" x="98.18" y="-183.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /turtle1/pose  </text>
+</g>
+<!-- R&#45;&gt;C -->
+<g id="d3-edge5" class="edge">
+<title>R-&gt;C</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M61.18,-115.69C61.18,-96.49 61.18,-65.38 61.18,-43.65"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="63.81,-43.6 61.18,-36.1 58.56,-43.6 63.81,-43.6"></polygon>
+<text text-anchor="middle" x="98.68" y="-79.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Topic:</text>
+<text text-anchor="middle" x="98.68" y="-67.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /robot_status  </text>
+</g>
+<!-- W -->
+<g id="d3-node1" class="node">
+<title>W</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M126.18,-500C126.18,-500 50.18,-500 50.18,-500 44.18,-500 38.18,-494 38.18,-488 38.18,-488 38.18,-476 38.18,-476 38.18,-470 44.18,-464 50.18,-464 50.18,-464 126.18,-464 126.18,-464 132.18,-464 138.18,-470 138.18,-476 138.18,-476 138.18,-488 138.18,-488 138.18,-494 132.18,-500 126.18,-500"></path>
+<text text-anchor="middle" x="88.18" y="-478.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/work_client</text>
+</g>
+<!-- S -->
+<g id="d3-node2" class="node">
+<title>S</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M144.68,-384C144.68,-384 31.68,-384 31.68,-384 25.68,-384 19.68,-378 19.68,-372 19.68,-372 19.68,-360 19.68,-360 19.68,-354 25.68,-348 31.68,-348 31.68,-348 144.68,-348 144.68,-348 150.68,-348 156.68,-354 156.68,-360 156.68,-360 156.68,-372 156.68,-372 156.68,-378 150.68,-384 144.68,-384"></path>
+<text text-anchor="middle" x="88.18" y="-362.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/stop_at · 정지 제어</text>
+</g>
+<!-- T -->
+<g id="d3-node3" class="node">
+<title>T</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M91.18,-268C91.18,-268 31.18,-268 31.18,-268 25.18,-268 19.18,-262 19.18,-256 19.18,-256 19.18,-244 19.18,-244 19.18,-238 25.18,-232 31.18,-232 31.18,-232 91.18,-232 91.18,-232 97.18,-232 103.18,-238 103.18,-244 103.18,-244 103.18,-256 103.18,-256 103.18,-262 97.18,-268 91.18,-268"></path>
+<text text-anchor="middle" x="61.18" y="-246.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/turtlesim</text>
+</g>
+<!-- R -->
+<g id="d3-node4" class="node">
+<title>R</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M82.68,-152C82.68,-152 39.68,-152 39.68,-152 33.68,-152 27.68,-146 27.68,-140 27.68,-140 27.68,-128 27.68,-128 27.68,-122 33.68,-116 39.68,-116 39.68,-116 82.68,-116 82.68,-116 88.68,-116 94.68,-122 94.68,-128 94.68,-128 94.68,-140 94.68,-140 94.68,-146 88.68,-152 82.68,-152"></path>
+<text text-anchor="middle" x="61.18" y="-130.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/status</text>
+</g>
+<!-- C -->
+<g id="d3-node5" class="node">
+<title>C</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M76.18,-36C76.18,-36 46.18,-36 46.18,-36 40.18,-36 34.18,-30 34.18,-24 34.18,-24 34.18,-12 34.18,-12 34.18,-6 40.18,0 46.18,0 46.18,0 76.18,0 76.18,0 82.18,0 88.18,-6 88.18,-12 88.18,-12 88.18,-24 88.18,-24 88.18,-30 82.18,-36 76.18,-36"></path>
+<text text-anchor="middle" x="61.18" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">CLI</text>
+</g>
+</g>
+</svg></div></figure>
+
+<p>stop_at은 서비스로 작업 시작·정지를 결정하고 위치 토픽을 구독하여
+x=9.0에서 정지 명령을 보냅니다. status는 위치와 이동 여부를
+보고합니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>인터페이스</th>
+<th>타입</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>/set_working</td>
+<td>SetWorking</td>
+<td>작업 시작·정지</td>
+</tr>
+<tr class="even">
+<td>/turtle1/pose</td>
+<td>Pose</td>
+<td>위치 피드백</td>
+</tr>
+<tr class="odd">
+<td>/turtle1/cmd_vel</td>
+<td>Twist</td>
+<td>속도 명령</td>
+</tr>
+<tr class="even">
+<td>/robot_status</td>
+<td>RobotStatus</td>
+<td>위치·이동 상태 보고</td>
+</tr>
+</tbody>
+</table>
+</div></section>
+<section id="②-테스트-진행-2" class="level4">
+<h4>② 테스트 진행</h4>
+<p><strong>Test 1 — stop_at: 폐루프 정지 제어</strong></p>
+<p>기존 mover 및 work_server는 종료합니다. turtlesim이 이미 실행 중이면
+중복 실행하지 않습니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 A
+ros2 run turtlesim turtlesim_node
+
+# 터미널 B
+ros2 run carrier stop_at
+
+# 터미널 C: 출발점 초기화 및 작업 시작
+ros2 service call /turtle1/teleport_absolute turtlesim/srv/TeleportAbsolute "{x: 2.0, y: 5.544, theta: 0.0}"
+ros2 run carrier work_client
+
+# 거북이가 정지한 후
+ros2 topic echo /turtle1/pose --once --field x
+ros2 topic info /turtle1/cmd_vel</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">작업 시작 · 최종 위치 · 퍼블리셔 수</span></div><pre class="terminal-output"><code># work_client
+[INFO] [&lt;시각&gt;] [work_client]: ok=True working=True
+
+# stop_at 터미널
+[INFO] [&lt;시각&gt;] [stop_at]: stop x=9.040
+
+# 정지 후 /turtle1/pose --field x
+9.039999961853027
+---
+
+# /turtle1/cmd_vel
+Type: geometry_msgs/msg/Twist
+Publisher count: 1
+Subscription count: 1
+</code></pre></div><p>정상 판단: x=9.0 근처에서 정지, 속도 명령 Publisher 1개. 이동 중
+off를 요청하면 즉시 정지하도록 구현된 최종 코드인지도 확인합니다.</p>
+<p><strong>Test 2 — status 연동 및 속도 명령 충돌</strong></p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 D
+ros2 run carrier status
+
+# 터미널 E
+ros2 topic echo /robot_status</code></pre>
+</div><p>터미널 C에서 출발점 초기화 및 work_client를 다시 실행하여 이동 중과
+정지 후 상태 메시지를 비교합니다.</p>
+<p>충돌 실험(별도의 테스트): stop_at을 유지하고, 상태 모니터링을 종료한
+뒤 mover를 추가로 실행합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 별도 터미널
+ros2 run carrier mover
+
+# 터미널 C
+ros2 topic info /turtle1/cmd_vel</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">상태 메시지 · 속도 명령 충돌</span></div><pre class="terminal-output"><code># /robot_status (이동 중)
+robot_name: carrier1
+x: 6.320000171661377
+working: true
+---
+# 정지 후
+robot_name: carrier1
+x: 9.039999961853027
+working: false
+---
+
+# mover를 추가한 충돌 실험
+Type: geometry_msgs/msg/Twist
+Publisher count: 2
+Subscription count: 1
+
+# 정지 지점을 지나 벽에 도달할 수 있음 (예시 x)
+11.088889122009277
+</code></pre></div><p>정상 판단: Publisher 2개가 되면 속도 명령 충돌로 인해 정지 위치를
+지나칠 수 있음을 확인합니다. 실험 즉시 mover를 종료합니다. work_server와
+stop_at도 같은 서비스 이름을 사용하므로 동시에 실행하지 않습니다.</p>
+<hr>
+</section>
+</div></details></section>
+</div></details></section>
+<section id="02--입문-4차시--rclpy-executor-launch" class="level2">
+<details class="chapter-toggle"><summary class="chapter-summary"><h2>02 | 입문 4차시 — rclpy, Executor, Launch</h2>
+</summary><div class="chapter-body"><p><strong>패키지:</strong> carrier</p>
+<section id="requirements-4" class="level3 requirement-section"><details class="topic-toggle"><summary class="topic-summary"><h3>4.0 | 요구사항 분석 및 기능 정의</h3></summary><div class="topic-body"><h4>① 문제 정의</h4><p>보고 작업처럼 오래 실행되는 콜백 때문에 위치 판정이 늦어져 운반 로봇이 정류장을 초과할 수 있습니다. 여러 기능의 실행 정책과 노드 시작·종료를 관리하여 지연을 완화해야 합니다.</p><h4>② 요구사항 도출 과정</h4><div class="table-scroll"><table><thead><tr><th>문제·운영 조건</th><th>도출할 기능</th></tr></thead><tbody><tr><td>주기적으로 수행하는 작업이 필요함</td><td>Timer와 Callback 실행</td></tr><tr><td>오래 실행되는 작업이 다른 콜백을 막음</td><td>실행 지연 분석 및 분리</td></tr><tr><td>정지 정확도를 비교해야 함</td><td>동일 조건에서 초과 거리 측정</td></tr><tr><td>세 노드를 매번 개별 시작하기 어려움</td><td>통합 실행 및 종료</td></tr></tbody></table></div><h4>③ 기능 요구사항 및 검증 연계</h4><div class="table-scroll req-table"><table><thead><tr><th>요구사항 ID</th><th>기능</th><th>요구사항</th><th>정상 판단 기준</th><th>실습·테스트</th></tr></thead><tbody><tr><td><code>FR-4-01</code></td><td>주기 실행</td><td>정해진 주기마다 등록된 작업을 실행해야 합니다.</td><td>A 0.5초, B 1.0초 주기 로그</td><td><a href="#41--rclpy" class="test-link">4.1 · Test 1, 2</a></td></tr><tr><td><code>FR-4-02</code></td><td>콜백 실행 관리</td><td>노드의 이벤트 및 타이머 콜백이 실행되도록 실행 루프를 유지해야 합니다.</td><td>spin 유무에 따른 콜백 실행 여부</td><td><a href="#41--rclpy" class="test-link">4.1 · Test 4</a></td></tr><tr><td><code>FR-4-03</code></td><td>실행 지연 확인</td><td>장시간 콜백의 영향으로 다른 콜백이 대기하는지 확인할 수 있어야 합니다.</td><td>on_b sleep(0.7) 적용 시 A 지연</td><td><a href="#41--rclpy" class="test-link">4.1 · Test 3</a></td></tr><tr><td><code>FR-4-04</code></td><td>정지 지연 완화</td><td>보고 작업과 위치 판정의 동시 실행을 가능하게 하여 정지 지연을 감소시켜야 합니다.</td><td>동일 출발점 반복 측정 시 최대 초과 거리 비교·개선</td><td><a href="#42--multithread-executor" class="test-link">4.2 · Test 1</a></td></tr><tr><td><code>FR-4-05</code></td><td>주기 유지</td><td>보고 또는 B 콜백 실행 중에도 별도 그룹의 콜백이 실행될 수 있어야 합니다.</td><td>MultiThreadedExecutor + 별도 그룹 적용 시 A 로그 지속</td><td><a href="#42--multithread-executor" class="test-link">4.2 · Test 2</a></td></tr><tr><td><code>FR-4-06</code></td><td>통합 실행·종료</td><td>시뮬레이터, 정지 제어, 상태 보고 노드를 함께 실행하고 종료할 수 있어야 합니다.</td><td>Launch 실행 시 3개 노드, pose 구독자 2개; 종료 시 모두 종료</td><td><a href="#43--launch-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D" class="test-link">4.3 · Test 1, 2</a></td></tr></tbody></table></div><h4>④ 구조 설계 방향</h4><p class="design-note">3차시의 Topic·Service 구조는 유지합니다. 멀티스레드 Executor와 별도 콜백 그룹으로 동시 실행을 허용하고 Launch는 노드 실행만 관리하도록 역할을 구분합니다.</p></div></details></section><section id="41--rclpy" class="level3">
+<details class="topic-toggle"><summary class="topic-summary"><h3>4.1 | rclpy</h3>
+</summary><div class="topic-body"><section id="①-구조-파악-3" class="level4">
+<h4>① 구조 파악</h4>
+<figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 4" width="453" height="343" viewbox="0.00 0.00 340.30 256.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d4-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 242.4)">
+<title>G</title>
+<!-- A&#45;&gt;B -->
+<g id="d4-edge1" class="edge">
+<title>A-&gt;B</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M135.03,-183.67C121.15,-168.85 102.67,-149.11 88.48,-133.94"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="90.11,-131.85 83.07,-128.17 86.28,-135.44 90.11,-131.85"></polygon>
+</g>
+<!-- A&#45;&gt;C -->
+<g id="d4-edge2" class="edge">
+<title>A-&gt;C</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M175.2,-183.67C189.23,-168.85 207.92,-149.11 222.28,-133.94"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="224.5,-135.42 227.75,-128.17 220.68,-131.81 224.5,-135.42"></polygon>
+</g>
+<!-- B&#45;&gt;D -->
+<g id="d4-edge3" class="edge">
+<title>B-&gt;D</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M67,-91.65C67,-78.08 67,-59.03 67,-43.84"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="69.63,-43.8 67,-36.3 64.38,-43.8 69.63,-43.8"></polygon>
+</g>
+<!-- C&#45;&gt;E -->
+<g id="d4-edge4" class="edge">
+<title>C-&gt;E</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M244,-91.65C244,-78.08 244,-59.03 244,-43.84"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="246.63,-43.8 244,-36.3 241.38,-43.8 246.63,-43.8"></polygon>
+</g>
+<!-- A -->
+<g id="d4-node1" class="node">
+<title>A</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M226.5,-228C226.5,-228 83.5,-228 83.5,-228 77.5,-228 71.5,-222 71.5,-216 71.5,-216 71.5,-196 71.5,-196 71.5,-190 77.5,-184 83.5,-184 83.5,-184 226.5,-184 226.5,-184 232.5,-184 238.5,-190 238.5,-196 238.5,-196 238.5,-216 238.5,-216 238.5,-222 232.5,-228 226.5,-228"></path>
+<text text-anchor="middle" x="155" y="-209.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">rclpy.spin ·</text>
+<text text-anchor="middle" x="155" y="-196.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">SingleThreadedExecutor</text>
+</g>
+<!-- B -->
+<g id="d4-node2" class="node">
+<title>B</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M122,-128C122,-128 12,-128 12,-128 6,-128 0,-122 0,-116 0,-116 0,-104 0,-104 0,-98 6,-92 12,-92 12,-92 122,-92 122,-92 128,-92 134,-98 134,-104 134,-104 134,-116 134,-116 134,-122 128,-128 122,-128"></path>
+<text text-anchor="middle" x="67" y="-106.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">on_a · 0.5초 타이머</text>
+</g>
+<!-- C -->
+<g id="d4-node3" class="node">
+<title>C</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M299.5,-128C299.5,-128 188.5,-128 188.5,-128 182.5,-128 176.5,-122 176.5,-116 176.5,-116 176.5,-104 176.5,-104 176.5,-98 182.5,-92 188.5,-92 188.5,-92 299.5,-92 299.5,-92 305.5,-92 311.5,-98 311.5,-104 311.5,-104 311.5,-116 311.5,-116 311.5,-122 305.5,-128 299.5,-128"></path>
+<text text-anchor="middle" x="244" y="-106.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">on_b · 1.0초 타이머</text>
+</g>
+<!-- D -->
+<g id="d4-node4" class="node">
+<title>D</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M86,-36C86,-36 48,-36 48,-36 42,-36 36,-30 36,-24 36,-24 36,-12 36,-12 36,-6 42,0 48,0 48,0 86,0 86,0 92,0 98,-6 98,-12 98,-12 98,-24 98,-24 98,-30 92,-36 86,-36"></path>
+<text text-anchor="middle" x="67" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">A 로그</text>
+</g>
+<!-- E -->
+<g id="d4-node5" class="node">
+<title>E</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M297.5,-36C297.5,-36 190.5,-36 190.5,-36 184.5,-36 178.5,-30 178.5,-24 178.5,-24 178.5,-12 178.5,-12 178.5,-6 184.5,0 190.5,0 190.5,0 297.5,0 297.5,0 303.5,0 309.5,-6 309.5,-12 309.5,-12 309.5,-24 309.5,-24 309.5,-30 303.5,-36 297.5,-36"></path>
+<text text-anchor="middle" x="244" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">B 로그 · sleep 실험</text>
+</g>
+</g>
+</svg></div></figure>
+
+<p>ticker는 통신 인터페이스가 아니라 Timer, Callback, spin의 관계를
+확인하는 독립적인 노드입니다.</p>
+</section>
+<section id="②-테스트-진행-3" class="level4">
+<h4>② 테스트 진행</h4>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code>ros2 run carrier ticker</code></pre>
+</div><p>각 조건에 맞게 코드를 수정하고 빌드 후 재실행합니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>구현 조건</th>
+<th>정상 판단</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>A 타이머 생성</td>
+<td>0.5초마다 A 출력</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>B 타이머 추가</td>
+<td>1초마다 B 출력</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>on_b에 time.sleep(0.7) 추가</td>
+<td>B 실행 동안 A 지연 확인</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>spin 제거</td>
+<td>등록한 콜백이 실행되지 않음</td>
+</tr>
+</tbody>
+</table>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">Test 1 · A 타이머</span></div><pre class="terminal-output"><code># 상대 시각 예시
+[INFO] [0.500] [ticker]: A
+[INFO] [1.000] [ticker]: A
+[INFO] [1.500] [ticker]: A
+</code></pre></div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">Test 2 · A/B 타이머</span></div><pre class="terminal-output"><code># 상대 시각 예시 (같은 시각에 준비되면 순서는 달라질 수 있음)
+[INFO] [0.500] [ticker]: A
+[INFO] [1.000] [ticker]: A
+[INFO] [1.001] [ticker]: B
+[INFO] [1.500] [ticker]: A
+[INFO] [2.000] [ticker]: A
+[INFO] [2.001] [ticker]: B
+</code></pre></div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">Test 3 · B 콜백에 sleep(0.7) 추가</span></div><pre class="terminal-output"><code># 상대 시각 예시: B가 쉬는 동안 A가 대기
+[INFO] [0.500] [ticker]: A
+[INFO] [1.000] [ticker]: B 시작
+[INFO] [1.700] [ticker]: B 끝
+[INFO] [1.701] [ticker]: A
+...
+</code></pre></div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">Test 4 · spin 제거</span></div><pre class="terminal-output"><code># 프로그램이 종료되며 주기적인 A/B 콜백 로그 없음
+</code></pre></div><p>이후 다음 실습을 위해 spin을 복원합니다.</p>
+</section>
+</div></details></section>
+<section id="42--multithread-executor" class="level3">
+<details class="topic-toggle"><summary class="topic-summary"><h3>4.2 | MultiThread, Executor</h3>
+</summary><div class="topic-body"><section id="①-구조-파악-4" class="level4">
+<h4>① 구조 파악</h4>
+<figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 5" width="739" height="332" viewbox="0.00 0.00 553.80 248.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d5-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 234.4)">
+<title>G</title>
+<!-- E&#45;&gt;G1 -->
+<g id="d5-edge1" class="edge">
+<title>E-&gt;G1</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M302.86,-183.86C285.04,-169.41 259.42,-148.64 240.1,-132.97"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="241.54,-130.76 234.06,-128.08 238.23,-134.84 241.54,-130.76"></polygon>
+</g>
+<!-- E&#45;&gt;G2 -->
+<g id="d5-edge2" class="edge">
+<title>E-&gt;G2</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M345.14,-183.86C362.96,-169.41 388.58,-148.64 407.9,-132.97"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="409.77,-134.84 413.94,-128.08 406.46,-130.76 409.77,-134.84"></polygon>
+</g>
+<!-- G1&#45;&gt;P -->
+<g id="d5-edge3" class="edge">
+<title>G1-&gt;P</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M185.58,-91.86C162.05,-77.16 128.07,-55.92 102.86,-40.16"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="104.07,-37.83 96.32,-36.08 101.29,-42.28 104.07,-37.83"></polygon>
+</g>
+<!-- G1&#45;&gt;S -->
+<g id="d5-edge4" class="edge">
+<title>G1-&gt;S</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M217.63,-91.65C221.25,-78.08 226.33,-59.03 230.38,-43.84"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="232.99,-44.22 232.39,-36.3 227.92,-42.87 232.99,-44.22"></polygon>
+</g>
+<!-- G2&#45;&gt;R -->
+<g id="d5-edge5" class="edge">
+<title>G2-&gt;R</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M435,-91.65C435,-78.08 435,-59.03 435,-43.84"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="437.63,-43.8 435,-36.3 432.38,-43.8 437.63,-43.8"></polygon>
+</g>
+<!-- E -->
+<g id="d5-node1" class="node">
+<title>E</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M392.5,-220C392.5,-220 255.5,-220 255.5,-220 249.5,-220 243.5,-214 243.5,-208 243.5,-208 243.5,-196 243.5,-196 243.5,-190 249.5,-184 255.5,-184 255.5,-184 392.5,-184 392.5,-184 398.5,-184 404.5,-190 404.5,-196 404.5,-196 404.5,-208 404.5,-208 404.5,-214 398.5,-220 392.5,-220"></path>
+<text text-anchor="middle" x="324" y="-198.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">MultiThreadedExecutor</text>
+</g>
+<!-- G1 -->
+<g id="d5-node2" class="node">
+<title>G1</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M291,-128C291,-128 135,-128 135,-128 129,-128 123,-122 123,-116 123,-116 123,-104 123,-104 123,-98 129,-92 135,-92 135,-92 291,-92 291,-92 297,-92 303,-98 303,-104 303,-104 303,-116 303,-116 303,-122 297,-128 291,-128"></path>
+<text text-anchor="middle" x="213" y="-106.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">기본 MutuallyExclusive 그룹</text>
+</g>
+<!-- G2 -->
+<g id="d5-node3" class="node">
+<title>G2</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M513,-128C513,-128 357,-128 357,-128 351,-128 345,-122 345,-116 345,-116 345,-104 345,-104 345,-98 351,-92 357,-92 357,-92 513,-92 513,-92 519,-92 525,-98 525,-104 525,-104 525,-116 525,-116 525,-122 519,-128 513,-128"></path>
+<text text-anchor="middle" x="435" y="-106.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">별도 MutuallyExclusive 그룹</text>
+</g>
+<!-- P -->
+<g id="d5-node4" class="node">
+<title>P</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M126,-36C126,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 126,0 126,0 132,0 138,-6 138,-12 138,-12 138,-24 138,-24 138,-30 132,-36 126,-36"></path>
+<text text-anchor="middle" x="69" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">on_pose · 위치 판정</text>
+</g>
+<!-- S -->
+<g id="d5-node5" class="node">
+<title>S</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M281.5,-36C281.5,-36 192.5,-36 192.5,-36 186.5,-36 180.5,-30 180.5,-24 180.5,-24 180.5,-12 180.5,-12 180.5,-6 186.5,0 192.5,0 192.5,0 281.5,0 281.5,0 287.5,0 293.5,-6 293.5,-12 293.5,-12 293.5,-24 293.5,-24 293.5,-30 287.5,-36 281.5,-36"></path>
+<text text-anchor="middle" x="237" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">on_set · 서비스</text>
+</g>
+<!-- R -->
+<g id="d5-node6" class="node">
+<title>R</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M499,-36C499,-36 371,-36 371,-36 365,-36 359,-30 359,-24 359,-24 359,-12 359,-12 359,-6 365,0 371,0 371,0 499,0 499,0 505,0 511,-6 511,-12 511,-12 511,-24 511,-24 511,-30 505,-36 499,-36"></path>
+<text text-anchor="middle" x="435" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">on_report · 1.2초 주기</text>
+</g>
+</g>
+</svg></div></figure>
+
+<p>3차시의 stop_at 통신 관계는 그대로이며 보고 콜백을 추가합니다.
+Executor와 콜백 그룹 구성은 콜백 실행 지연에 영향을 줍니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>실행 조건</th>
+<th>특징</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SingleThreadedExecutor</td>
+<td>콜백 순차 실행</td>
+</tr>
+<tr class="even">
+<td>MultiThreadedExecutor + 기본 그룹</td>
+<td>여러 스레드가 있어도 동일 배타 그룹은 동시에 실행할 수 없음</td>
+</tr>
+<tr class="odd">
+<td>MultiThreadedExecutor + 별도 그룹</td>
+<td>보고 콜백과 위치 판정을 동시에 실행할 수 있음</td>
+</tr>
+</tbody>
+</table>
+</div></section>
+<section id="②-테스트-진행-4" class="level4">
+<h4>② 테스트 진행</h4>
+<p><strong>Test 1 — stop_at: 정지 지연 비교</strong></p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 A
+ros2 run turtlesim turtlesim_node
+
+# 터미널 B
+ros2 run carrier stop_at
+
+# 터미널 C
+ros2 service call /turtle1/teleport_absolute turtlesim/srv/TeleportAbsolute "{x: 2.0, y: 5.544, theta: 0.0}"
+ros2 run carrier work_client
+
+# 정지 후
+ros2 topic echo /turtle1/pose --once --field x</code></pre>
+</div><p>조건별로 stop_at 코드를 변경·빌드·재실행하고 같은 출발점에서 5회씩
+반복합니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>조건</th>
+<th>측정값</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>보고 타이머 + SingleThreadedExecutor</td>
+<td>최종 x, 초과 거리</td>
+</tr>
+<tr class="even">
+<td>MultiThreadedExecutor만 적용</td>
+<td>동일 측정</td>
+</tr>
+<tr class="odd">
+<td>별도 콜백 그룹까지 적용</td>
+<td>동일 측정 및 최대 초과 거리 비교</td>
+</tr>
+</tbody>
+</table>
+</div><p>초과 거리 = 정지 x − 9.0. 별도 그룹 적용 시 보고 작업 때문에 위치
+판정이 지연되는 현상이 줄어드는지 확인합니다.</p>
+<div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">Executor 조건별 정지 위치 비교</span></div><pre class="terminal-output"><code># stop_at: 보고 작업이 수행되는 중
+[INFO] [&lt;시각&gt;] [stop_at]: 보고 시작
+[INFO] [&lt;시각&gt;] [stop_at]: 보고 끝
+
+# SingleThreadedExecutor (초과 예시)
+/turtle1/pose.x = 10.048
+
+# MultiThreadedExecutor만 적용 (초과 예시)
+/turtle1/pose.x = 9.960
+
+# MultiThreadedExecutor + 별도 콜백 그룹 (개선 예시)
+/turtle1/pose.x = 9.080
+
+# 위 수치 예시의 초과 거리
+1.048 / 0.960 / 0.080
+</code></pre></div><p><strong>Test 2 — ticker: 멀티스레드 콜백 실행</strong></p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code>ros2 run carrier ticker</code></pre>
+</div><p>MultiThreadedExecutor 및 B 타이머의 별도 콜백 그룹을 적용한 뒤 B가
+쉬는 동안에도 A가 주기적으로 실행되는지 확인합니다.</p>
+<div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">보고 콜백과 A 타이머의 동시 실행</span></div><pre class="terminal-output"><code># 상대 시각 예시: B 시작과 끝 사이에도 A 출력
+[INFO] [0.500] [ticker]: A
+[INFO] [1.000] [ticker]: A
+[INFO] [1.001] [ticker]: B 시작
+[INFO] [1.500] [ticker]: A
+[INFO] [1.701] [ticker]: B 끝
+[INFO] [2.000] [ticker]: A
+</code></pre></div></section>
+</div></details></section>
+<section id="43--launch-프로그래밍" class="level3">
+<details class="topic-toggle"><summary class="topic-summary"><h3>4.3 | Launch 프로그래밍</h3>
+</summary><div class="topic-body"><section id="①-구조-파악-5" class="level4">
+<h4>① 구조 파악</h4>
+<figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 6" width="440" height="663" viewbox="0.00 0.00 329.80 496.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d6-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 482.4)">
+<title>G</title>
+<g id="d6-clust1" class="cluster">
+<title>cluster_L</title>
+<path fill="transparent" stroke="#a2b8c4" stroke-dasharray="5,2" d="M20,-89C20,-89 281,-89 281,-89 287,-89 293,-95 293,-101 293,-101 293,-372 293,-372 293,-378 287,-384 281,-384 281,-384 20,-384 20,-384 14,-384 8,-378 8,-372 8,-372 8,-101 8,-101 8,-95 14,-89 20,-89"></path>
+<text text-anchor="middle" x="150.5" y="-370.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#446476">carrier.launch.py · 동시에 실행</text>
+</g>
+<!-- S&#45;&gt;T -->
+<g id="d6-edge2" class="edge">
+<title>S:sw-&gt;T:nw</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M65,-312C45.47,-292.47 43.79,-269.68 59.96,-249.59"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="61.93,-251.33 65,-244 58.03,-247.82 61.93,-251.33"></polygon>
+<text text-anchor="middle" x="96" y="-275.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /turtle1/cmd_vel  </text>
+</g>
+<!-- T&#45;&gt;S -->
+<g id="d6-edge3" class="edge">
+<title>T:ne-&gt;S:se</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M149,-244C168.67,-263.67 163.67,-286.22 146.24,-306.38"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="144.19,-304.72 141,-312 148.03,-308.3 144.19,-304.72"></polygon>
+<text text-anchor="middle" x="198" y="-275.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /turtle1/pose  </text>
+</g>
+<!-- T&#45;&gt;R -->
+<g id="d6-edge4" class="edge">
+<title>T-&gt;R</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M107,-207.7C107,-191.19 107,-166.14 107,-147.57"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="109.63,-147.55 107,-140.05 104.38,-147.55 109.63,-147.55"></polygon>
+<text text-anchor="middle" x="144" y="-171.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /turtle1/pose  </text>
+</g>
+<!-- R&#45;&gt;C -->
+<g id="d6-edge5" class="edge">
+<title>R-&gt;C</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M107,-103.7C107,-87.19 107,-62.14 107,-43.57"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="109.63,-43.55 107,-36.05 104.38,-43.55 109.63,-43.55"></polygon>
+<text text-anchor="middle" x="144.5" y="-67.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /robot_status  </text>
+</g>
+<!-- W&#45;&gt;S -->
+<g id="d6-edge1" class="edge">
+<title>W-&gt;S</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M103,-424.25C103,-404.12 103,-375.85 103,-355.72"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="100.38,-424.34 103,-431.84 105.63,-424.34 100.38,-424.34"></polygon>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="105.63,-355.68 103,-348.18 100.38,-355.68 105.63,-355.68"></polygon>
+<text text-anchor="middle" x="140" y="-395.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /set_working  </text>
+</g>
+<!-- S -->
+<g id="d6-node1" class="node">
+<title>S</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M129,-348C129,-348 77,-348 77,-348 71,-348 65,-342 65,-336 65,-336 65,-324 65,-324 65,-318 71,-312 77,-312 77,-312 129,-312 129,-312 135,-312 141,-318 141,-324 141,-324 141,-336 141,-336 141,-342 135,-348 129,-348"></path>
+<text text-anchor="middle" x="103" y="-326.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/stop_at</text>
+</g>
+<!-- T -->
+<g id="d6-node2" class="node">
+<title>T</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M137,-244C137,-244 77,-244 77,-244 71,-244 65,-238 65,-232 65,-232 65,-220 65,-220 65,-214 71,-208 77,-208 77,-208 137,-208 137,-208 143,-208 149,-214 149,-220 149,-220 149,-232 149,-232 149,-238 143,-244 137,-244"></path>
+<text text-anchor="middle" x="107" y="-222.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/turtlesim</text>
+</g>
+<!-- R -->
+<g id="d6-node3" class="node">
+<title>R</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M128.5,-140C128.5,-140 85.5,-140 85.5,-140 79.5,-140 73.5,-134 73.5,-128 73.5,-128 73.5,-116 73.5,-116 73.5,-110 79.5,-104 85.5,-104 85.5,-104 128.5,-104 128.5,-104 134.5,-104 140.5,-110 140.5,-116 140.5,-116 140.5,-128 140.5,-128 140.5,-134 134.5,-140 128.5,-140"></path>
+<text text-anchor="middle" x="107" y="-118.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/status</text>
+</g>
+<!-- W -->
+<g id="d6-node4" class="node">
+<title>W</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M171.5,-468C171.5,-468 34.5,-468 34.5,-468 28.5,-468 22.5,-462 22.5,-456 22.5,-456 22.5,-444 22.5,-444 22.5,-438 28.5,-432 34.5,-432 34.5,-432 171.5,-432 171.5,-432 177.5,-432 183.5,-438 183.5,-444 183.5,-444 183.5,-456 183.5,-456 183.5,-462 177.5,-468 171.5,-468"></path>
+<text text-anchor="middle" x="103" y="-446.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/work_client · 별도 호출</text>
+</g>
+<!-- C -->
+<g id="d6-node5" class="node">
+<title>C</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M122,-36C122,-36 92,-36 92,-36 86,-36 80,-30 80,-24 80,-24 80,-12 80,-12 80,-6 86,0 92,0 92,0 122,0 122,0 128,0 134,-6 134,-12 134,-12 134,-24 134,-24 134,-30 128,-36 122,-36"></path>
+<text text-anchor="middle" x="107" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">CLI</text>
+</g>
+</g>
+</svg></div></figure>
+
+<p>Launch는 세 노드의 실행을 관리하고, 각 노드 내부의 Executor는 콜백
+실행을 관리합니다.</p>
+</section>
+<section id="②-테스트-진행-5" class="level4">
+<h4>② 테스트 진행</h4>
+<p><strong>Test 1 — Launch 실행 및 연결 확인</strong></p>
+<p>기존 노드를 모두 종료하고 launch 파일 등록·빌드가 완료되었는지
+확인합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 A
+ros2 launch carrier carrier.launch.py
+
+# 터미널 B
+ros2 node list
+ros2 topic info /turtle1/pose
+ros2 topic info /robot_status</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">Launch 노드 및 연결 상태</span></div><pre class="terminal-output"><code># ros2 node list
+/status
+/stop_at
+/turtlesim
+
+# ros2 topic info /turtle1/pose
+Type: turtlesim/msg/Pose
+Publisher count: 1
+Subscription count: 2
+
+# ros2 topic info /robot_status
+Type: my_interfaces/msg/RobotStatus
+Publisher count: 1
+Subscription count: 0
+</code></pre></div><p>정상 판단: /turtlesim, /stop_at, /status 세 노드 실행, pose 구독자
+2개.</p>
+<p><strong>Test 2 — Launch 환경의 정지 제어</strong></p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 B
+ros2 service call /turtle1/teleport_absolute turtlesim/srv/TeleportAbsolute "{x: 2.0, y: 5.544, theta: 0.0}"
+ros2 run carrier work_client
+
+# 정지 후
+ros2 topic echo /turtle1/pose --once --field x</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">Launch 제어 결과 및 종료</span></div><pre class="terminal-output"><code># work_client
+[INFO] [&lt;시각&gt;] [work_client]: ok=True working=True
+
+# Launch 터미널 중 정지 로그
+[stop_at-2] [INFO] [&lt;시각&gt;] [stop_at]: stop x=9.080
+
+# /turtle1/pose --field x (예시)
+9.079999923706055
+---
+
+# Launch 터미널 Ctrl+C 후
+# turtlesim / stop_at / status 프로세스 종료
+</code></pre></div><p>정상 판단: Launch 환경에서도 정지 제어와 상태 발행이 정상 동작하고
+Launch 종료 시 세 노드가 종료됩니다.</p>
+<hr>
+</section>
+</div></details></section>
+</div></details></section>
+<section id="03--입문-5차시--action-parameters" class="level2">
+<details class="chapter-toggle"><summary class="chapter-summary"><h2>03 | 입문 5차시 — Action, Parameters</h2>
+</summary><div class="chapter-body"><p><strong>패키지:</strong> carrier, my_interfaces</p>
+<section id="requirements-5" class="level3 requirement-section"><details class="topic-toggle"><summary class="topic-summary"><h3>5.0 | 요구사항 분석 및 기능 정의</h3></summary><div class="topic-body"><h4>① 문제 정의</h4><p>고정 위치(x=9.0)에서만 정지하는 기존 방식은 다양한 정류장으로 이동해야 하는 운반 작업에 적합하지 않습니다. 외부에서 목표를 지정하고 진행 상태 및 종료 결과를 확인하거나 취소할 수 있어야 합니다.</p><h4>② 요구사항 도출 과정</h4><div class="table-scroll"><table><thead><tr><th>문제·운영 조건</th><th>도출할 기능</th></tr></thead><tbody><tr><td>작업별 목표 위치가 달라짐</td><td>목표 데이터 전달</td></tr><tr><td>이동에 시간이 소요됨</td><td>진행 상황 및 최종 결과 보고</td></tr><tr><td>작업을 중간에 중단할 필요가 있음</td><td>취소 요청 및 정지</td></tr><tr><td>통로마다 속도와 오차 기준이 달라짐</td><td>운영 설정의 파라미터화</td></tr></tbody></table></div><h4>③ 기능 요구사항 및 검증 연계</h4><div class="table-scroll req-table"><table><thead><tr><th>요구사항 ID</th><th>기능</th><th>요구사항</th><th>정상 판단 기준</th><th>실습·테스트</th></tr></thead><tbody><tr><td><code>FR-5-01</code></td><td>작업 요청 구조</td><td>목표·진행 상황·결과를 구분하는 액션 인터페이스를 제공해야 합니다.</td><td>RotateAbsolute 동작 및 MoveTo.action 필드 확인</td><td><a href="#51--action-%ED%8C%A8%ED%82%A4%EC%A7%80" class="test-link">5.1 · Test 1, 2</a></td></tr><tr><td><code>FR-5-02</code></td><td>목표 위치 이동</td><td>외부 요청의 target_x까지 전진 또는 후진할 수 있어야 합니다.</td><td>x=2.0→7.0 및 7.0→2.0 근처 도착</td><td><a href="#52--action-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%8B%A4%EC%8A%B5" class="test-link">5.2 · Test 1, 3</a></td></tr><tr><td><code>FR-5-03</code></td><td>진행 보고</td><td>이동 중 목표까지 남은 거리를 제공해야 합니다.</td><td>Feedback.remaining 감소</td><td><a href="#52--action-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%8B%A4%EC%8A%B5" class="test-link">5.2 · Test 1, 3</a></td></tr><tr><td><code>FR-5-04</code></td><td>완료 결과</td><td>이동 종료 시 최종 위치와 목표 오차를 반환해야 합니다.</td><td>final_x, error 및 SUCCEEDED 확인</td><td><a href="#52--action-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%8B%A4%EC%8A%B5" class="test-link">5.2 · Test 1, 3</a></td></tr><tr><td><code>FR-5-05</code></td><td>작업 취소</td><td>서버가 취소 요청을 받아 이동을 중단할 수 있어야 합니다.</td><td>CLI 취소 요청 후 canceled 로그 및 실제 정지</td><td><a href="#52--action-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%8B%A4%EC%8A%B5" class="test-link">5.2 · Test 2</a></td></tr><tr><td><code>FR-5-06</code></td><td>설정값 조회</td><td>이동 속도와 도착 허용 오차를 조회할 수 있어야 합니다.</td><td>speed 기본 1.0, tolerance 기본 0.05 조회</td><td><a href="#53--parameters-%EC%83%9D%EC%84%B1" class="test-link">5.3 · Test 1</a></td></tr><tr><td><code>FR-5-07</code></td><td>설정 변경</td><td>코드를 수정하지 않고 속도와 허용 오차를 변경할 수 있어야 합니다.</td><td>새 Goal부터 변경 값이 반영되고 이동 시간·오차 비교 가능</td><td><a href="#53--parameters-%EC%83%9D%EC%84%B1" class="test-link">5.3 · Test 2</a></td></tr></tbody></table></div><h4>④ 구조 설계 방향</h4><p class="design-note">오래 걸리는 목표 이동에는 Action을 사용하고, 현재 위치와 속도 명령은 기존 Topic을 유지합니다. speed와 tolerance는 새 목표 수행 시 읽는 Parameter로 분리합니다.</p></div></details></section><section id="51--action-패키지" class="level3">
+<details class="topic-toggle"><summary class="topic-summary"><h3>5.1 | Action 패키지</h3>
+</summary><div class="topic-body"><section id="①-구조-파악-6" class="level4">
+<h4>① 구조 파악</h4>
+<figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 7" width="559" height="264" viewbox="0.00 0.00 419.17 198.04" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d7-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 183.64)">
+<title>G</title>
+<!-- C&#45;&gt;S -->
+<g id="d7-edge1" class="edge">
+<title>C:ne-&gt;S:nw</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M130.87,-139.24C153.59,-161.95 247.35,-163.55 280.05,-144.03"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="281.98,-145.86 286.37,-139.24 278.81,-141.68 281.98,-145.86"></polygon>
+<text text-anchor="middle" x="208.87" y="-160.84" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Goal  </text>
+</g>
+<!-- C&#45;&gt;S -->
+<g id="d7-edge3" class="edge">
+<title>C:sw-&gt;S:se</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M0.87,-103.24C-13.03,-89.33 331.57,-88.03 384.89,-99.33"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="383.59,-101.61 391.37,-103.24 386.31,-97.11 383.59,-101.61"></polygon>
+<text text-anchor="middle" x="208.87" y="-94.84" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Cancel 요청  </text>
+</g>
+<!-- S&#45;&gt;C -->
+<g id="d7-edge2" class="edge">
+<title>S:sw-&gt;C:se</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M287.37,-103.24C259.44,-75.31 290.53,-42.16 258.37,-19.24 222.54,6.3 195.06,6.49 159.37,-19.24 129.69,-40.63 155.05,-70.8 136.4,-97.29"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="134.21,-95.81 131.37,-103.24 138.22,-99.21 134.21,-95.81"></polygon>
+<text text-anchor="middle" x="208.87" y="-22.84" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Feedback · Result  </text>
+</g>
+<!-- C -->
+<g id="d7-node1" class="node">
+<title>C</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M119.37,-139.24C119.37,-139.24 12.37,-139.24 12.37,-139.24 6.37,-139.24 0.37,-133.24 0.37,-127.24 0.37,-127.24 0.37,-115.24 0.37,-115.24 0.37,-109.24 6.37,-103.24 12.37,-103.24 12.37,-103.24 119.37,-103.24 119.37,-103.24 125.37,-103.24 131.37,-109.24 131.37,-115.24 131.37,-115.24 131.37,-127.24 131.37,-127.24 131.37,-133.24 125.37,-139.24 119.37,-139.24"></path>
+<text text-anchor="middle" x="65.87" y="-118.14" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">Action Client · CLI</text>
+</g>
+<!-- S -->
+<g id="d7-node2" class="node">
+<title>S</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M378.37,-139.24C378.37,-139.24 298.37,-139.24 298.37,-139.24 292.37,-139.24 286.37,-133.24 286.37,-127.24 286.37,-127.24 286.37,-115.24 286.37,-115.24 286.37,-109.24 292.37,-103.24 298.37,-103.24 298.37,-103.24 378.37,-103.24 378.37,-103.24 384.37,-103.24 390.37,-109.24 390.37,-115.24 390.37,-115.24 390.37,-127.24 390.37,-127.24 390.37,-133.24 384.37,-139.24 378.37,-139.24"></path>
+<text text-anchor="middle" x="338.37" y="-118.14" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">Action Server</text>
+</g>
+</g>
+</svg></div></figure>
+
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>인터페이스</th>
+<th>Goal</th>
+<th>Result</th>
+<th>Feedback</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>turtlesim/action/RotateAbsolute</td>
+<td>theta</td>
+<td>delta</td>
+<td>remaining</td>
+</tr>
+<tr class="even">
+<td>my_interfaces/action/MoveTo</td>
+<td>target_x</td>
+<td>final_x, error</td>
+<td>remaining</td>
+</tr>
+</tbody>
+</table>
+</div><p>Goal은 목표 전달, Feedback은 수행 중 진행 보고, Result는 완료 결과,
+Cancel은 작업 취소 요청입니다.</p>
+</section>
+<section id="②-테스트-진행-6" class="level4">
+<h4>② 테스트 진행</h4>
+<p><strong>Test 1 — turtlesim 기본 Action</strong></p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 A
+ros2 run turtlesim turtlesim_node
+
+# 터미널 B
+ros2 action list -t
+ros2 action info /turtle1/rotate_absolute
+ros2 interface show turtlesim/action/RotateAbsolute
+
+ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute "{theta: 1.57}" --feedback</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">기본 액션 구조 · 회전 실행 결과</span></div><pre class="terminal-output"><code># ros2 action list -t
+/turtle1/rotate_absolute [turtlesim/action/RotateAbsolute]
+
+# ros2 action info /turtle1/rotate_absolute
+Action: /turtle1/rotate_absolute
+Action clients: 0
+Action servers: 1
+    /turtlesim
+
+# 관련 인터페이스 필드
+float32 theta
+---
+float32 delta
+---
+float32 remaining
+
+# ros2 action send_goal ... --feedback
+Goal accepted with ID: &lt;goal_id&gt;
+
+Feedback:
+    remaining: 1.5700000524520874
+...
+Result:
+    delta: -1.5520000457763672
+Goal finished with status: SUCCEEDED
+</code></pre></div><p>정상 판단: 목표 수락, 진행 보고, 결과 및 SUCCEEDED.</p>
+<p><strong>Test 2 — 사용자 정의 MoveTo.action 생성</strong></p>
+<p>MoveTo.action 작성 및 빌드 설정(CMakeLists.txt, package.xml)에 반영
+후 실행합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code>cd ~/ros2_ws
+colcon build --packages-select my_interfaces
+source install/setup.bash
+ros2 interface show my_interfaces/action/MoveTo</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">MoveTo 사용자 정의 인터페이스</span></div><pre class="terminal-output"><code># colcon build --packages-select my_interfaces (성공 시)
+Starting &gt;&gt;&gt; my_interfaces
+Finished &lt;&lt;&lt; my_interfaces [&lt;소요 시간&gt;]
+
+Summary: 1 package finished [&lt;소요 시간&gt;]
+
+# ros2 interface show my_interfaces/action/MoveTo
+float32 target_x
+---
+float32 final_x
+float32 error
+---
+float32 remaining
+</code></pre></div><p>정상 판단: Goal, Result, Feedback 필드가 조회됩니다.</p>
+</section>
+</div></details></section>
+<section id="52--action-패키지-실습" class="level3">
+<details class="topic-toggle"><summary class="topic-summary"><h3>5.2 | Action 패키지 실습</h3>
+</summary><div class="topic-body"><section id="①-구조-파악-7" class="level4">
+<h4>① 구조 파악</h4>
+<figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 8" width="403" height="380" viewbox="0.00 0.00 301.98 284.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d8-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 270.4)">
+<title>G</title>
+<!-- C&#45;&gt;S -->
+<g id="d8-edge1" class="edge">
+<title>C:sw-&gt;S:nw</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M19.18,-220C-4.09,-196.72 -5.82,-169.53 14,-145.67"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="16.06,-147.31 19.18,-140 12.19,-143.76 16.06,-147.31"></polygon>
+<text text-anchor="middle" x="67.68" y="-183.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Action:</text>
+<text text-anchor="middle" x="67.68" y="-171.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /move_to · Goal / Cancel  </text>
+</g>
+<!-- S&#45;&gt;C -->
+<g id="d8-edge2" class="edge">
+<title>S:ne-&gt;C:se</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M125.18,-140C151.58,-166.4 189.74,-188.31 172.16,-214.08"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="170,-212.57 167.18,-220 174.02,-215.95 170,-212.57"></polygon>
+<text text-anchor="middle" x="223.68" y="-177.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Feedback · Result  </text>
+</g>
+<!-- S&#45;&gt;T -->
+<g id="d8-edge3" class="edge">
+<title>S:sw-&gt;T:nw</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M19.18,-104C-0.35,-84.47 -2.03,-61.68 14.15,-41.59"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="16.11,-43.33 19.18,-36 12.21,-39.82 16.11,-43.33"></polygon>
+<text text-anchor="middle" x="68.18" y="-67.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /turtle1/cmd_vel · Twist  </text>
+</g>
+<!-- T&#45;&gt;S -->
+<g id="d8-edge4" class="edge">
+<title>T:ne-&gt;S:se</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M103.18,-36C118.27,-51.09 132.44,-45.02 142.18,-64 149.76,-78.77 141.85,-87.61 130.8,-98.47"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="128.69,-96.87 125.18,-104 132.37,-100.61 128.69,-96.87"></polygon>
+<text text-anchor="middle" x="198.18" y="-67.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /turtle1/pose · Pose  </text>
+</g>
+<!-- C -->
+<g id="d8-node1" class="node">
+<title>C</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M155.68,-256C155.68,-256 30.68,-256 30.68,-256 24.68,-256 18.68,-250 18.68,-244 18.68,-244 18.68,-232 18.68,-232 18.68,-226 24.68,-220 30.68,-220 30.68,-220 155.68,-220 155.68,-220 161.68,-220 167.68,-226 167.68,-232 167.68,-232 167.68,-244 167.68,-244 167.68,-250 161.68,-256 155.68,-256"></path>
+<text text-anchor="middle" x="93.18" y="-234.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/move_client 또는 CLI</text>
+</g>
+<!-- S -->
+<g id="d8-node2" class="node">
+<title>S</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M113.18,-140C113.18,-140 31.18,-140 31.18,-140 25.18,-140 19.18,-134 19.18,-128 19.18,-128 19.18,-116 19.18,-116 19.18,-110 25.18,-104 31.18,-104 31.18,-104 113.18,-104 113.18,-104 119.18,-104 125.18,-110 125.18,-116 125.18,-116 125.18,-128 125.18,-128 125.18,-134 119.18,-140 113.18,-140"></path>
+<text text-anchor="middle" x="72.18" y="-118.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/move_server</text>
+</g>
+<!-- T -->
+<g id="d8-node3" class="node">
+<title>T</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M91.18,-36C91.18,-36 31.18,-36 31.18,-36 25.18,-36 19.18,-30 19.18,-24 19.18,-24 19.18,-12 19.18,-12 19.18,-6 25.18,0 31.18,0 31.18,0 91.18,0 91.18,0 97.18,0 103.18,-6 103.18,-12 103.18,-12 103.18,-24 103.18,-24 103.18,-30 97.18,-36 91.18,-36"></path>
+<text text-anchor="middle" x="61.18" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/turtlesim</text>
+</g>
+</g>
+</svg></div></figure>
+
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>노드</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>move_client</td>
+<td>목표 x 전달, 진행·결과 수신</td>
+</tr>
+<tr class="even">
+<td>move_server</td>
+<td>목표 위치 판단, 속도 명령, 피드백·결과 제공</td>
+</tr>
+<tr class="odd">
+<td>turtlesim</td>
+<td>이동 및 위치 제공</td>
+</tr>
+</tbody>
+</table>
+</div><div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>인터페이스</th>
+<th>타입</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>/move_to</td>
+<td>my_interfaces/action/MoveTo</td>
+</tr>
+<tr class="even">
+<td>/turtle1/cmd_vel</td>
+<td>geometry_msgs/msg/Twist</td>
+</tr>
+<tr class="odd">
+<td>/turtle1/pose</td>
+<td>turtlesim/msg/Pose</td>
+</tr>
+</tbody>
+</table>
+</div><p>위치 구독 콜백을 별도 그룹에 두고 MultiThreadedExecutor로 액션 실행
+중에도 위치를 갱신합니다.</p>
+</section>
+<section id="②-테스트-진행-7" class="level4">
+<h4>② 테스트 진행</h4>
+<p><strong>Test 1 — move_server: 목표 이동 및 피드백</strong></p>
+<p>turtlesim 실행 상태를 유지하고 이전 제어 노드는 종료합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 B
+ros2 run carrier move_server
+
+# 터미널 C
+ros2 action info /move_to
+ros2 service call /turtle1/teleport_absolute turtlesim/srv/TeleportAbsolute "{x: 2.0, y: 5.544, theta: 0.0}"
+ros2 action send_goal /move_to my_interfaces/action/MoveTo "{target_x: 7.0}" --feedback</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">Goal 수락 · Feedback · Result</span></div><pre class="terminal-output"><code># ros2 action info /move_to
+Action: /move_to
+Action clients: 0
+Action servers: 1
+    /move_server
+
+# 목표 7.0, 출발 x=2.0인 경우 (예시)
+Goal accepted with ID: &lt;goal_id&gt;
+
+Feedback:
+    remaining: 5.0
+Feedback:
+    remaining: 4.8
+...
+Result:
+    final_x: 6.960
+    error: 0.040
+Goal finished with status: SUCCEEDED
+</code></pre></div><p>정상 판단: Goal accepted, remaining 감소, final_x가 7.0 근처, error
+허용 오차 이내, SUCCEEDED.</p>
+<p><strong>Test 2 — Action 취소</strong></p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 C: 충분한 이동 거리를 확보한 뒤
+ros2 service call /turtle1/teleport_absolute turtlesim/srv/TeleportAbsolute "{x: 2.0, y: 5.544, theta: 0.0}"
+ros2 action send_goal /move_to my_interfaces/action/MoveTo "{target_x: 9.0}" --feedback</code></pre>
+</div><p>이동 중 Ctrl+C를 눌러 취소를 요청합니다. 서버의 canceled 로그, 실제
+정지 위치를 확인합니다. 강의 코드의 move_client 최종판은 별도 취소 요청
+로직을 제공하지 않아 CLI로 검증합니다.</p>
+<div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">취소 요청 및 정지 확인</span></div><pre class="terminal-output"><code># 이동 중 (출력 발췌)
+Feedback:
+    remaining: 5.4
+^C
+
+# move_server 터미널 (취소 처리)
+[INFO] [&lt;시각&gt;] [move_server]: canceled x=3.600
+
+# 취소 후 정지 위치 예시
+# 목표 x=9.0 도달 전에 x=3.6 부근에서 정지
+</code></pre></div><p><strong>Test 3 — move_client: 사용자 정의 클라이언트</strong></p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 C
+ros2 run carrier move_client 7.0
+ros2 run carrier move_client 2.0</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">사용자 정의 Action Client 로그</span></div><pre class="terminal-output"><code># ros2 run carrier move_client 7.0
+[INFO] [&lt;시각&gt;] [move_client]: 목표 7.0
+[INFO] [&lt;시각&gt;] [move_client]: 수락
+[INFO] [&lt;시각&gt;] [move_client]: 남은 거리 3.00
+...
+[INFO] [&lt;시각&gt;] [move_client]: 도착 6.960 오차 0.040
+
+# ros2 run carrier move_client 2.0
+[INFO] [&lt;시각&gt;] [move_client]: 목표 2.0
+[INFO] [&lt;시각&gt;] [move_client]: 수락
+[INFO] [&lt;시각&gt;] [move_client]: 남은 거리 4.96
+...
+[INFO] [&lt;시각&gt;] [move_client]: 도착 2.024 오차 0.024
+</code></pre></div><p>정상 판단: 목표 수락, 남은 거리, 최종 위치 및 오차 수신. 앞 목표 종료
+후 다음 목표를 전달합니다.</p>
+</section>
+</div></details></section>
+<section id="53--parameters-생성" class="level3">
+<details class="topic-toggle"><summary class="topic-summary"><h3>5.3 | Parameters 생성</h3>
+</summary><div class="topic-body"><section id="①-구조-파악-8" class="level4">
+<h4>① 구조 파악</h4>
+<figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 9" width="487" height="375" viewbox="0.00 0.00 364.80 280.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d9-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 266.4)">
+<title>G</title>
+<!-- P&#45;&gt;S -->
+<g id="d9-edge1" class="edge">
+<title>P-&gt;S</title>
+<path fill="none" stroke="#aa8430" stroke-width="1.35" stroke-dasharray="5,2" d="M114.3,-207.8C130.08,-190 152.61,-164.6 168.89,-146.24"></path>
+<polygon fill="#aa8430" stroke="#aa8430" stroke-width="1.35" points="171.14,-147.66 174.15,-140.31 167.21,-144.18 171.14,-147.66"></polygon>
+</g>
+<!-- S&#45;&gt;T -->
+<g id="d9-edge3" class="edge">
+<title>S:sw-&gt;T:nw</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M136.5,-104C116.97,-84.47 115.29,-61.68 131.46,-41.59"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="133.43,-43.33 136.5,-36 129.53,-39.82 133.43,-43.33"></polygon>
+<text text-anchor="middle" x="167.5" y="-67.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /turtle1/cmd_vel  </text>
+</g>
+<!-- C&#45;&gt;S -->
+<g id="d9-edge2" class="edge">
+<title>C-&gt;S</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M264,-206.13C248.1,-188.39 226.16,-163.9 210.2,-146.1"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="262.28,-208.14 269.24,-211.97 266.19,-204.63 262.28,-208.14"></polygon>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="212,-144.17 205.04,-140.34 208.09,-147.68 212,-144.17"></polygon>
+<text text-anchor="middle" x="267.5" y="-171.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /move_to  </text>
+</g>
+<!-- T&#45;&gt;S -->
+<g id="d9-edge4" class="edge">
+<title>T:ne-&gt;S:se</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M220.5,-36C241.03,-56.53 261.18,-77.58 247.33,-98.2"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="245.28,-96.56 242.5,-104 249.32,-99.92 245.28,-96.56"></polygon>
+<text text-anchor="middle" x="287.5" y="-67.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /turtle1/pose  </text>
+</g>
+<!-- P -->
+<g id="d9-node1" class="node">
+<title>P</title>
+<path fill="#fff4d8" stroke="#c1a45a" stroke-width="1.25" d="M179,-252C179,-252 12,-252 12,-252 6,-252 0,-246 0,-240 0,-240 0,-220 0,-220 0,-214 6,-208 12,-208 12,-208 179,-208 179,-208 185,-208 191,-214 191,-220 191,-220 191,-240 191,-240 191,-246 185,-252 179,-252"></path>
+<text text-anchor="middle" x="95.5" y="-233.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">speed · 기본 1.0 / tolerance ·</text>
+<text text-anchor="middle" x="95.5" y="-220.4" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">기본 0.05</text>
+</g>
+<!-- S -->
+<g id="d9-node2" class="node">
+<title>S</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M230.5,-140C230.5,-140 148.5,-140 148.5,-140 142.5,-140 136.5,-134 136.5,-128 136.5,-128 136.5,-116 136.5,-116 136.5,-110 142.5,-104 148.5,-104 148.5,-104 230.5,-104 230.5,-104 236.5,-104 242.5,-110 242.5,-116 242.5,-116 242.5,-128 242.5,-128 242.5,-134 236.5,-140 230.5,-140"></path>
+<text text-anchor="middle" x="189.5" y="-118.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/move_server</text>
+</g>
+<!-- C -->
+<g id="d9-node3" class="node">
+<title>C</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M324,-248C324,-248 245,-248 245,-248 239,-248 233,-242 233,-236 233,-236 233,-224 233,-224 233,-218 239,-212 245,-212 245,-212 324,-212 324,-212 330,-212 336,-218 336,-224 336,-224 336,-236 336,-236 336,-242 330,-248 324,-248"></path>
+<text text-anchor="middle" x="284.5" y="-226.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/move_client</text>
+</g>
+<!-- T -->
+<g id="d9-node4" class="node">
+<title>T</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M208.5,-36C208.5,-36 148.5,-36 148.5,-36 142.5,-36 136.5,-30 136.5,-24 136.5,-24 136.5,-12 136.5,-12 136.5,-6 142.5,0 148.5,0 148.5,0 208.5,0 208.5,0 214.5,0 220.5,-6 220.5,-12 220.5,-12 220.5,-24 220.5,-24 220.5,-30 214.5,-36 208.5,-36"></path>
+<text text-anchor="middle" x="178.5" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/turtlesim</text>
+</g>
+</g>
+</svg></div></figure>
+
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>역할</th>
+<th>읽는 시점</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>speed</td>
+<td>이동 속도</td>
+<td>새 액션 시작</td>
+</tr>
+<tr class="even">
+<td>tolerance</td>
+<td>도착 허용 오차</td>
+<td>새 액션 시작</td>
+</tr>
+</tbody>
+</table>
+</div></section>
+<section id="②-테스트-진행-8" class="level4">
+<h4>② 테스트 진행</h4>
+<p><strong>Test 1 — 파라미터 확인</strong></p>
+<p>파라미터 선언을 포함한 최신 코드로 move_server를 다시
+빌드·실행합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code>ros2 param list /move_server
+ros2 param get /move_server speed
+ros2 param get /move_server tolerance</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">기본 파라미터 조회</span></div><pre class="terminal-output"><code># ros2 param list /move_server (주요 항목)
+  speed
+  tolerance
+  ...
+
+# ros2 param get /move_server speed
+Double value is: 1.0
+
+# ros2 param get /move_server tolerance
+Double value is: 0.05
+</code></pre></div><p><strong>Test 2 — 변경 전후 비교</strong></p>
+<p>동일 출발점에서 기본값으로 이동한 뒤 다시 초기화하여 변경값으로
+비교합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code>ros2 service call /turtle1/teleport_absolute turtlesim/srv/TeleportAbsolute "{x: 2.0, y: 5.544, theta: 0.0}"
+ros2 run carrier move_client 7.0
+
+ros2 param set /move_server speed 2.0
+ros2 param set /move_server tolerance 0.2
+
+ros2 service call /turtle1/teleport_absolute turtlesim/srv/TeleportAbsolute "{x: 2.0, y: 5.544, theta: 0.0}"
+ros2 run carrier move_client 7.0</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">동일 출발점에서 변경 전후 비교</span></div><pre class="terminal-output"><code># speed=1.0, tolerance=0.05
+[INFO] [&lt;시각&gt;] [move_client]: 목표 7.0
+[INFO] [&lt;시각&gt;] [move_client]: 수락
+...
+[INFO] [&lt;시각&gt;] [move_client]: 도착 6.960 오차 0.040
+
+# speed / tolerance 변경 시 각각
+Set parameter successful
+Set parameter successful
+
+# speed=2.0, tolerance=0.2 (예시)
+[INFO] [&lt;시각&gt;] [move_client]: 목표 7.0
+[INFO] [&lt;시각&gt;] [move_client]: 수락
+...
+[INFO] [&lt;시각&gt;] [move_client]: 도착 6.820 오차 0.180
+
+# 로그 시각 차이를 이용해 소요 시간을 비교
+</code></pre></div><p>정상 판단: 속도와 허용 오차가 변경되며 이동 시간과 최종 위치 오차에
+영향을 줍니다. 개별 파라미터 영향은 한 번에 하나씩 변경하여 추가
+비교합니다.</p>
+<hr>
+</section>
+</div></details></section>
+</div></details></section>
+<section id="04--입문-6차시--인터페이스-프로그래밍응용-1" class="level2">
+<details class="chapter-toggle"><summary class="chapter-summary"><h2>04 | 입문 6차시 — 인터페이스 프로그래밍(응용 1)</h2>
+</summary><div class="chapter-body"><p><strong>패키지:</strong> ex_calculator, my_interfaces</p>
+<section id="requirements-6" class="level3 requirement-section"><details class="topic-toggle"><summary class="topic-summary"><h3>6.0 | 요구사항 분석 및 기능 정의</h3></summary><div class="topic-body"><h4>① 문제 정의</h4><p>두 운반 로봇의 데이터를 단일 집계 시스템에서 관리해야 합니다. 지속적으로 들어오는 보고를 누적하면서 요청 시 집계값을 반환하고, 추가 목표 운반량에 도달할 때까지 진행을 감시해야 합니다.</p><h4>② 요구사항 도출 과정</h4><div class="table-scroll"><table><thead><tr><th>문제·운영 조건</th><th>도출할 기능</th></tr></thead><tbody><tr><td>두 로봇의 보고가 지속적으로 발생함</td><td>주기 수신 및 누적</td></tr><tr><td>요청할 때 합·차·비율 등을 알아야 함</td><td>집계 결과 응답</td></tr><tr><td>목표까지 추가 운반량을 알고 싶음</td><td>목표 감시 및 완료 보고</td></tr><tr><td>현장 설정과 집계 요구가 변함</td><td>설정값 외부화 및 AVG 추가</td></tr></tbody></table></div><h4>③ 기능 요구사항 및 검증 연계</h4><div class="table-scroll req-table"><table><thead><tr><th>요구사항 ID</th><th>기능</th><th>요구사항</th><th>정상 판단 기준</th><th>실습·테스트</th></tr></thead><tbody><tr><td><code>FR-6-01</code></td><td>운반량 보고</td><td>두 로봇의 운반량과 시각 정보를 주기적으로 전달해야 합니다.</td><td>CarryReport 데이터 약 1 Hz 발행</td><td><a href="#61--%EC%9A%B4%EB%B0%98%EB%9F%89-%EC%A7%91%EA%B3%84-ex_calculator" class="test-link">6.1 · Test 1</a></td></tr><tr><td><code>FR-6-02</code></td><td>누적 집계</td><td>각 로봇의 보고값을 독립적으로 누적해야 합니다.</td><td>tally에서 total_1, total_2 증가</td><td><a href="#61--%EC%9A%B4%EB%B0%98%EB%9F%89-%EC%A7%91%EA%B3%84-ex_calculator" class="test-link">6.1 · Test 1</a></td></tr><tr><td><code>FR-6-03</code></td><td>집계 요청</td><td>현재 누적값의 합, 차, 비율을 요청 시 반환해야 합니다.</td><td>manager sum/diff/ratio 결과 반환</td><td><a href="#61--%EC%9A%B4%EB%B0%98%EB%9F%89-%EC%A7%91%EA%B3%84-ex_calculator" class="test-link">6.1 · Test 2</a></td></tr><tr><td><code>FR-6-04</code></td><td>목표 감시</td><td>목표 시작 이후 추가된 운반량을 감시하고 진행 및 완료 결과를 제공해야 합니다.</td><td>watcher 200 실행 중 feedback, 완료 total·seconds 수신</td><td><a href="#61--%EC%9A%B4%EB%B0%98%EB%9F%89-%EC%A7%91%EA%B3%84-ex_calculator" class="test-link">6.1 · Test 3</a></td></tr><tr><td><code>FR-6-05</code></td><td>동시 처리</td><td>목표 감시 중에도 보고 수신과 집계 요청 처리를 계속해야 합니다.</td><td>액션 수행 도중 manager 응답 및 누적 유지</td><td><a href="#61--%EC%9A%B4%EB%B0%98%EB%9F%89-%EC%A7%91%EA%B3%84-ex_calculator" class="test-link">6.1 · Test 4</a></td></tr><tr><td><code>FR-6-06</code></td><td>통합 실행 및 설정</td><td>지속 실행 노드를 동시에 시작하고 보고 범위를 외부 설정으로 관리해야 합니다.</td><td>Launch로 reporter/tally 실행, YAML 파라미터 조회</td><td><a href="#62--%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D-%EC%8B%A4%EC%8A%B5" class="test-link">6.2 · Test 1</a></td></tr><tr><td><code>FR-6-07</code></td><td>설정 변경 적용</td><td>실행 중 수정된 보고 범위를 다음 주기부터 적용해야 합니다.</td><td>count_min=5, count_max=8 적용 후 값 범위 확인</td><td><a href="#62--%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D-%EC%8B%A4%EC%8A%B5" class="test-link">6.2 · Test 2</a></td></tr><tr><td><code>FR-6-08</code></td><td>평균 기능 및 정량 검증</td><td>두 로봇의 누적 평균을 추가하고 고정 데이터로 계산 정확성을 확인할 수 있어야 합니다.</td><td>2, 3을 5회 입력 → SUM 25, DIFF −5, RATIO 약 0.667, AVG 12.5</td><td><a href="#62--%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D-%EC%8B%A4%EC%8A%B5" class="test-link">6.2 · Test 3</a></td></tr></tbody></table></div><h4>④ 구조 설계 방향</h4><p class="design-note">reporter는 Topic 발행, manager는 Service 호출, watcher는 Action 호출에 집중하고 tally는 세 인터페이스와 공통 누적 상태를 관리합니다. Launch·YAML과 Parameter로 실행 및 설정을 분리합니다.</p></div></details></section><section id="61--운반량-집계-ex_calculator" class="level3">
+<details class="topic-toggle"><summary class="topic-summary"><h3>6.1 | 운반량 집계 (ex_calculator)</h3>
+</summary><div class="topic-body"><section id="①-구조-파악-9" class="level4">
+<h4>① 구조 파악</h4>
+<figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 10" width="747" height="241" viewbox="0.00 0.00 560.30 180.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d10-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 166.4)">
+<title>G</title>
+<!-- R&#45;&gt;T -->
+<g id="d10-edge1" class="edge">
+<title>R-&gt;T</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M100.89,-115.94C122.13,-101.58 153.66,-80.78 182,-64 196.07,-55.67 211.8,-47.07 225.8,-39.64"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="227.11,-41.92 232.52,-36.1 224.67,-37.27 227.11,-41.92"></polygon>
+<text text-anchor="middle" x="219" y="-79.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Topic:</text>
+<text text-anchor="middle" x="219" y="-67.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /carry_report  </text>
+</g>
+<!-- M&#45;&gt;T -->
+<g id="d10-edge2" class="edge">
+<title>M-&gt;T</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M266,-108.11C266,-89.04 266,-62.84 266,-43.79"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="263.38,-108.19 266,-115.69 268.63,-108.19 263.38,-108.19"></polygon>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="268.63,-43.6 266,-36.1 263.38,-43.6 268.63,-43.6"></polygon>
+<text text-anchor="middle" x="301" y="-79.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Service:</text>
+<text text-anchor="middle" x="301" y="-67.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /tally_mode  </text>
+</g>
+<!-- W&#45;&gt;T -->
+<g id="d10-edge3" class="edge">
+<title>W-&gt;T</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M423.06,-111.76C401.33,-97.9 372.17,-79.55 346,-64 332.47,-55.96 317.47,-47.42 304.15,-39.97"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="421.81,-114.08 429.55,-115.91 424.64,-109.66 421.81,-114.08"></polygon>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="305.18,-37.54 297.35,-36.18 302.62,-42.13 305.18,-37.54"></polygon>
+<text text-anchor="middle" x="413" y="-79.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Action:</text>
+<text text-anchor="middle" x="413" y="-67.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /tally_goal  </text>
+</g>
+<!-- R -->
+<g id="d10-node1" class="node">
+<title>R</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M140,-152C140,-152 12,-152 12,-152 6,-152 0,-146 0,-140 0,-140 0,-128 0,-128 0,-122 6,-116 12,-116 12,-116 140,-116 140,-116 146,-116 152,-122 152,-128 152,-128 152,-140 152,-140 152,-146 146,-152 140,-152"></path>
+<text text-anchor="middle" x="76" y="-130.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/reporter · 운반량 보고</text>
+</g>
+<!-- T -->
+<g id="d10-node2" class="node">
+<title>T</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M320.5,-36C320.5,-36 211.5,-36 211.5,-36 205.5,-36 199.5,-30 199.5,-24 199.5,-24 199.5,-12 199.5,-12 199.5,-6 205.5,0 211.5,0 211.5,0 320.5,0 320.5,0 326.5,0 332.5,-6 332.5,-12 332.5,-12 332.5,-24 332.5,-24 332.5,-30 326.5,-36 320.5,-36"></path>
+<text text-anchor="middle" x="266" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/tally · 누적 및 집계</text>
+</g>
+<!-- M -->
+<g id="d10-node3" class="node">
+<title>M</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M326,-152C326,-152 206,-152 206,-152 200,-152 194,-146 194,-140 194,-140 194,-128 194,-128 194,-122 200,-116 206,-116 206,-116 326,-116 326,-116 332,-116 338,-122 338,-128 338,-128 338,-140 338,-140 338,-146 332,-152 326,-152"></path>
+<text text-anchor="middle" x="266" y="-130.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/manager · 집계 요청</text>
+</g>
+<!-- W -->
+<g id="d10-node4" class="node">
+<title>W</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M519.5,-152C519.5,-152 392.5,-152 392.5,-152 386.5,-152 380.5,-146 380.5,-140 380.5,-140 380.5,-128 380.5,-128 380.5,-122 386.5,-116 392.5,-116 392.5,-116 519.5,-116 519.5,-116 525.5,-116 531.5,-122 531.5,-128 531.5,-128 531.5,-140 531.5,-140 531.5,-146 525.5,-152 519.5,-152"></path>
+<text text-anchor="middle" x="456" y="-130.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/watcher · 목표량 감시</text>
+</g>
+</g>
+</svg></div></figure>
+
+<figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 11" width="1064" height="191" viewbox="0.00 0.00 797.80 142.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d11-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 128.4)">
+<title>G</title>
+<!-- A&#45;&gt;B -->
+<g id="d11-edge1" class="edge">
+<title>A-&gt;B</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M86.33,-57C100.72,-57 117.43,-57 134.23,-57"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="134.45,-59.63 141.95,-57 134.45,-54.38 134.45,-59.63"></polygon>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="d11-edge2" class="edge">
+<title>B-&gt;C</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M317.16,-71.86C336.11,-75.11 356.13,-78.54 374.95,-81.76"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="374.53,-84.35 382.37,-83.03 375.42,-79.18 374.53,-84.35"></polygon>
+</g>
+<!-- B&#45;&gt;D -->
+<g id="d11-edge3" class="edge">
+<title>B-&gt;D</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M317.16,-42.14C332.8,-39.46 349.18,-36.66 365,-33.94"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="365.76,-36.48 372.71,-32.62 364.88,-31.3 365.76,-36.48"></polygon>
+</g>
+<!-- C&#45;&gt;E -->
+<g id="d11-edge4" class="edge">
+<title>C-&gt;E</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M535.52,-96C560.85,-96 588.96,-96 613.86,-96"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="613.97,-98.63 621.47,-96 613.97,-93.38 613.97,-98.63"></polygon>
+</g>
+<!-- D&#45;&gt;F -->
+<g id="d11-edge5" class="edge">
+<title>D-&gt;F</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M545,-18C560.75,-18 577.24,-18 593.15,-18"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="593.41,-20.63 600.91,-18 593.41,-15.38 593.41,-20.63"></polygon>
+</g>
+<!-- A -->
+<g id="d11-node1" class="node">
+<title>A</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M74,-75C74,-75 12,-75 12,-75 6,-75 0,-69 0,-63 0,-63 0,-51 0,-51 0,-45 6,-39 12,-39 12,-39 74,-39 74,-39 80,-39 86,-45 86,-51 86,-51 86,-63 86,-63 86,-69 80,-75 74,-75"></path>
+<text text-anchor="middle" x="43" y="-53.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">on_report</text>
+</g>
+<!-- B -->
+<g id="d11-node2" class="node">
+<title>B</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M305,-75C305,-75 154,-75 154,-75 148,-75 142,-69 142,-63 142,-63 142,-51 142,-51 142,-45 148,-39 154,-39 154,-39 305,-39 305,-39 311,-39 317,-45 317,-51 317,-51 317,-63 317,-63 317,-69 311,-75 305,-75"></path>
+<text text-anchor="middle" x="229.5" y="-53.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">total_1, total_2 · 공통 상태</text>
+</g>
+<!-- C -->
+<g id="d11-node3" class="node">
+<title>C</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M523.5,-114C523.5,-114 394.5,-114 394.5,-114 388.5,-114 382.5,-108 382.5,-102 382.5,-102 382.5,-90 382.5,-90 382.5,-84 388.5,-78 394.5,-78 394.5,-78 523.5,-78 523.5,-78 529.5,-78 535.5,-84 535.5,-90 535.5,-90 535.5,-102 535.5,-102 535.5,-108 529.5,-114 523.5,-114"></path>
+<text text-anchor="middle" x="459" y="-92.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">on_mode · 합, 차, 비율</text>
+</g>
+<!-- D -->
+<g id="d11-node4" class="node">
+<title>D</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M533,-36C533,-36 385,-36 385,-36 379,-36 373,-30 373,-24 373,-24 373,-12 373,-12 373,-6 379,0 385,0 385,0 533,0 533,0 539,0 545,-6 545,-12 545,-12 545,-24 545,-24 545,-30 539,-36 533,-36"></path>
+<text text-anchor="middle" x="459" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">on_goal · 추가 운반량 감시</text>
+</g>
+<!-- E -->
+<g id="d11-node5" class="node">
+<title>E</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M736.5,-114C736.5,-114 633.5,-114 633.5,-114 627.5,-114 621.5,-108 621.5,-102 621.5,-102 621.5,-90 621.5,-90 621.5,-84 627.5,-78 633.5,-78 633.5,-78 736.5,-78 736.5,-78 742.5,-78 748.5,-84 748.5,-90 748.5,-90 748.5,-102 748.5,-102 748.5,-108 742.5,-114 736.5,-114"></path>
+<text text-anchor="middle" x="685" y="-92.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">Service Response</text>
+</g>
+<!-- F -->
+<g id="d11-node6" class="node">
+<title>F</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M757,-36C757,-36 613,-36 613,-36 607,-36 601,-30 601,-24 601,-24 601,-12 601,-12 601,-6 607,0 613,0 613,0 757,0 757,0 763,0 769,-6 769,-12 769,-12 769,-24 769,-24 769,-30 763,-36 757,-36"></path>
+<text text-anchor="middle" x="685" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">Action Feedback / Result</text>
+</g>
+</g>
+</svg></div></figure>
+
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>구분</th>
+<th>인터페이스 이름</th>
+<th>타입</th>
+<th>주요 데이터</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Topic</td>
+<td>/carry_report</td>
+<td>CarryReport.msg</td>
+<td>stamp, count_1, count_2</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td>/tally_mode</td>
+<td>TallyMode.srv</td>
+<td>mode, result</td>
+</tr>
+<tr class="odd">
+<td>Action</td>
+<td>/tally_goal</td>
+<td>TallyGoal.action</td>
+<td>goal_total, total, seconds</td>
+</tr>
+</tbody>
+</table>
+</div><p>tally 하나가 구독, 서비스 서버, 액션 서버를 모두 맡습니다. 액션은
+목표 시작 이후 증가한 운반량을 감시합니다.</p>
+</section>
+<section id="②-테스트-진행-9" class="level4">
+<h4>② 테스트 진행</h4>
+<p><strong>Test 1 — reporter / tally: 토픽</strong></p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 A
+ros2 run ex_calculator reporter
+
+# 터미널 B
+ros2 run ex_calculator tally
+
+# 터미널 C
+ros2 topic info /carry_report
+ros2 topic echo /carry_report
+
+# echo 종료 후 주기 확인
+ros2 topic hz /carry_report</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">주기 운반량 발행 및 누적</span></div><pre class="terminal-output"><code># ros2 topic info /carry_report
+Type: my_interfaces/msg/CarryReport
+Publisher count: 1
+Subscription count: 1
+
+# ros2 topic echo /carry_report
+stamp:
+  sec: &lt;시각&gt;
+  nanosec: &lt;나노초&gt;
+count_1: 5.0
+count_2: 9.0
+---
+
+# reporter / tally 로그 (같은 보고가 누적됨)
+[INFO] [&lt;시각&gt;] [reporter]: 보고: 1호 5.0 2호 9.0
+[INFO] [&lt;시각&gt;] [tally]: 누적: 1호 5.0 2호 9.0
+[INFO] [&lt;시각&gt;] [reporter]: 보고: 1호 2.0 2호 3.0
+[INFO] [&lt;시각&gt;] [tally]: 누적: 1호 7.0 2호 12.0
+
+# ros2 topic hz /carry_report
+average rate: 1.000
+</code></pre></div><p>정상 판단: reporter가 약 1 Hz로 운반량을 발행하고 tally가 두 개의
+누적값을 증가시킵니다.</p>
+<p><strong>Test 2 — manager / tally: 서비스</strong></p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 C
+ros2 service type /tally_mode
+ros2 interface show my_interfaces/srv/TallyMode
+
+ros2 run ex_calculator manager sum
+ros2 run ex_calculator manager diff
+ros2 run ex_calculator manager ratio</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">집계 인터페이스와 서비스 결과</span></div><pre class="terminal-output"><code># ros2 service type /tally_mode
+my_interfaces/srv/TallyMode
+
+# ros2 interface show my_interfaces/srv/TallyMode
+int8 SUM=1
+int8 DIFF=2
+int8 RATIO=3
+int8 mode
+---
+float32 result
+
+# 누적 보고가 실시간으로 변하는 환경에서의 결과 예시
+[INFO] [&lt;시각&gt;] [manager]: 결과: sum = 88.000
+[INFO] [&lt;시각&gt;] [manager]: 결과: diff = 0.000
+[INFO] [&lt;시각&gt;] [manager]: 결과: ratio = 1.200
+</code></pre></div><p>정상 판단: 현재 두 로봇의 누적값에 대한 합·차·비율 응답. 값은 입력
+보고에 따라 변경됩니다.</p>
+<p><strong>Test 3 — watcher / tally: 액션</strong></p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 C
+ros2 action info /tally_goal
+ros2 interface show my_interfaces/action/TallyGoal
+
+# 터미널 C
+ros2 run ex_calculator watcher 200</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">액션 인터페이스와 목표량 진행</span></div><pre class="terminal-output"><code># ros2 action info /tally_goal
+Action: /tally_goal
+Action clients: 0
+Action servers: 1
+    /tally
+
+# my_interfaces/action/TallyGoal
+float32 goal_total
+---
+float32 total
+int32 seconds
+---
+float32 total
+
+# watcher 200 (증가량의 예시)
+[INFO] [&lt;시각&gt;] [watcher]: 진행: 12.0
+[INFO] [&lt;시각&gt;] [watcher]: 진행: 25.0
+...
+[INFO] [&lt;시각&gt;] [watcher]: 진행: 205.0
+[INFO] [&lt;시각&gt;] [watcher]: 완료: total 205.0 seconds 20
+</code></pre></div><p>정상 판단: 증가한 운반량의 진행 보고, 목표 도달 후 total 및 seconds
+수신.</p>
+<p><strong>Test 4 — 인터페이스 통합</strong></p>
+<p>tally와 reporter를 유지하고 watcher가 목표를 수행하는 도중 다른
+터미널에서 manager를 실행합니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>실행 위치</th>
+<th>명령어</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A (유지)</td>
+<td>ros2 run ex_calculator reporter</td>
+</tr>
+<tr class="even">
+<td>B (유지)</td>
+<td>ros2 run ex_calculator tally</td>
+</tr>
+<tr class="odd">
+<td>C (실행)</td>
+<td>ros2 run ex_calculator watcher 200</td>
+</tr>
+<tr class="even">
+<td>D (실행)</td>
+<td>ros2 run ex_calculator manager sum</td>
+</tr>
+</tbody>
+</table>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">액션·토픽·서비스의 동시 처리</span></div><pre class="terminal-output"><code># 터미널 B: tally
+[INFO] [&lt;시각&gt;] [tally]: 누적: 1호 41.0 2호 47.0
+[INFO] [&lt;시각&gt;] [tally]: 계산: mode 1 결과 88.000
+[INFO] [&lt;시각&gt;] [tally]: 누적: 1호 48.0 2호 53.0
+
+# 터미널 D: manager
+[INFO] [&lt;시각&gt;] [manager]: 결과: sum = 88.000
+
+# 터미널 C: watcher (계속 진행)
+[INFO] [&lt;시각&gt;] [watcher]: 진행: 96.0
+...
+[INFO] [&lt;시각&gt;] [watcher]: 완료: total 205.0 seconds 20
+</code></pre></div><p>정상 판단: 액션 실행 중 토픽 누적이 계속되고 서비스 응답이
+제공됩니다. MultiThreadedExecutor 적용 코드를 기준으로 합니다. 필요한
+경우 watcher를 Ctrl+C로 종료합니다.</p>
+</section>
+</div></details></section>
+<section id="62--인터페이스-프로그래밍-실습" class="level3">
+<details class="topic-toggle"><summary class="topic-summary"><h3>6.2 | 인터페이스 프로그래밍 실습</h3>
+</summary><div class="topic-body"><section id="①-구조-파악-10" class="level4">
+<h4>① 구조 파악</h4>
+<figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 12" width="799" height="365" viewbox="0.00 0.00 598.80 273.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d12-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 259.4)">
+<title>G</title>
+<!-- Y&#45;&gt;R -->
+<g id="d12-edge1" class="edge">
+<title>Y-&gt;R</title>
+<path fill="none" stroke="#aa8430" stroke-width="1.35" stroke-dasharray="5,2" d="M108.86,-208.88C122.72,-194.39 142.68,-173.51 157.86,-157.64"></path>
+<polygon fill="#aa8430" stroke="#aa8430" stroke-width="1.35" points="159.92,-159.27 163.21,-152.04 156.13,-155.65 159.92,-159.27"></polygon>
+</g>
+<!-- R&#45;&gt;T -->
+<g id="d12-edge4" class="edge">
+<title>R-&gt;T</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M173.56,-115.92C169.46,-100.78 166.5,-78.82 177.5,-64 203.11,-29.51 254.37,-20.5 289.55,-18.63"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="289.85,-21.24 297.24,-18.32 289.64,-16 289.85,-21.24"></polygon>
+<text text-anchor="middle" x="214.5" y="-73.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /carry_report  </text>
+</g>
+<!-- L&#45;&gt;R -->
+<g id="d12-edge2" class="edge">
+<title>L-&gt;R</title>
+<path fill="none" stroke="#aa8430" stroke-width="1.35" stroke-dasharray="5,2" d="M263.94,-208.88C247.23,-194.27 223.09,-173.14 204.9,-157.22"></path>
+<polygon fill="#aa8430" stroke="#aa8430" stroke-width="1.35" points="206.35,-155 198.97,-152.04 202.89,-158.95 206.35,-155"></polygon>
+</g>
+<!-- L&#45;&gt;T -->
+<g id="d12-edge3" class="edge">
+<title>L-&gt;T</title>
+<path fill="none" stroke="#aa8430" stroke-width="1.35" stroke-dasharray="5,2" d="M287.09,-208.71C294.73,-171.93 312.61,-85.88 321.41,-43.48"></path>
+<polygon fill="#aa8430" stroke="#aa8430" stroke-width="1.35" points="323.99,-43.98 322.95,-36.1 318.85,-42.91 323.99,-43.98"></polygon>
+</g>
+<!-- M&#45;&gt;T -->
+<g id="d12-edge5" class="edge">
+<title>M-&gt;T</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M376.22,-108.97C365.47,-89.52 350.41,-62.27 339.69,-42.87"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="374.01,-110.39 379.93,-115.69 378.6,-107.85 374.01,-110.39"></polygon>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="341.88,-41.4 335.95,-36.1 337.28,-43.94 341.88,-41.4"></polygon>
+<text text-anchor="middle" x="420" y="-79.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /tally_mode ·</text>
+<text text-anchor="middle" x="420" y="-67.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  SUM/DIFF/RATIO/AVG  </text>
+</g>
+<!-- W&#45;&gt;T -->
+<g id="d12-edge6" class="edge">
+<title>W-&gt;T</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M519.9,-108.98C512.12,-93.99 500.19,-75.45 484.5,-64 448.4,-37.67 397.32,-26.72 363.11,-22.18"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="517.69,-110.45 523.38,-116 522.4,-108.11 517.69,-110.45"></polygon>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="363.41,-19.57 355.65,-21.25 362.77,-24.78 363.41,-19.57"></polygon>
+<text text-anchor="middle" x="536.5" y="-73.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /tally_goal  </text>
+</g>
+<!-- Y -->
+<g id="d12-node1" class="node">
+<title>Y</title>
+<path fill="#fff4d8" stroke="#c1a45a" stroke-width="1.25" d="M173,-245C173,-245 12,-245 12,-245 6,-245 0,-239 0,-233 0,-233 0,-221 0,-221 0,-215 6,-209 12,-209 12,-209 173,-209 173,-209 179,-209 185,-215 185,-221 185,-221 185,-233 185,-233 185,-239 179,-245 173,-245"></path>
+<text text-anchor="middle" x="92.5" y="-223.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">config/tally.yaml · 범위 설정</text>
+</g>
+<!-- R -->
+<g id="d12-node2" class="node">
+<title>R</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M207.5,-152C207.5,-152 151.5,-152 151.5,-152 145.5,-152 139.5,-146 139.5,-140 139.5,-140 139.5,-128 139.5,-128 139.5,-122 145.5,-116 151.5,-116 151.5,-116 207.5,-116 207.5,-116 213.5,-116 219.5,-122 219.5,-128 219.5,-128 219.5,-140 219.5,-140 219.5,-146 213.5,-152 207.5,-152"></path>
+<text text-anchor="middle" x="179.5" y="-130.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/reporter</text>
+</g>
+<!-- L -->
+<g id="d12-node3" class="node">
+<title>L</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M327.5,-245C327.5,-245 239.5,-245 239.5,-245 233.5,-245 227.5,-239 227.5,-233 227.5,-233 227.5,-221 227.5,-221 227.5,-215 233.5,-209 239.5,-209 239.5,-209 327.5,-209 327.5,-209 333.5,-209 339.5,-215 339.5,-221 339.5,-221 339.5,-233 339.5,-233 339.5,-239 333.5,-245 327.5,-245"></path>
+<text text-anchor="middle" x="283.5" y="-223.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">tally.launch.py</text>
+</g>
+<!-- T -->
+<g id="d12-node4" class="node">
+<title>T</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M343.5,-36C343.5,-36 309.5,-36 309.5,-36 303.5,-36 297.5,-30 297.5,-24 297.5,-24 297.5,-12 297.5,-12 297.5,-6 303.5,0 309.5,0 309.5,0 343.5,0 343.5,0 349.5,0 355.5,-6 355.5,-12 355.5,-12 355.5,-24 355.5,-24 355.5,-30 349.5,-36 343.5,-36"></path>
+<text text-anchor="middle" x="326.5" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/tally</text>
+</g>
+<!-- M -->
+<g id="d12-node5" class="node">
+<title>M</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M419,-152C419,-152 360,-152 360,-152 354,-152 348,-146 348,-140 348,-140 348,-128 348,-128 348,-122 354,-116 360,-116 360,-116 419,-116 419,-116 425,-116 431,-122 431,-128 431,-128 431,-140 431,-140 431,-146 425,-152 419,-152"></path>
+<text text-anchor="middle" x="389.5" y="-130.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/manager</text>
+</g>
+<!-- W -->
+<g id="d12-node6" class="node">
+<title>W</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M558,-152C558,-152 503,-152 503,-152 497,-152 491,-146 491,-140 491,-140 491,-128 491,-128 491,-122 497,-116 503,-116 503,-116 558,-116 558,-116 564,-116 570,-122 570,-128 570,-128 570,-140 570,-140 570,-146 564,-152 558,-152"></path>
+<text text-anchor="middle" x="530.5" y="-130.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/watcher</text>
+</g>
+</g>
+</svg></div></figure>
+
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>구성</th>
+<th>변경 사항</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>reporter</td>
+<td>count_min, count_max를 Parameter로 선언하고 매 보고마다 읽음</td>
+</tr>
+<tr class="even">
+<td>tally.launch.py</td>
+<td>지속 실행 노드인 reporter와 tally 실행</td>
+</tr>
+<tr class="odd">
+<td>tally.yaml</td>
+<td>reporter의 보고값 범위 설정</td>
+</tr>
+<tr class="even">
+<td>TallyMode, tally, manager</td>
+<td>AVG 집계 기능 추가</td>
+</tr>
+</tbody>
+</table>
+</div></section>
+<section id="②-테스트-진행-10" class="level4">
+<h4>② 테스트 진행</h4>
+<p><strong>Test 1 — Launch / YAML 설정</strong></p>
+<p>기존 reporter와 tally를 종료합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 A
+ros2 launch ex_calculator tally.launch.py
+
+# 터미널 B
+ros2 node list
+ros2 param get /reporter count_min
+ros2 param get /reporter count_max</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">Launch 기동 및 YAML 값 확인</span></div><pre class="terminal-output"><code># Launch 로그 중 주요 부분
+[reporter-1] [INFO] [&lt;시각&gt;] [reporter]: 보고: 1호 11.0 2호 18.0
+[tally-2] [INFO] [&lt;시각&gt;] [tally]: 누적: 1호 11.0 2호 18.0
+
+# ros2 node list
+/reporter
+/tally
+
+# 강의 YAML 설정의 count_min / count_max
+Integer value is: 10
+Integer value is: 20
+</code></pre></div><p>정상 판단: 두 노드 실행 및 YAML에 설정한 파라미터값 조회.</p>
+<p><strong>Test 2 — 실행 중 파라미터 변경</strong></p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 B
+ros2 param set /reporter count_min 5
+ros2 param set /reporter count_max 8
+ros2 topic echo /carry_report</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">파라미터 변경 후 보고값</span></div><pre class="terminal-output"><code># count_min, count_max 변경 각각
+Set parameter successful
+Set parameter successful
+
+# /carry_report (변경 후 다음 보고 예시)
+stamp:
+  sec: &lt;시각&gt;
+  nanosec: &lt;나노초&gt;
+count_1: 5.0
+count_2: 8.0
+---
+stamp:
+  sec: &lt;시각&gt;
+  nanosec: &lt;나노초&gt;
+count_1: 7.0
+count_2: 6.0
+---
+</code></pre></div><p>정상 판단: 다음 보고부터 count_1, count_2가 5~8 범위에 있는지 확인.
+변경값을 타이머 콜백에서 다시 읽도록 수정한 코드 기준입니다.</p>
+<p><strong>Test 3 — AVG 추가 및 고정 데이터 정량 검증</strong></p>
+<p>AVG 상수와 집계 분기, manager의 avg 모드를 구현하고 빌드합니다.
+Launch와 reporter를 종료하고 tally만 새로 실행하여 누적값을 0부터
+시작합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 A
+ros2 run ex_calculator tally
+
+# 터미널 B: 고정값 5회 발행
+ros2 topic pub -w 1 -t 5 /carry_report my_interfaces/msg/CarryReport "{count_1: 2.0, count_2: 3.0}"
+
+# 발행 완료 후
+ros2 run ex_calculator manager sum
+ros2 run ex_calculator manager diff
+ros2 run ex_calculator manager ratio
+ros2 run ex_calculator manager avg</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">고정 데이터 5회 입력 및 계산 결과</span></div><pre class="terminal-output"><code># tally 로그 (두 누적값이 2, 3씩 증가)
+[INFO] [&lt;시각&gt;] [tally]: 누적: 1호 2.0 2호 3.0
+...
+[INFO] [&lt;시각&gt;] [tally]: 누적: 1호 10.0 2호 15.0
+
+# manager sum / diff / ratio / avg
+[INFO] [&lt;시각&gt;] [manager]: 결과: sum = 25.000
+[INFO] [&lt;시각&gt;] [manager]: 결과: diff = -5.000
+[INFO] [&lt;시각&gt;] [manager]: 결과: ratio = 0.667
+[INFO] [&lt;시각&gt;] [manager]: 결과: avg = 12.500
+</code></pre></div><div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>정상 판단</th>
+<th style="text-align: right;">예상 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1호 누적 (2×5)</td>
+<td style="text-align: right;">10.0</td>
+</tr>
+<tr class="even">
+<td>2호 누적 (3×5)</td>
+<td style="text-align: right;">15.0</td>
+</tr>
+<tr class="odd">
+<td>SUM</td>
+<td style="text-align: right;">25.0</td>
+</tr>
+<tr class="even">
+<td>DIFF</td>
+<td style="text-align: right;">-5.0</td>
+</tr>
+<tr class="odd">
+<td>RATIO</td>
+<td style="text-align: right;">약 0.667</td>
+</tr>
+<tr class="even">
+<td>AVG</td>
+<td style="text-align: right;">12.5</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+</section>
+</div></details></section>
+</div></details></section>
+<section id="05--입문-7차시--인터페이스-프로그래밍응용-2" class="level2">
+<details class="chapter-toggle"><summary class="chapter-summary"><h2>05 | 입문 7차시 — 인터페이스 프로그래밍(응용 2)</h2>
+</summary><div class="chapter-body"><p><strong>패키지:</strong> order_check, my_interfaces</p>
+<section id="requirements-7" class="level3 requirement-section"><details class="topic-toggle"><summary class="topic-summary"><h3>7.0 | 요구사항 분석 및 기능 정의</h3></summary><div class="topic-body"><h4>① 문제 정의</h4><p>주문서에 포함된 품목을 스캔하여 검수하고, 남은 품목과 오류 횟수를 관리해야 합니다. 주문별로 결과를 완료 또는 중단으로 반환하고 새 주문에서 이전 상태가 남지 않아야 합니다.</p><h4>② 요구사항 도출 과정</h4><div class="table-scroll"><table><thead><tr><th>문제·운영 조건</th><th>도출할 기능</th></tr></thead><tbody><tr><td>품목이 계속 입력됨</td><td>스캔 정보 수신 및 진행판 발행</td></tr><tr><td>주문에 없는 품목이 들어올 수 있음</td><td>오류 횟수 및 허용 기준 관리</td></tr><tr><td>주문마다 구성 품목이 다름</td><td>주문별 목표와 구조화된 진행 정보</td></tr><tr><td>정상 완료·실패 이후 새 주문을 처리함</td><td>상태 전이 및 초기화</td></tr></tbody></table></div><h4>③ 기능 요구사항 및 검증 연계</h4><div class="table-scroll req-table"><table><thead><tr><th>요구사항 ID</th><th>기능</th><th>요구사항</th><th>정상 판단 기준</th><th>실습·테스트</th></tr></thead><tbody><tr><td><code>FR-7-01</code></td><td>품목 입력</td><td>스캔한 품목을 수신하여 남은 주문 품목을 갱신해야 합니다. 동일 품목은 주문 수량만큼 처리해야 합니다.</td><td>cup 및 중복 pen 품목 입력 결과 확인</td><td><a href="#71--%EC%A3%BC%EB%AC%B8-%EA%B2%80%EC%88%98-hangman" class="test-link">7.1 · Test 1, 2</a></td></tr><tr><td><code>FR-7-02</code></td><td>진행판 제공</td><td>남은 품목과 오류 횟수 및 상태를 관제 화면에 전달해야 합니다.</td><td>scanner 및 topic echo에서 진행 문자열 확인</td><td><a href="#71--%EC%A3%BC%EB%AC%B8-%EA%B2%80%EC%88%98-hangman" class="test-link">7.1 · Test 2</a></td></tr><tr><td><code>FR-7-03</code></td><td>정상 완료</td><td>모든 주문 품목을 확인하면 검수를 완료해야 합니다.</td><td>cup→pen→pen→box 입력 후 complete</td><td><a href="#71--%EC%A3%BC%EB%AC%B8-%EA%B2%80%EC%88%98-hangman" class="test-link">7.1 · Test 3</a></td></tr><tr><td><code>FR-7-04</code></td><td>오류 처리</td><td>잘못된 품목의 횟수를 세고 허용 횟수를 초과하면 검수를 중단해야 합니다.</td><td>허용 2회 기준 세 번째 오류에서 aborted, 이후 입력 무시</td><td><a href="#71--%EC%A3%BC%EB%AC%B8-%EA%B2%80%EC%88%98-hangman" class="test-link">7.1 · Test 3</a></td></tr><tr><td><code>FR-7-05</code></td><td>설정 및 구조화</td><td>허용 오류 횟수를 설정으로 관리하고 진행판을 필드 단위 메시지로 제공해야 합니다.</td><td>max_wrong 조회 및 OrderBoard 필드 확인</td><td><a href="#72--%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D-%EC%8B%A4%EC%8A%B5" class="test-link">7.2 · Test 1</a></td></tr><tr><td><code>FR-7-06</code></td><td>주문 목표·결과</td><td>주문별 품목 목록을 외부에서 받아 진행 상황·완료 여부·오류 횟수를 제공해야 합니다.</td><td>Goal 수락, filled/total, complete=true, wrong=0, SUCCEEDED</td><td><a href="#72--%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D-%EC%8B%A4%EC%8A%B5" class="test-link">7.2 · Test 2</a></td></tr><tr><td><code>FR-7-07</code></td><td>실패 결과</td><td>허용 기준을 초과하거나 빈 주문을 전달하면 실패 결과를 반환해야 합니다.</td><td>세 번째 오류 또는 빈 주문으로 ABORTED</td><td><a href="#72--%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D-%EC%8B%A4%EC%8A%B5" class="test-link">7.2 · Test 3, 4</a></td></tr><tr><td><code>FR-7-08</code></td><td>상태 초기화</td><td>새 주문이 들어오면 이전 주문의 남은 품목 및 오류 횟수를 초기화해야 합니다.</td><td>실패 후 checker 재시작 없이 새 주문 성공, wrong=0</td><td><a href="#72--%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D-%EC%8B%A4%EC%8A%B5" class="test-link">7.2 · Test 4</a></td></tr></tbody></table></div><h4>④ 구조 설계 방향</h4><p class="design-note">7.1은 고정 주문과 String Topic만 사용합니다. 7.2에서는 주문을 Action Goal로 전달하고 OrderBoard 메시지 및 max_wrong Parameter를 추가합니다. 주문 상태 전이는 checker에서 관리합니다.</p></div></details></section><section id="71--주문-검수-hangman" class="level3">
+<details class="topic-toggle"><summary class="topic-summary"><h3>7.1 | 주문 검수 (hangman)</h3>
+</summary><div class="topic-body"><section id="①-구조-파악-11" class="level4">
+<h4>① 구조 파악</h4>
+<figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 13" width="419" height="364" viewbox="0.00 0.00 314.13 272.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d13-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 258.4)">
+<title>G</title>
+<!-- S&#45;&gt;C -->
+<g id="d13-edge1" class="edge">
+<title>S:sw-&gt;C:nw</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M16.33,-208C-3.2,-188.47 -4.88,-165.68 11.29,-145.59"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="13.26,-147.33 16.33,-140 9.36,-143.82 13.26,-147.33"></polygon>
+<text text-anchor="middle" x="63.33" y="-171.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /scanned_item · String  </text>
+</g>
+<!-- C&#45;&gt;S -->
+<g id="d13-edge2" class="edge">
+<title>C:ne-&gt;S:se</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M154.33,-140C173.86,-159.53 175.54,-182.32 159.37,-202.41"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="157.4,-200.67 154.33,-208 161.3,-204.18 157.4,-200.67"></polygon>
+<text text-anchor="middle" x="227.83" y="-171.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /order_board · String  </text>
+</g>
+<!-- C&#45;&gt;M -->
+<g id="d13-edge3" class="edge">
+<title>C-&gt;M</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M85.33,-103.7C85.33,-87.19 85.33,-62.14 85.33,-43.57"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="87.95,-43.55 85.33,-36.05 82.7,-43.55 87.95,-43.55"></polygon>
+<text text-anchor="middle" x="142.83" y="-67.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /order_board · String  </text>
+</g>
+<!-- S -->
+<g id="d13-node1" class="node">
+<title>S</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M142.33,-244C142.33,-244 28.33,-244 28.33,-244 22.33,-244 16.33,-238 16.33,-232 16.33,-232 16.33,-220 16.33,-220 16.33,-214 22.33,-208 28.33,-208 28.33,-208 142.33,-208 142.33,-208 148.33,-208 154.33,-214 154.33,-220 154.33,-220 154.33,-232 154.33,-232 154.33,-238 148.33,-244 142.33,-244"></path>
+<text text-anchor="middle" x="85.33" y="-222.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/scanner · 품목 입력</text>
+</g>
+<!-- C -->
+<g id="d13-node2" class="node">
+<title>C</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M142.33,-140C142.33,-140 28.33,-140 28.33,-140 22.33,-140 16.33,-134 16.33,-128 16.33,-128 16.33,-116 16.33,-116 16.33,-110 22.33,-104 28.33,-104 28.33,-104 142.33,-104 142.33,-104 148.33,-104 154.33,-110 154.33,-116 154.33,-116 154.33,-128 154.33,-128 154.33,-134 148.33,-140 142.33,-140"></path>
+<text text-anchor="middle" x="85.33" y="-118.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/checker · 주문 검수</text>
+</g>
+<!-- M -->
+<g id="d13-node3" class="node">
+<title>M</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M114.33,-36C114.33,-36 56.33,-36 56.33,-36 50.33,-36 44.33,-30 44.33,-24 44.33,-24 44.33,-12 44.33,-12 44.33,-6 50.33,0 56.33,0 56.33,0 114.33,0 114.33,0 120.33,0 126.33,-6 126.33,-12 126.33,-12 126.33,-24 126.33,-24 126.33,-30 120.33,-36 114.33,-36"></path>
+<text text-anchor="middle" x="85.33" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">CLI · 관제</text>
+</g>
+</g>
+</svg></div></figure>
+
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>Topic</th>
+<th>메시지 타입</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>/scanned_item</td>
+<td>std_msgs/msg/String</td>
+<td>스캔한 품목 전달</td>
+</tr>
+<tr class="even">
+<td>/order_board</td>
+<td>std_msgs/msg/String</td>
+<td>진행 상태 문자열 발행</td>
+</tr>
+</tbody>
+</table>
+</div><p>checker는 코드 내부의 고정 주문(cup, pen, pen, box), 남은 품목, 오류
+횟수와 상태를 관리합니다. 별도의 Action, 사용자 정의 Service는 아직
+적용하지 않습니다.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 14" width="416" height="425" viewbox="0.00 0.00 311.80 318.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d14-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 304.4)">
+<title>G</title>
+<!-- start&#45;&gt;checking -->
+<g id="d14-edge1" class="edge">
+<title>start-&gt;checking</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M101.5,-275.99C101.5,-265.65 101.5,-243.96 101.5,-226.73"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="104.13,-226.68 101.5,-219.18 98.88,-226.68 104.13,-226.68"></polygon>
+</g>
+<!-- checking&#45;&gt;checking -->
+<g id="d14-edge2" class="edge">
+<title>checking-&gt;checking</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M141.34,-209.24C163.08,-210.71 183,-207.96 183,-201 183,-194.85 167.48,-191.99 148.88,-192.42"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="148.71,-189.8 141.34,-192.76 148.95,-195.04 148.71,-189.8"></polygon>
+<text text-anchor="middle" x="233" y="-198.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  품목 확인 / 오류 허용  </text>
+</g>
+<!-- checking&#45;&gt;complete -->
+<g id="d14-edge3" class="edge">
+<title>checking-&gt;complete</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M64.23,-182.92C53.28,-175.92 42.62,-166.67 36.5,-155 31.34,-145.16 31.65,-133.04 33.62,-122.5"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="36.19,-123.07 35.31,-115.17 31.07,-121.89 36.19,-123.07"></polygon>
+<text text-anchor="middle" x="73" y="-146.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  모든 품목 확인  </text>
+</g>
+<!-- checking&#45;&gt;aborted -->
+<g id="d14-edge4" class="edge">
+<title>checking-&gt;aborted</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M111.85,-182.7C121.9,-165.89 137.23,-140.25 148.4,-121.58"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="150.71,-122.83 152.31,-115.05 146.2,-120.14 150.71,-122.83"></polygon>
+<text text-anchor="middle" x="180.5" y="-146.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  허용 오류 횟수 초과  </text>
+</g>
+<!-- complete&#45;&gt;end -->
+<g id="d14-edge5" class="edge">
+<title>complete-&gt;end</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M53.93,-78.6C64.79,-63.4 80.38,-41.57 90.72,-27.1"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="93.1,-28.27 95.33,-20.64 88.83,-25.22 93.1,-28.27"></polygon>
+</g>
+<!-- aborted&#45;&gt;end -->
+<g id="d14-edge6" class="edge">
+<title>aborted-&gt;end</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M149.86,-78.6C138.82,-63.4 122.97,-41.57 112.46,-27.1"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="114.31,-25.17 107.78,-20.64 110.06,-28.25 114.31,-25.17"></polygon>
+</g>
+<!-- start -->
+<g id="d14-node1" class="node">
+<title>start</title>
+<ellipse fill="#365e73" stroke="#8ab4cc" stroke-width="1.25" cx="101.5" cy="-283" rx="7" ry="7"></ellipse>
+</g>
+<!-- checking -->
+<g id="d14-node2" class="node">
+<title>checking</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M129,-219C129,-219 74,-219 74,-219 68,-219 62,-213 62,-207 62,-207 62,-195 62,-195 62,-189 68,-183 74,-183 74,-183 129,-183 129,-183 135,-183 141,-189 141,-195 141,-195 141,-207 141,-207 141,-213 135,-219 129,-219"></path>
+<text text-anchor="middle" x="101.5" y="-197.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">checking</text>
+</g>
+<!-- complete -->
+<g id="d14-node3" class="node">
+<title>complete</title>
+<path fill="#e5f5e9" stroke="#5fa879" stroke-width="1.25" d="M71,-115C71,-115 12,-115 12,-115 6,-115 0,-109 0,-103 0,-103 0,-91 0,-91 0,-85 6,-79 12,-79 12,-79 71,-79 71,-79 77,-79 83,-85 83,-91 83,-91 83,-103 83,-103 83,-109 77,-115 71,-115"></path>
+<text text-anchor="middle" x="41.5" y="-93.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">complete</text>
+</g>
+<!-- aborted -->
+<g id="d14-node4" class="node">
+<title>aborted</title>
+<path fill="#fcebe8" stroke="#ca857b" stroke-width="1.25" d="M187.5,-115C187.5,-115 137.5,-115 137.5,-115 131.5,-115 125.5,-109 125.5,-103 125.5,-103 125.5,-91 125.5,-91 125.5,-85 131.5,-79 137.5,-79 137.5,-79 187.5,-79 187.5,-79 193.5,-79 199.5,-85 199.5,-91 199.5,-91 199.5,-103 199.5,-103 199.5,-109 193.5,-115 187.5,-115"></path>
+<text text-anchor="middle" x="162.5" y="-93.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">aborted</text>
+</g>
+<!-- end -->
+<g id="d14-node5" class="node">
+<title>end</title>
+<ellipse fill="#365e73" stroke="#8ab4cc" stroke-width="1.25" cx="101.5" cy="-11" rx="7" ry="7"></ellipse>
+<ellipse fill="none" stroke="#8ab4cc" stroke-width="1.25" cx="101.5" cy="-11" rx="11" ry="11"></ellipse>
+</g>
+</g>
+</svg></div></figure>
+
+</section>
+<section id="②-테스트-진행-11" class="level4">
+<h4>② 테스트 진행</h4>
+<p><strong>Test 1 — checker: CLI로 품목 입력</strong></p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 A
+ros2 run order_check checker
+
+# 터미널 B
+ros2 topic pub --once /scanned_item std_msgs/msg/String "{data: 'cup'}"</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">품목 수신 및 남은 주문 갱신</span></div><pre class="terminal-output"><code># CLI 발행
+publisher: beginning loop
+publishing #1: std_msgs.msg.String(data='cup')
+
+# checker 로그
+[INFO] [&lt;시각&gt;] [checker]: 채움: cup
+[INFO] [&lt;시각&gt;] [checker]: 진행: 1/4 남은 것: pen pen box 틀림: 0 상태: checking
+</code></pre></div><p>정상 판단: cup 수신 및 남은 품목 갱신.</p>
+<p><strong>Test 2 — scanner / checker: 송수신 및 spin_once</strong></p>
+<p>checker를 새로 실행하여 주문 상태를 초기화한 다음 scanner를
+실행합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 A (재실행)
+ros2 run order_check checker
+
+# 터미널 B
+ros2 run order_check scanner
+
+# 터미널 C: 모니터링
+ros2 topic info /scanned_item
+ros2 topic info /order_board
+ros2 topic echo /order_board</code></pre>
+</div><p>scanner에 품목을 입력하고 진행판 표시를 확인합니다. spin_once를
+제거하면 입력은 송신되지만 scanner에서 진행판 콜백이 실행되지 않는지를
+비교합니다(제거 테스트 후 복원).</p>
+<div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">토픽 정보 및 scanner 진행판</span></div><pre class="terminal-output"><code># /scanned_item
+Type: std_msgs/msg/String
+Publisher count: 1
+Subscription count: 1
+
+# /order_board (echo 실행 전)
+Type: std_msgs/msg/String
+Publisher count: 1
+Subscription count: 1
+
+# scanner 화면
+품목: cup
+진행: 1/4 남은 것: pen pen box 틀림: 0 상태: checking
+
+# ros2 topic echo /order_board
+data: '진행: 1/4 남은 것: pen pen box 틀림: 0 상태: checking'
+---
+
+# spin_once 제거 시: checker는 입력을 받지만 scanner 화면의 진행판 콜백은 실행되지 않음
+</code></pre></div><p><strong>Test 3 — 상태 전이</strong></p>
+<p>각 테스트 전 checker를 재실행하고 최종 7.1 코드의 기본 허용 오류 횟수
+2를 기준으로 합니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>scanner 입력 순서</th>
+<th>정상 판단</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cup → pen → pen → box</td>
+<td>complete, 오류 0회</td>
+</tr>
+<tr class="even">
+<td>cup → mug → pen → pen → box</td>
+<td>complete, 오류 1회</td>
+</tr>
+<tr class="odd">
+<td>cup → mug → mug → mug</td>
+<td>aborted, 오류 3회</td>
+</tr>
+</tbody>
+</table>
+</div><p>종료 상태에서는 추가 품목이 처리되지 않는지도 확인합니다.</p>
+<div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">정상 완료 · 오류 허용 · 오류 초과 (각각 별도 실행)</span></div><pre class="terminal-output"><code># 정상 완료
+품목: box
+진행: 4/4 남은 것: 틀림: 0 상태: complete
+
+# 오류 허용 (mug 1회 포함)
+품목: box
+진행: 4/4 남은 것: 틀림: 1 상태: complete
+
+# 오류 초과 (mug 3회)
+품목: mug
+진행: 1/4 남은 것: pen pen box 틀림: 3 상태: aborted
+
+# checker
+[INFO] [&lt;시각&gt;] [checker]: 중단: 사람을 부릅니다
+</code></pre></div></section>
+</div></details></section>
+<section id="72--인터페이스-프로그래밍-실습" class="level3">
+<details class="topic-toggle"><summary class="topic-summary"><h3>7.2 | 인터페이스 프로그래밍 실습</h3>
+</summary><div class="topic-body"><section id="①-구조-파악-12" class="level4">
+<h4>① 구조 파악</h4>
+<figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 15" width="1101" height="396" viewbox="0.00 0.00 826.46 296.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d15-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 282.4)">
+<title>G</title>
+<!-- S&#45;&gt;C -->
+<g id="d15-edge1" class="edge">
+<title>S:sw-&gt;C:nw</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M15.16,-232C-1.26,-215.58 -5.62,-197.03 10.16,-180 63.71,-122.18 302.07,-204.09 369.21,-156.97"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="371.09,-158.82 375.16,-152 367.72,-154.79 371.09,-158.82"></polygon>
+<text text-anchor="middle" x="72.16" y="-195.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Topic:</text>
+<text text-anchor="middle" x="72.16" y="-183.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /scanned_item · String  </text>
+</g>
+<!-- C&#45;&gt;S -->
+<g id="d15-edge2" class="edge">
+<title>C:ne-&gt;S:se</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M513.16,-152C561.76,-200.6 271.53,-162.15 205.16,-180 180.94,-186.51 123.63,-208.35 99.14,-226.88"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="97.15,-225.13 93.16,-232 100.56,-229.12 97.15,-225.13"></polygon>
+<text text-anchor="middle" x="276.16" y="-195.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Topic:</text>
+<text text-anchor="middle" x="276.16" y="-183.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /order_board · OrderBoard  </text>
+</g>
+<!-- C&#45;&gt;M -->
+<g id="d15-edge3" class="edge">
+<title>C-&gt;M</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M444.16,-115.69C444.16,-96.49 444.16,-65.38 444.16,-43.65"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="446.78,-43.6 444.16,-36.1 441.53,-43.6 446.78,-43.6"></polygon>
+<text text-anchor="middle" x="515.16" y="-79.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Topic:</text>
+<text text-anchor="middle" x="515.16" y="-67.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /order_board · OrderBoard  </text>
+</g>
+<!-- C&#45;&gt;A -->
+<g id="d15-edge5" class="edge">
+<title>C:ne-&gt;A:se</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M513.16,-152C536.5,-175.34 533.09,-202.42 512.45,-226.32"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="510.35,-224.72 507.16,-232 514.19,-228.3 510.35,-224.72"></polygon>
+<text text-anchor="middle" x="593.66" y="-195.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Feedback: filled, total /</text>
+<text text-anchor="middle" x="593.66" y="-183.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Result: complete, wrong  </text>
+</g>
+<!-- A&#45;&gt;C -->
+<g id="d15-edge4" class="edge">
+<title>A:sw-&gt;C:nw</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M375.16,-232C351.88,-208.72 350.15,-181.53 369.98,-157.67"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="372.04,-159.31 375.16,-152 368.16,-155.76 372.04,-159.31"></polygon>
+<text text-anchor="middle" x="427.66" y="-195.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  Action:</text>
+<text text-anchor="middle" x="427.66" y="-183.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  /check_order · Goal: order  </text>
+</g>
+<!-- P&#45;&gt;C -->
+<g id="d15-edge6" class="edge">
+<title>P-&gt;C</title>
+<path fill="none" stroke="#aa8430" stroke-width="1.35" stroke-dasharray="5,2" d="M709.67,-231.96C701.73,-215.96 687.63,-192.64 668.16,-180 624.51,-151.66 566.77,-140.55 520.84,-136.45"></path>
+<polygon fill="#aa8430" stroke="#aa8430" stroke-width="1.35" points="520.98,-133.83 513.29,-135.83 520.54,-139.06 520.98,-133.83"></polygon>
+</g>
+<!-- S -->
+<g id="d15-node1" class="node">
+<title>S</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M80.66,-268C80.66,-268 27.66,-268 27.66,-268 21.66,-268 15.66,-262 15.66,-256 15.66,-256 15.66,-244 15.66,-244 15.66,-238 21.66,-232 27.66,-232 27.66,-232 80.66,-232 80.66,-232 86.66,-232 92.66,-238 92.66,-244 92.66,-244 92.66,-256 92.66,-256 92.66,-262 86.66,-268 80.66,-268"></path>
+<text text-anchor="middle" x="54.16" y="-246.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/scanner</text>
+</g>
+<!-- C -->
+<g id="d15-node2" class="node">
+<title>C</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M501.16,-152C501.16,-152 387.16,-152 387.16,-152 381.16,-152 375.16,-146 375.16,-140 375.16,-140 375.16,-128 375.16,-128 375.16,-122 381.16,-116 387.16,-116 387.16,-116 501.16,-116 501.16,-116 507.16,-116 513.16,-122 513.16,-128 513.16,-128 513.16,-140 513.16,-140 513.16,-146 507.16,-152 501.16,-152"></path>
+<text text-anchor="middle" x="444.16" y="-130.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">/checker · 상태 관리</text>
+</g>
+<!-- M -->
+<g id="d15-node3" class="node">
+<title>M</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M473.16,-36C473.16,-36 415.16,-36 415.16,-36 409.16,-36 403.16,-30 403.16,-24 403.16,-24 403.16,-12 403.16,-12 403.16,-6 409.16,0 415.16,0 415.16,0 473.16,0 473.16,0 479.16,0 485.16,-6 485.16,-12 485.16,-12 485.16,-24 485.16,-24 485.16,-30 479.16,-36 473.16,-36"></path>
+<text text-anchor="middle" x="444.16" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">CLI · 관제</text>
+</g>
+<!-- A -->
+<g id="d15-node4" class="node">
+<title>A</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M494.66,-268C494.66,-268 387.66,-268 387.66,-268 381.66,-268 375.66,-262 375.66,-256 375.66,-256 375.66,-244 375.66,-244 375.66,-238 381.66,-232 387.66,-232 387.66,-232 494.66,-232 494.66,-232 500.66,-232 506.66,-238 506.66,-244 506.66,-244 506.66,-256 506.66,-256 506.66,-262 500.66,-268 494.66,-268"></path>
+<text text-anchor="middle" x="441.16" y="-246.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">CLI · Action Client</text>
+</g>
+<!-- P -->
+<g id="d15-node5" class="node">
+<title>P</title>
+<path fill="#fff4d8" stroke="#c1a45a" stroke-width="1.25" d="M785.66,-268C785.66,-268 648.66,-268 648.66,-268 642.66,-268 636.66,-262 636.66,-256 636.66,-256 636.66,-244 636.66,-244 636.66,-238 642.66,-232 648.66,-232 648.66,-232 785.66,-232 785.66,-232 791.66,-232 797.66,-238 797.66,-244 797.66,-244 797.66,-256 797.66,-256 797.66,-262 791.66,-268 785.66,-268"></path>
+<text text-anchor="middle" x="717.16" y="-246.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">Parameter: max_wrong</text>
+</g>
+</g>
+</svg></div></figure>
+
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>구분</th>
+<th>인터페이스 이름</th>
+<th>타입 및 데이터</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Topic</td>
+<td>/scanned_item</td>
+<td>std_msgs/msg/String</td>
+</tr>
+<tr class="even">
+<td>Topic</td>
+<td>/order_board</td>
+<td>OrderBoard.msg: board, wrong_left, status</td>
+</tr>
+<tr class="odd">
+<td>Action</td>
+<td>/check_order</td>
+<td>CheckOrder.action: order, filled, total, complete, wrong</td>
+</tr>
+<tr class="even">
+<td>Parameter</td>
+<td>max_wrong</td>
+<td>허용 오류 횟수, 기본값 2</td>
+</tr>
+</tbody>
+</table>
+</div><p>7.1의 고정 주문을 액션 Goal로 변경하고 진행판은 사용자 정의 메시지로
+변경합니다. checker는 주문을 받을 때 상태와 오류 횟수를 새로 설정하고
+max_wrong을 읽습니다.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 16" width="567" height="475" viewbox="0.00 0.00 424.76 355.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d16-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 341.4)">
+<title>G</title>
+<!-- start&#45;&gt;waiting -->
+<g id="d16-edge1" class="edge">
+<title>start-&gt;waiting</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M134.96,-312.99C134.96,-302.65 134.96,-280.96 134.96,-263.73"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="137.58,-263.68 134.96,-256.18 132.33,-263.68 137.58,-263.68"></polygon>
+</g>
+<!-- waiting&#45;&gt;checking -->
+<g id="d16-edge2" class="edge">
+<title>waiting-&gt;checking</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M134.96,-219.7C134.96,-203.19 134.96,-178.14 134.96,-159.57"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="137.58,-159.55 134.96,-152.05 132.33,-159.55 137.58,-159.55"></polygon>
+<text text-anchor="middle" x="172.96" y="-183.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  주문 Goal 수신  </text>
+</g>
+<!-- checking&#45;&gt;checking -->
+<g id="d16-edge3" class="edge">
+<title>checking-&gt;checking</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M174.79,-143.32C196.54,-144.98 216.46,-141.87 216.46,-134 216.46,-127.05 200.93,-123.82 182.33,-124.3"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="182.15,-121.68 174.79,-124.68 182.42,-126.92 182.15,-121.68"></polygon>
+<text text-anchor="middle" x="241.96" y="-131.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  품목 검수  </text>
+</g>
+<!-- checking&#45;&gt;complete -->
+<g id="d16-edge4" class="edge">
+<title>checking:sw-&gt;complete:nw</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M95.96,-116C67.23,-87.28 32.88,-120.83 8.96,-88 -3.11,-71.43 -2.77,-56.39 8.77,-41.79"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="10.91,-43.34 13.96,-36 7,-39.84 10.91,-43.34"></polygon>
+<text text-anchor="middle" x="67.96" y="-73.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  모두 확인 / SUCCEEDED  </text>
+</g>
+<!-- checking&#45;&gt;aborted -->
+<g id="d16-edge5" class="edge">
+<title>checking:sw-&gt;aborted:nw</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M95.96,-116C81.38,-101.42 117.83,-102.01 132.96,-88 153.47,-69 156.66,-59.65 173.32,-41.82"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="175.63,-43.22 178.96,-36 171.86,-39.56 175.63,-43.22"></polygon>
+<text text-anchor="middle" x="205.96" y="-79.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  오류 초과 / ABORTED</text>
+<text text-anchor="middle" x="205.96" y="-67.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  빈 주문 / ABORTED  </text>
+</g>
+<!-- complete&#45;&gt;checking -->
+<g id="d16-edge6" class="edge">
+<title>complete:ne-&gt;checking:se</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M97.96,-36C156.45,-94.49 228.05,-1.26 281.96,-64 288.91,-72.09 288.49,-79.56 281.96,-88 253.27,-125.07 213.64,-85.74 179.77,-110.95"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="177.9,-109.1 173.96,-116 181.34,-113.07 177.9,-109.1"></polygon>
+<text text-anchor="middle" x="308.96" y="-73.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  새 Goal  </text>
+</g>
+<!-- aborted&#45;&gt;checking -->
+<g id="d16-edge7" class="edge">
+<title>aborted:ne-&gt;checking:se</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M252.96,-36C294.13,-77.18 384.79,-36.2 340.96,-88 294.05,-143.43 231.73,-68.42 179.61,-110.88"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="177.76,-109.02 173.96,-116 181.28,-112.91 177.76,-109.02"></polygon>
+<text text-anchor="middle" x="373.96" y="-73.6" font-family="Noto Sans CJK KR" font-size="10.50" fill="#244f65">  새 Goal  </text>
+</g>
+<!-- start -->
+<g id="d16-node1" class="node">
+<title>start</title>
+<ellipse fill="#365e73" stroke="#8ab4cc" stroke-width="1.25" cx="134.96" cy="-320" rx="7" ry="7"></ellipse>
+</g>
+<!-- waiting -->
+<g id="d16-node2" class="node">
+<title>waiting</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M157.96,-256C157.96,-256 111.96,-256 111.96,-256 105.96,-256 99.96,-250 99.96,-244 99.96,-244 99.96,-232 99.96,-232 99.96,-226 105.96,-220 111.96,-220 111.96,-220 157.96,-220 157.96,-220 163.96,-220 169.96,-226 169.96,-232 169.96,-232 169.96,-244 169.96,-244 169.96,-250 163.96,-256 157.96,-256"></path>
+<text text-anchor="middle" x="134.96" y="-234.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">waiting</text>
+</g>
+<!-- checking -->
+<g id="d16-node3" class="node">
+<title>checking</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M162.46,-152C162.46,-152 107.46,-152 107.46,-152 101.46,-152 95.46,-146 95.46,-140 95.46,-140 95.46,-128 95.46,-128 95.46,-122 101.46,-116 107.46,-116 107.46,-116 162.46,-116 162.46,-116 168.46,-116 174.46,-122 174.46,-128 174.46,-128 174.46,-140 174.46,-140 174.46,-146 168.46,-152 162.46,-152"></path>
+<text text-anchor="middle" x="134.96" y="-130.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">checking</text>
+</g>
+<!-- complete -->
+<g id="d16-node4" class="node">
+<title>complete</title>
+<path fill="#e5f5e9" stroke="#5fa879" stroke-width="1.25" d="M85.46,-36C85.46,-36 26.46,-36 26.46,-36 20.46,-36 14.46,-30 14.46,-24 14.46,-24 14.46,-12 14.46,-12 14.46,-6 20.46,0 26.46,0 26.46,0 85.46,0 85.46,0 91.46,0 97.46,-6 97.46,-12 97.46,-12 97.46,-24 97.46,-24 97.46,-30 91.46,-36 85.46,-36"></path>
+<text text-anchor="middle" x="55.96" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">complete</text>
+</g>
+<!-- aborted -->
+<g id="d16-node5" class="node">
+<title>aborted</title>
+<path fill="#fcebe8" stroke="#ca857b" stroke-width="1.25" d="M240.96,-36C240.96,-36 190.96,-36 190.96,-36 184.96,-36 178.96,-30 178.96,-24 178.96,-24 178.96,-12 178.96,-12 178.96,-6 184.96,0 190.96,0 190.96,0 240.96,0 240.96,0 246.96,0 252.96,-6 252.96,-12 252.96,-12 252.96,-24 252.96,-24 252.96,-30 246.96,-36 240.96,-36"></path>
+<text text-anchor="middle" x="215.96" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">aborted</text>
+</g>
+</g>
+</svg></div></figure>
+
+</section>
+<section id="②-테스트-진행-12" class="level4">
+<h4>② 테스트 진행</h4>
+<p><strong>Test 1 — 사용자 정의 인터페이스 및 파라미터</strong></p>
+<p>7.1 실행 노드를 종료하고 7.2 최종 코드를 빌드합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 A
+ros2 run order_check checker
+
+# 터미널 C
+ros2 param get /checker max_wrong
+ros2 param set /checker max_wrong 2
+
+ros2 interface show my_interfaces/msg/OrderBoard
+ros2 interface show my_interfaces/action/CheckOrder
+ros2 action info /check_order</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">파라미터 및 사용자 정의 메시지</span></div><pre class="terminal-output"><code># ros2 param get /checker max_wrong
+Integer value is: 2
+
+# ros2 param set /checker max_wrong 2
+Set parameter successful
+
+# ros2 interface show my_interfaces/msg/OrderBoard
+string board
+int32 wrong_left
+string status
+
+# ros2 interface show my_interfaces/action/CheckOrder
+string order
+---
+bool complete
+int32 wrong
+---
+int32 filled
+int32 total
+
+# ros2 action info /check_order
+Action: /check_order
+Action clients: 0
+Action servers: 1
+    /checker
+</code></pre></div><p>정상 판단: 허용 오류 횟수 2, OrderBoard와 CheckOrder 필드 조회.</p>
+<p><strong>Test 2 — Action 목표 전달 및 정상 완료</strong></p>
+<p>checker를 유지한 상태로 scanner와 진행판 모니터링을 먼저
+실행합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code># 터미널 B
+ros2 run order_check scanner
+
+# 터미널 D
+ros2 topic echo /order_board
+
+# 터미널 C
+ros2 action send_goal /check_order my_interfaces/action/CheckOrder '{order: "cup pen pen box"}' --feedback</code></pre>
+</div><p>목표 수락 후 터미널 B에서 품목을 한 줄씩 입력합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>INPUT</span></div><pre class="text"><code>cup
+pen
+pen
+box</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">정상 검수 · 피드백 · 완료 결과</span></div><pre class="terminal-output"><code># 터미널 C: 액션 목표 전달
+Goal accepted with ID: &lt;goal_id&gt;
+
+Feedback:
+    filled: 2
+    total: 4
+...
+Feedback:
+    filled: 4
+    total: 4
+Result:
+    complete: true
+    wrong: 0
+Goal finished with status: SUCCEEDED
+
+# 터미널 D: /order_board 최종 상태
+board: '진행: 4/4 남은 것: '
+wrong_left: 2
+status: complete
+---
+</code></pre></div><p>정상 판단: filled=4, total=4, complete=true, wrong=0, SUCCEEDED.
+진행판 status=complete.</p>
+<p><strong>Test 3 — 오류 초과 및 실패 처리</strong></p>
+<p>이전 액션이 완료된 후 터미널 C에서 주문을 다시 전달합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code>ros2 action send_goal /check_order my_interfaces/action/CheckOrder '{order: "cup pen pen box"}' --feedback</code></pre>
+</div><p>터미널 B에서 입력합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>INPUT</span></div><pre class="text"><code>cup
+mug
+mug
+mug</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">허용 오류 횟수 초과</span></div><pre class="terminal-output"><code># scanner 화면 (세 번째 mug)
+품목: mug
+진행: 1/4 남은 것: pen pen box 마지막 틀림: mug | 남은 허용: 0 | aborted
+
+# Action Client
+Result:
+    complete: false
+    wrong: 3
+Goal finished with status: ABORTED
+
+# /order_board
+board: '진행: 1/4 남은 것: pen pen box 마지막 틀림: mug'
+wrong_left: 0
+status: aborted
+---
+</code></pre></div><p>정상 판단: complete=false, wrong=3, wrong_left=0, ABORTED. 진행판
+status=aborted.</p>
+<p><strong>Test 4 — 상태 초기화 및 빈 주문 실패</strong></p>
+<p>checker를 재시작하지 않고 같은 새 주문을 전달하여 cup, pen, pen,
+box를 입력합니다. 이전 주문의 오류 횟수와 남은 품목이 초기화되어
+SUCCEEDED, wrong=0인지 확인합니다.</p>
+<p>이후 빈 주문을 전달합니다.</p>
+<div class="code-wrap"><div class="code-bar"><span>BASH</span><button class="copy-btn" type="button" aria-label="명령어 복사">복사</button></div><pre class="bash"><code>ros2 action send_goal /check_order my_interfaces/action/CheckOrder '{order: ""}' --feedback</code></pre>
+</div><div class="output-wrap" data-kind="expected-output"><div class="output-bar"><span class="output-type">OUTPUT · 예상 출력</span><span class="output-title">새 주문 초기화 · 빈 주문 실패</span></div><pre class="terminal-output"><code># 이전 실패 후 새 주문 (정상 품목 입력 완료)
+Result:
+    complete: true
+    wrong: 0
+Goal finished with status: SUCCEEDED
+
+# 빈 주문 {order: ""}
+Result:
+    complete: false
+    wrong: 0
+Goal finished with status: ABORTED
+</code></pre></div><p>정상 판단: 최종 코드에서 빈 주문은 ABORTED로 종료됩니다. 강의의 최종
+CheckOrder는 서버에서 실패 처리(abort)를 구현하며 별도 취소 처리 코드는
+없습니다.</p>
+<hr>
+</section>
+</div></details></section>
+</div></details></section>
+<section id="06--학습-및-검증-흐름-종합" class="level2">
+<details class="chapter-toggle"><summary class="chapter-summary"><h2>06 | 학습 및 검증 흐름 종합</h2>
+</summary><div class="chapter-body"><div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>강의 항목</th>
+<th>구조 파악 대상</th>
+<th>테스트 대상</th>
+</tr>
+</thead>
+<tbody>
+<tr class="requirement-summary"><td><a href="#requirements-3">3.0 요구사항 분석 및 기능 정의</a></td><td>문제 정의 → 기능 요구사항</td><td>FR-3-01 ~ FR-3-07 · 테스트 연계</td></tr><tr class="odd">
+<td>3.1 Topic 패키지 생성</td>
+<td>Publisher–Subscriber</td>
+<td>mover, status</td>
+</tr>
+<tr class="even">
+<td>3.2 Service 패키지 생성</td>
+<td>Client–Server</td>
+<td>work_server, work_client</td>
+</tr>
+<tr class="odd">
+<td>3.3 Topic, Service 패키지 실습</td>
+<td>위치 피드백 제어</td>
+<td>stop_at, status 연동</td>
+</tr>
+<tr class="requirement-summary"><td><a href="#requirements-4">4.0 요구사항 분석 및 기능 정의</a></td><td>문제 정의 → 기능 요구사항</td><td>FR-4-01 ~ FR-4-06 · 테스트 연계</td></tr><tr class="even">
+<td>4.1 rclpy</td>
+<td>Timer–Callback–spin</td>
+<td>ticker</td>
+</tr>
+<tr class="odd">
+<td>4.2 MultiThread, Executor</td>
+<td>Executor–Callback Group</td>
+<td>stop_at 지연 비교, ticker</td>
+</tr>
+<tr class="even">
+<td>4.3 Launch 프로그래밍</td>
+<td>다중 노드 실행</td>
+<td>carrier.launch.py</td>
+</tr>
+<tr class="requirement-summary"><td><a href="#requirements-5">5.0 요구사항 분석 및 기능 정의</a></td><td>문제 정의 → 기능 요구사항</td><td>FR-5-01 ~ FR-5-07 · 테스트 연계</td></tr><tr class="odd">
+<td>5.1 Action 패키지</td>
+<td>Goal–Feedback–Result–Cancel</td>
+<td>RotateAbsolute, MoveTo.action</td>
+</tr>
+<tr class="even">
+<td>5.2 Action 패키지 실습</td>
+<td>목표 이동 제어</td>
+<td>move_server, move_client</td>
+</tr>
+<tr class="odd">
+<td>5.3 Parameters 생성</td>
+<td>노드 설정 관리</td>
+<td>speed, tolerance</td>
+</tr>
+<tr class="requirement-summary"><td><a href="#requirements-6">6.0 요구사항 분석 및 기능 정의</a></td><td>문제 정의 → 기능 요구사항</td><td>FR-6-01 ~ FR-6-08 · 테스트 연계</td></tr><tr class="even">
+<td>6.1 운반량 집계</td>
+<td>Topic·Service·Action 통합</td>
+<td>reporter, tally, manager, watcher</td>
+</tr>
+<tr class="odd">
+<td>6.2 인터페이스 프로그래밍 실습</td>
+<td>Launch·YAML·파라미터</td>
+<td>범위 변경, AVG, 고정 데이터 검증</td>
+</tr>
+<tr class="requirement-summary"><td><a href="#requirements-7">7.0 요구사항 분석 및 기능 정의</a></td><td>문제 정의 → 기능 요구사항</td><td>FR-7-01 ~ FR-7-08 · 테스트 연계</td></tr><tr class="even">
+<td>7.1 주문 검수</td>
+<td>토픽 기반 상태 관리</td>
+<td>checker, scanner</td>
+</tr>
+<tr class="odd">
+<td>7.2 인터페이스 프로그래밍 실습</td>
+<td>Action 기반 상태 전이</td>
+<td>OrderBoard, CheckOrder, 완료·실패·초기화</td>
+</tr>
+</tbody>
+</table>
+</div><figure class="diagram"><div class="diagram-scroll"><svg role="img" aria-label="ROS2 구조도 17" width="265" height="577" viewbox="0.00 0.00 198.80 432.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d17-graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 418.4)">
+<title>G</title>
+<!-- A&#45;&gt;B -->
+<g id="d17-edge1" class="edge">
+<title>A-&gt;B</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M85,-367.65C85,-354.08 85,-335.03 85,-319.84"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="87.63,-319.8 85,-312.3 82.38,-319.8 87.63,-319.8"></polygon>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="d17-edge2" class="edge">
+<title>B-&gt;C</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M85,-275.65C85,-262.08 85,-243.03 85,-227.84"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="87.63,-227.8 85,-220.3 82.38,-227.8 87.63,-227.8"></polygon>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="d17-edge3" class="edge">
+<title>C-&gt;D</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M85,-183.65C85,-170.08 85,-151.03 85,-135.84"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="87.63,-135.8 85,-128.3 82.38,-135.8 87.63,-135.8"></polygon>
+</g>
+<!-- D&#45;&gt;E -->
+<g id="d17-edge4" class="edge">
+<title>D-&gt;E</title>
+<path fill="none" stroke="#367593" stroke-width="1.35" d="M85,-91.65C85,-78.08 85,-59.03 85,-43.84"></path>
+<polygon fill="#367593" stroke="#367593" stroke-width="1.35" points="87.63,-43.8 85,-36.3 82.38,-43.8 87.63,-43.8"></polygon>
+</g>
+<!-- A -->
+<g id="d17-node1" class="node">
+<title>A</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M149,-404C149,-404 21,-404 21,-404 15,-404 9,-398 9,-392 9,-392 9,-380 9,-380 9,-374 15,-368 21,-368 21,-368 149,-368 149,-368 155,-368 161,-374 161,-380 161,-380 161,-392 161,-392 161,-398 155,-404 149,-404"></path>
+<text text-anchor="middle" x="85" y="-382.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">3차시 · 통신 인터페이스</text>
+</g>
+<!-- B -->
+<g id="d17-node2" class="node">
+<title>B</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M145,-312C145,-312 25,-312 25,-312 19,-312 13,-306 13,-300 13,-300 13,-288 13,-288 13,-282 19,-276 25,-276 25,-276 145,-276 145,-276 151,-276 157,-282 157,-288 157,-288 157,-300 157,-300 157,-306 151,-312 145,-312"></path>
+<text text-anchor="middle" x="85" y="-290.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">4차시 · 콜백 실행 관리</text>
+</g>
+<!-- C -->
+<g id="d17-node3" class="node">
+<title>C</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M145,-220C145,-220 25,-220 25,-220 19,-220 13,-214 13,-208 13,-208 13,-196 13,-196 13,-190 19,-184 25,-184 25,-184 145,-184 145,-184 151,-184 157,-190 157,-196 157,-196 157,-208 157,-208 157,-214 151,-220 145,-220"></path>
+<text text-anchor="middle" x="85" y="-198.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">5차시 · 목표 기반 제어</text>
+</g>
+<!-- D -->
+<g id="d17-node4" class="node">
+<title>D</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M149,-128C149,-128 21,-128 21,-128 15,-128 9,-122 9,-116 9,-116 9,-104 9,-104 9,-98 15,-92 21,-92 21,-92 149,-92 149,-92 155,-92 161,-98 161,-104 161,-104 161,-116 161,-116 161,-122 155,-128 149,-128"></path>
+<text text-anchor="middle" x="85" y="-106.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">6차시 · 인터페이스 통합</text>
+</g>
+<!-- E -->
+<g id="d17-node5" class="node">
+<title>E</title>
+<path fill="#edf5fb" stroke="#8ab4cc" stroke-width="1.25" d="M158,-36C158,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 158,0 158,0 164,0 170,-6 170,-12 170,-12 170,-24 170,-24 170,-30 164,-36 158,-36"></path>
+<text text-anchor="middle" x="85" y="-14.9" font-family="Noto Sans CJK KR" font-size="12.00" fill="#16364c">7차시 · 상태 기반 작업 제어</text>
+</g>
+</g>
+</svg></div></figure>
+
+</div></details></section>
+</section>
+<div class="footer">ROS2 입문 3~7차시 · 요구사항 분석 및 통신 구조·테스트</div></main></div><script>
+document.querySelectorAll(".copy-btn").forEach(button=>button.addEventListener("click",async()=>{
+ const code=button.closest(".code-wrap").querySelector("code").textContent;
+ try{await navigator.clipboard.writeText(code)}catch(err){
+  const t=document.createElement("textarea");t.value=code;document.body.appendChild(t);t.select();
+  const ok=document.execCommand("copy");t.remove();if(!ok){button.textContent="복사 실패";return}
+ }
+ button.textContent="복사됨";setTimeout(()=>button.textContent="복사",1100)
+}));
+const links=[...document.querySelectorAll("nav a")];
+if("IntersectionObserver" in window){
+ const io=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){links.forEach(a=>a.classList.toggle("active",decodeURIComponent(a.hash.slice(1))===entry.target.id));}}},{rootMargin:"-10% 0px -75% 0px"});
+ for(const a of links){const el=document.getElementById(decodeURIComponent(a.hash.slice(1)));if(el)io.observe(el)}
+}
+
+const allToggles=()=>[...document.querySelectorAll("details.chapter-toggle, details.topic-toggle")];
+document.getElementById("expand-all").addEventListener("click",()=>allToggles().forEach(d=>d.open=true));
+document.getElementById("collapse-all").addEventListener("click",()=>allToggles().forEach(d=>d.open=false));
+function expandTarget(hash){
+ if(!hash||hash.length<2)return null;
+ let id;try{id=decodeURIComponent(hash.slice(1))}catch(e){id=hash.slice(1)}
+ const target=document.getElementById(id);if(!target)return null;
+ let p=target;while(p){if(p.tagName==="DETAILS")p.open=true;p=p.parentElement}
+ const own=target.querySelector(":scope > details");if(own)own.open=true;
+ return target;
+}
+document.addEventListener("click",event=>{
+ const a=event.target.closest("a[href^='#']");if(!a)return;
+ const hash=a.getAttribute("href");const t=expandTarget(hash);
+ if(t){event.preventDefault();history.pushState(null,"",hash);requestAnimationFrame(()=>t.scrollIntoView({block:"start",behavior:"smooth"}));}
+});
+window.addEventListener("hashchange",()=>{const t=expandTarget(location.hash);if(t)requestAnimationFrame(()=>t.scrollIntoView({block:"start"}))});
+if(location.hash){const t=expandTarget(location.hash);if(t)requestAnimationFrame(()=>t.scrollIntoView({block:"start"}))}
+let printState=null;
+window.addEventListener("beforeprint",()=>{printState=allToggles().map(d=>[d,d.open]);printState.forEach(([d])=>d.open=true)});
+window.addEventListener("afterprint",()=>{if(printState){printState.forEach(([d,open])=>d.open=open);printState=null}});
+</script></body></html>
