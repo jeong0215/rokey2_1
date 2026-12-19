@@ -67,6 +67,13 @@
     ]
   },
   {
+    "category": "ROS2",
+    "title": "ROS2 입문 3~7차시 | 요구사항 · 구조도 · 테스트 · 출력예시",
+    "path": "html모음집/ROS2_입문3_7시_복습.html",
+    "description": "ROS2 입문 3~7차시 | 요구사항 · 구조도 · 테스트 · 출력예시 학습 자료.",
+    "tags": []
+  },
+  {
     "category": "Git/GitHub",
     "title": "GitHub 실무 가이드",
     "path": "html모음집/github_guide.html",
