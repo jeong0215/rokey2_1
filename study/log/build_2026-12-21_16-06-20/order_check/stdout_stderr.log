@@ -1,0 +1,39 @@
+running egg_info
+creating ../../build/order_check/order_check.egg-info
+writing ../../build/order_check/order_check.egg-info/PKG-INFO
+writing dependency_links to ../../build/order_check/order_check.egg-info/dependency_links.txt
+writing entry points to ../../build/order_check/order_check.egg-info/entry_points.txt
+writing requirements to ../../build/order_check/order_check.egg-info/requires.txt
+writing top-level names to ../../build/order_check/order_check.egg-info/top_level.txt
+writing manifest file '../../build/order_check/order_check.egg-info/SOURCES.txt'
+reading manifest file '../../build/order_check/order_check.egg-info/SOURCES.txt'
+writing manifest file '../../build/order_check/order_check.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/kimjeong/study/build/order_check/build
+creating /home/kimjeong/study/build/order_check/build/lib
+creating /home/kimjeong/study/build/order_check/build/lib/order_check
+copying order_check/checker.py -> /home/kimjeong/study/build/order_check/build/lib/order_check
+copying order_check/scanner.py -> /home/kimjeong/study/build/order_check/build/lib/order_check
+copying order_check/__init__.py -> /home/kimjeong/study/build/order_check/build/lib/order_check
+running install
+running install_lib
+creating /home/kimjeong/study/install/order_check/lib/python3.12/site-packages/order_check
+copying /home/kimjeong/study/build/order_check/build/lib/order_check/checker.py -> /home/kimjeong/study/install/order_check/lib/python3.12/site-packages/order_check
+copying /home/kimjeong/study/build/order_check/build/lib/order_check/scanner.py -> /home/kimjeong/study/install/order_check/lib/python3.12/site-packages/order_check
+copying /home/kimjeong/study/build/order_check/build/lib/order_check/__init__.py -> /home/kimjeong/study/install/order_check/lib/python3.12/site-packages/order_check
+byte-compiling /home/kimjeong/study/install/order_check/lib/python3.12/site-packages/order_check/checker.py to checker.cpython-312.pyc
+byte-compiling /home/kimjeong/study/install/order_check/lib/python3.12/site-packages/order_check/scanner.py to scanner.cpython-312.pyc
+byte-compiling /home/kimjeong/study/install/order_check/lib/python3.12/site-packages/order_check/__init__.py to __init__.cpython-312.pyc
+running install_data
+creating /home/kimjeong/study/install/order_check/share/ament_index
+creating /home/kimjeong/study/install/order_check/share/ament_index/resource_index
+creating /home/kimjeong/study/install/order_check/share/ament_index/resource_index/packages
+copying resource/order_check -> /home/kimjeong/study/install/order_check/share/ament_index/resource_index/packages
+copying package.xml -> /home/kimjeong/study/install/order_check/share/order_check
+running install_egg_info
+Copying ../../build/order_check/order_check.egg-info to /home/kimjeong/study/install/order_check/lib/python3.12/site-packages/order_check-0.0.0-py3.12.egg-info
+running install_scripts
+Installing checker script to /home/kimjeong/study/install/order_check/lib/order_check
+Installing scanner script to /home/kimjeong/study/install/order_check/lib/order_check
+writing list of installed files to '/home/kimjeong/study/build/order_check/install.log'

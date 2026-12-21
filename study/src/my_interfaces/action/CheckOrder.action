@@ -1,0 +1,7 @@
+string order
+---
+bool complete
+int32 wrong
+---
+int32 filled
+int32 total

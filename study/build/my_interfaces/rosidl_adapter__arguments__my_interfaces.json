@@ -1,0 +1,7 @@
+{
+  "package_name": "my_interfaces",
+  "non_idl_tuples": [
+    "/home/kimjeong/study/src/my_interfaces:msg/OrderBoard.msg",
+    "/home/kimjeong/study/src/my_interfaces:action/CheckOrder.action"
+  ]
+}

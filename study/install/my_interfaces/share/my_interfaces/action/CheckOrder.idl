@@ -1,0 +1,22 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from my_interfaces/action/CheckOrder.action
+// generated code does not contain a copyright notice
+
+
+module my_interfaces {
+  module action {
+    struct CheckOrder_Goal {
+      string order;
+    };
+    struct CheckOrder_Result {
+      boolean complete;
+
+      int32 wrong;
+    };
+    struct CheckOrder_Feedback {
+      int32 filled;
+
+      int32 total;
+    };
+  };
+};

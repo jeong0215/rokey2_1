@@ -1,0 +1,3 @@
+[console_scripts]
+checker = order_check.checker:main
+scanner = order_check.scanner:main

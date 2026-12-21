@@ -1,0 +1,36 @@
+{
+  "type_description_msg": {
+    "type_description": {
+      "type_name": "my_interfaces/action/CheckOrder_Feedback",
+      "fields": [
+        {
+          "name": "filled",
+          "type": {
+            "type_id": 6,
+            "capacity": 0,
+            "string_capacity": 0,
+            "nested_type_name": ""
+          },
+          "default_value": ""
+        },
+        {
+          "name": "total",
+          "type": {
+            "type_id": 6,
+            "capacity": 0,
+            "string_capacity": 0,
+            "nested_type_name": ""
+          },
+          "default_value": ""
+        }
+      ]
+    },
+    "referenced_type_descriptions": []
+  },
+  "type_hashes": [
+    {
+      "type_name": "my_interfaces/action/CheckOrder_Feedback",
+      "hash_string": "RIHS01_15f5a1d77720dedc2dcde55e1e6904a0c6b528f9b12a3e188b0158428827e6a6"
+    }
+  ]
+}

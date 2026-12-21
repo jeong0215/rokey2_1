@@ -1,0 +1,22 @@
+[1.591s] Invoking command in '/home/kimjeong/study/src/order_check': AMENT_PREFIX_PATH=/home/kimjeong/study/install/my_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/kimjeong/study/install/my_interfaces:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/kimjeong/study/install/my_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/kimjeong/study/build/order_check/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/kimjeong/study/install/order_check/lib/python3.12/site-packages:/home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/order_check build --build-base /home/kimjeong/study/build/order_check/build install --record /home/kimjeong/study/build/order_check/install.log --install-scripts $base/lib/order_check --single-version-externally-managed install_data
+[2.123s] running egg_info
+[2.163s] writing ../../build/order_check/order_check.egg-info/PKG-INFO
+[2.164s] writing dependency_links to ../../build/order_check/order_check.egg-info/dependency_links.txt
+[2.164s] writing entry points to ../../build/order_check/order_check.egg-info/entry_points.txt
+[2.165s] writing requirements to ../../build/order_check/order_check.egg-info/requires.txt
+[2.165s] writing top-level names to ../../build/order_check/order_check.egg-info/top_level.txt
+[2.244s] reading manifest file '../../build/order_check/order_check.egg-info/SOURCES.txt'
+[2.245s] writing manifest file '../../build/order_check/order_check.egg-info/SOURCES.txt'
+[2.246s] running build
+[2.247s] running build_py
+[2.247s] running install
+[2.256s] running install_lib
+[2.302s] running install_data
+[2.302s] running install_egg_info
+[2.347s] removing '/home/kimjeong/study/install/order_check/lib/python3.12/site-packages/order_check-0.0.0-py3.12.egg-info' (and everything under it)
+[2.348s] Copying ../../build/order_check/order_check.egg-info to /home/kimjeong/study/install/order_check/lib/python3.12/site-packages/order_check-0.0.0-py3.12.egg-info
+[2.349s] running install_scripts
+[2.607s] Installing checker script to /home/kimjeong/study/install/order_check/lib/order_check
+[2.608s] Installing scanner script to /home/kimjeong/study/install/order_check/lib/order_check
+[2.609s] writing list of installed files to '/home/kimjeong/study/build/order_check/install.log'
+[2.673s] Invoked command in '/home/kimjeong/study/src/order_check' returned '0': AMENT_PREFIX_PATH=/home/kimjeong/study/install/my_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/kimjeong/study/install/my_interfaces:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/kimjeong/study/install/my_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/kimjeong/study/build/order_check/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/kimjeong/study/install/order_check/lib/python3.12/site-packages:/home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/order_check build --build-base /home/kimjeong/study/build/order_check/build install --record /home/kimjeong/study/build/order_check/install.log --install-scripts $base/lib/order_check --single-version-externally-managed install_data

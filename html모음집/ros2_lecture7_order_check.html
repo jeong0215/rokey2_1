@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROS2 기초 7차시 - 인터페이스 프로그래밍(응용_2) 정리</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #5b6472;
+      --line: #dbe3ee;
+      --accent: #1f6feb;
+      --accent2: #0f766e;
+      --warn: #b45309;
+      --danger: #b42318;
+      --ok: #1a7f37;
+      --code: #0f172a;
+      --codebg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 180px);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 60px; }
+    header.hero {
+      background: linear-gradient(135deg, #1f6feb 0%, #0f766e 100%);
+      color: #fff;
+      padding: 32px 28px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(31, 111, 235, 0.18);
+      margin-bottom: 24px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 2rem; line-height: 1.25; }
+    .hero p { margin: 6px 0; opacity: 0.95; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: #163b6d;
+      border-left: 5px solid var(--accent);
+      padding-left: 12px;
+    }
+    h3 { margin: 20px 0 10px; font-size: 1.08rem; color: #0f5132; }
+    h4 { margin: 14px 0 8px; font-size: 1rem; color: #334155; }
+    p { margin: 10px 0; }
+    ul, ol { margin: 8px 0 10px 22px; padding: 0; }
+    li { margin: 6px 0; }
+    .muted { color: var(--muted); }
+    .note, .warn, .ok, .danger {
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 14px 0;
+      border: 1px solid;
+    }
+    .note { background: #eff6ff; border-color: #bfdbfe; }
+    .warn { background: #fffbeb; border-color: #fde68a; }
+    .ok { background: #f0fdf4; border-color: #bbf7d0; }
+    .danger { background: #fef2f2; border-color: #fecaca; }
+    code, pre {
+      font-family: "D2Coding", "Consolas", "Menlo", monospace;
+      font-size: 0.94em;
+    }
+    code {
+      background: #eef2f7;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #0f172a;
+    }
+    pre {
+      background: #1e293b;
+      color: #e5eefb;
+      padding: 16px 18px;
+      border-radius: 12px;
+      overflow-x: auto;
+      line-height: 1.55;
+      margin: 12px 0;
+      border: 1px solid #334155;
+    }
+    pre code { background: transparent; padding: 0; color: inherit; }
+    .k { color: #93c5fd; }
+    .s { color: #86efac; }
+    .c { color: #94a3b8; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.96rem;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th { background: #f1f5f9; color: #1e3a5f; }
+    tr:nth-child(even) td { background: #fbfdff; }
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 14px 0;
+    }
+    .box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      min-width: 120px;
+      text-align: center;
+    }
+    .box strong { display: block; color: #1e40af; }
+    .arrow { font-size: 1.4rem; color: #64748b; font-weight: bold; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+    .pill {
+      display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+    }
+    .pill.topic { background:#dbeafe; color:#1d4ed8; }
+    .pill.action { background:#ede9fe; color:#6d28d9; }
+    .pill.param { background:#ffedd5; color:#c2410c; }
+    .pill.msg { background:#dcfce7; color:#166534; }
+    .filetree {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px;
+      font-family: "D2Coding", Consolas, monospace; white-space: pre; overflow-x: auto; line-height: 1.6;
+    }
+    .small { font-size: 0.93rem; }
+    footer { margin-top: 26px; color: var(--muted); font-size: 0.92rem; text-align: center; }
+    .toc a { color: #1d4ed8; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .toc li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <span class="badge">ROS2 기초</span>
+        <span class="badge">입문 7차시</span>
+        <span class="badge">인터페이스 프로그래밍(응용_2)</span>
+      </div>
+      <h1>주문 검수(Order Check)로 배우는 상태, 파라미터, 메시지, 액션</h1>
+      <p>PDF <code>TalkFile_강의_11기_ROS2_기초_1차시.pdf</code> (내용: 입문 7차시) 기반 정리 노트</p>
+      <p class="small">핵심 주제: 노드가 콜백 사이에 기억해야 할 <strong>상태(state)</strong>를 관리하고, 토픽/파라미터/커스텀 메시지/액션을 역할에 맞게 선택한다.</p>
+    </header>
+
+    <section class="card toc">
+      <h2>목차</h2>
+      <ol>
+        <li><a href="#goal">수업 목표와 시나리오</a></li>
+        <li><a href="#concept">핵심 개념 한눈에 보기</a></li>
+        <li><a href="#design">설계 판단: 무엇을 어디에 둘까?</a></li>
+        <li><a href="#structure">생성된 패키지/파일 구조</a></li>
+        <li><a href="#step7-1">7.1 주문 검수 (hangman) 단계별 구현</a></li>
+        <li><a href="#step7-2">7.2 인터페이스 프로그래밍 실습</a></li>
+        <li><a href="#code">최종 코드 설명 (7.2 완성본)</a></li>
+        <li><a href="#run">빌드/실행/테스트 명령어</a></li>
+        <li><a href="#debug">막혔을 때 보는 표</a></li>
+        <li><a href="#summary">차시 정리</a></li>
+        <li><a href="#annotated">주석으로 분석 (checker.py / scanner.py)</a></li>
+      </ol>
+    </section>
+
+    <section class="card" id="goal">
+      <h2>1. 수업 목표와 시나리오</h2>
+      <div class="grid">
+        <div class="note">
+          <h3 style="margin-top:0;">수업 목표</h3>
+          <ul>
+            <li>주문의 진행을 <strong>노드의 상태</strong>로 기억합니다.</li>
+            <li>허용 횟수는 <strong>파라미터</strong>로, 진행판은 <strong>메시지</strong>로 냅니다.</li>
+            <li>주문을 <strong>액션</strong>으로 받아 완료나 중단으로 끝냅니다.</li>
+          </ul>
+        </div>
+        <div class="ok">
+          <h3 style="margin-top:0;">창고 시나리오</h3>
+          <p>창고에서 주문 한 건 <code>cup 1, pen 2, box 1</code>을 상자에 채운다.</p>
+          <ul>
+            <li>품목을 넣을 때마다 스캔한다.</li>
+            <li>검수 노드(<code>checker</code>)가 남은 품목을 알려준다.</li>
+            <li>주문에 없는 품목(<code>mug</code>)이 계속 들어오면 사람을 불러야 한다.</li>
+          </ul>
+          <p><strong>핵심 질문:</strong> 로봇은 언제 멈추고 사람을 부를까? 그러려면 노드가 무엇을 기억해야 할까?</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="concept">
+      <h2>2. 핵심 개념 한눈에 보기</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>개념</th>
+            <th>이 강의에서의 의미</th>
+            <th>왜 필요한가</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>상태(state)</strong></td>
+            <td>콜백이 끝난 뒤에도 노드가 <code>self</code>에 들고 있는 값</td>
+            <td>스캔 하나만으로는 "주문이 얼마나 채워졌는지"를 알 수 없기 때문</td>
+          </tr>
+          <tr>
+            <td><strong>토픽(Topic)</strong></td>
+            <td>계속 들어오는 입력/여러 노드가 함께 보는 데이터의 통로</td>
+            <td>스캔 입력(<code>scanned_item</code>)과 진행판(<code>order_board</code>)에 적합</td>
+          </tr>
+          <tr>
+            <td><strong>파라미터(Parameter)</strong></td>
+            <td>노드를 실행할 때/실행 중 바꿀 수 있는 설정값</td>
+            <td>현장마다 다른 허용 횟수(<code>max_wrong</code>)를 코드 수정 없이 바꾸기 위해</td>
+          </tr>
+          <tr>
+            <td><strong>메시지(Message)</strong></td>
+            <td>필드 이름/타입이 정해진 데이터 형식</td>
+            <td>관제 화면이 <code>wrong_left</code>, <code>status</code> 같은 필드를 직접 읽게 하기 위해</td>
+          </tr>
+          <tr>
+            <td><strong>액션(Action)</strong></td>
+            <td>목표(Goal) + 진행(Feedback) + 결과(Result)가 있는 작업</td>
+            <td>주문 한 건은 시작/진행/끝이 있어 액션에 딱 맞음</td>
+          </tr>
+          <tr>
+            <td><strong>Executor</strong></td>
+            <td>콜백들을 실행해 주는 실행기</td>
+            <td>액션 실행 콜백이 돌면서도 스캔 콜백을 받아야 하므로 <code>MultiThreadedExecutor</code> 필요</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="design">
+      <h2>3. 설계 판단: 무엇을 어디에 둘까?</h2>
+      <h3>3-1. 상태 vs 입력</h3>
+      <table>
+        <thead>
+          <tr><th>값</th><th>구분</th><th>이유</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>주문서 (<code>order</code>)</td><td>상태</td><td>주문 한 건이 끝날 때까지 그대로 유지</td></tr>
+          <tr><td>남은 품목 (<code>left</code>)</td><td>상태</td><td>스캔마다 줄어들며 이어짐</td></tr>
+          <tr><td>틀린 횟수 (<code>wrong</code>)</td><td>상태</td><td>스캔마다 누적됨</td></tr>
+          <tr><td>스캔한 품목 (<code>msg.data</code>)</td><td>입력</td><td>스캔 때마다 새로 들어옴</td></tr>
+        </tbody>
+      </table>
+      <div class="warn">
+        <strong>중요:</strong> 다음 스캔이 와도 남아 있어야 하는 값은 <code>__init__</code>에서 <code>self.xxx</code>로 만들고, 콜백(<code>on_scan</code>)에서는 <em>수정만</em> 해야 합니다.
+        콜백 안에서 <code>self.left = list(self.order)</code>를 다시 만들면, 매번 주문이 초기화되어 진행이 늘지 않습니다.
+      </div>
+
+      <h3>3-2. 파라미터 / 액션 목표 / 메시지 / 토픽 선택</h3>
+      <table>
+        <thead>
+          <tr><th>값</th><th>선택</th><th>기준</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>허용 횟수</td><td><span class="pill param">파라미터</span> <code>max_wrong</code></td><td>현장마다 다르고 코드를 안 고치고 바꿔야 함</td></tr>
+          <tr><td>주문서</td><td><span class="pill action">액션 목표</span> <code>order</code></td><td>주문마다 다름</td></tr>
+          <tr><td>진행판</td><td><span class="pill msg">메시지</span> <code>OrderBoard</code></td><td>여러 화면이 필드(<code>board/wrong_left/status</code>)로 읽음</td></tr>
+          <tr><td>스캔한 품목</td><td><span class="pill topic">토픽</span> <code>/scanned_item</code></td><td>계속 들어오는 입력</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3-3. 완료/중단/취소 판단</h3>
+      <table>
+        <thead>
+          <tr><th>상황</th><th>끝내는 방법</th><th>누가 정하나</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>주문서를 다 채움</td><td><code>goal_handle.succeed()</code></td><td>서버(checker)</td></tr>
+          <tr><td>틀린 품목이 허용 횟수를 넘음</td><td><code>goal_handle.abort()</code></td><td>서버(checker)가 더 할 수 없다고 판단</td></tr>
+          <tr><td>관제 담당이 "그만하라" 요청</td><td>취소(cancel)</td><td>클라이언트 (이 예제에서는 취소 처리 미구현)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="structure">
+      <h2>4. 생성된 패키지/파일 구조</h2>
+      <p>PDF의 실습 흐름에 따라 <code>~/study/src</code> 아래에 두 패키지를 구성했습니다.</p>
+      <div class="filetree">/home/kimjeong/study/src/
+├── order_check/                      # ament_python 패키지 (노드 2개)
+│   ├── package.xml
+│   ├── setup.py
+│   ├── setup.cfg
+│   ├── resource/
+│   │   └── order_check
+│   └── order_check/
+│       ├── __init__.py
+│       ├── checker.py                # 검수 노드 (상태/파라미터/액션서버/퍼블리셔/서브스크라이버)
+│       └── scanner.py                # 입력 노드 (품목 입력 + 진행판 수신)
+├── my_interfaces/                    # ament_cmake 인터페이스 패키지
+│   ├── package.xml
+│   ├── CMakeLists.txt
+│   ├── msg/
+│   │   └── OrderBoard.msg            # 진행판 메시지
+│   └── action/
+│       └── CheckOrder.action         # 주문 검수 액션
+└── ros2_lecture7_order_check.html    # 본 정리 문서</div>
+
+      <div class="note">
+        <strong>패키지 역할 분리:</strong> <code>my_interfaces</code>는 "데이터 형식(메시지/액션)"만 정의하고, <code>order_check</code>는 그 형식을 사용하는 "실행 노드"를 담습니다. 인터페이스를 별도 패키지로 두면 다른 패키지에서도 재사용하기 쉽습니다.
+      </div>
+    </section>
+
+    <section class="card" id="step7-1">
+      <h2>5. 7.1 주문 검수 (hangman) 단계별 구현</h2>
+      <p class="muted">"hangman" 비유: 틀린 입력이 누적되다가 허용 횟수를 넘으면 끝나는 구조. 여기서는 주문에 없는 품목이 그 역할.</p>
+
+      <h3>5-1. 패키지 생성</h3>
+      <pre><code>cd ~/ros2_ws/src
+ros2 pkg create --build-type ament_python --license Apache-2.0 order_check \
+  --dependencies rclpy std_msgs my_interfaces</code></pre>
+      <ul>
+        <li><code>rclpy</code>: 파이썬 ROS2 클라이언트 라이브러리</li>
+        <li><code>std_msgs</code>: <code>String</code> 같은 기본 메시지</li>
+        <li><code>my_interfaces</code>: 직접 만든 <code>OrderBoard</code>, <code>CheckOrder</code></li>
+      </ul>
+
+      <h3>5-2. checker 1판: 스캔을 받아 로그로 출력</h3>
+      <p>가장 작은 동작부터 확인합니다. 구독만 되는지 먼저 테스트.</p>
+      <pre><code>class Checker(Node):
+    def __init__(self):
+        super().__init__('checker')
+        self.create_subscription(String, 'scanned_item', self.on_scan, 10)
+
+    def on_scan(self, msg):
+        self.get_logger().info(f'스캔: {msg.data}')</code></pre>
+      <pre><code># 터미널 A
+ros2 run order_check checker
+# 터미널 B
+ros2 topic pub --once /scanned_item std_msgs/msg/String "{data: cup}"</code></pre>
+
+      <h3>5-3. checker 2판: 상태(주문서/남은품목/틀린횟수) 추가</h3>
+      <pre><code># __init__에 상태 추가
+self.order = ['cup', 'pen', 'pen', 'box']
+self.left = list(self.order)   # 복사본! (order는 원본 유지)
+self.wrong = 0
+
+# on_scan: 맞으면 지우고, 틀리면 wrong 증가
+def on_scan(self, msg):
+    item = msg.data
+    if item in self.left:
+        self.left.remove(item)          # 앞에서부터 처음 맞는 1개 제거
+        self.get_logger().info(f'채움: {item}')
+    else:
+        self.wrong += 1
+        self.get_logger().info(f'틀림 {self.wrong}: {item}')
+    done = len(self.order) - len(self.left)
+    rest = ' '.join(self.left)
+    self.get_logger().info(f'진행: {done}/{len(self.order)} 남은 것: {rest}')</code></pre>
+      <div class="note">
+        <strong><code>list(self.order)</code>로 복사하는 이유:</strong> 파이썬에서 <code>self.left = self.order</code>로 대입하면 같은 리스트를 가리킵니다. <code>left</code>에서 지우면 <code>order</code>도 같이 줄어들어 전체 개수/원본 주문을 잃습니다.
+      </div>
+
+      <h3>5-4. 흔한 실수: 상태를 콜백 안에서 만들면?</h3>
+      <div class="danger">
+        <p><strong>실수:</strong> <code>on_scan</code> 첫 줄에 <code>self.left = list(self.order)</code>를 넣으면?</p>
+        <p><strong>결과:</strong> 스캔 콜백이 불릴 때마다 남은 품목이 "처음 주문"으로 초기화됩니다. pen을 두 번 보내도 진행이 <code>1/4</code>에서 안 늘어납니다(오류 메시지도 안 남).</p>
+        <p><strong>원칙:</strong> 상태는 <code>__init__</code>에서 한 번 만들고, 콜백은 고치기만 한다.</p>
+      </div>
+
+      <h3>5-5. checker 3판: 진행판을 토픽으로 발행</h3>
+      <p>여러 화면(작업자/관제)이 같은 진행을 봐야 하므로 토픽으로 발행합니다.</p>
+      <pre><code># __init__
+self.pub = self.create_publisher(String, 'order_board', 10)
+
+def board(self):
+    done = len(self.order) - len(self.left)
+    rest = ' '.join(self.left)
+    return (f'진행: {done}/{len(self.order)} '
+            f'남은 것: {rest} 틀림: {self.wrong}')
+
+def publish_board(self):
+    msg = String()
+    msg.data = self.board()
+    self.pub.publish(msg)
+    self.get_logger().info(msg.data)</code></pre>
+      <p><code>on_scan</code> 끝에서 <code>self.publish_board()</code>를 호출합니다.</p>
+      <div class="ok">
+        <strong>관찰 포인트:</strong> 터미널 2개에서 <code>ros2 topic echo /order_board</code>를 켜면 Subscription count가 2가 되고, 스캔 1번에 두 화면이 동시에 갱신됩니다.
+      </div>
+
+      <h3>5-6. checker 4판: 완료(complete) 판정</h3>
+      <pre><code># __init__
+self.status = 'checking'
+
+# on_scan 맨 위
+if self.status != 'checking':
+    return   # 이미 끝난 주문은 무시
+
+# on_scan 끝 (publish 전)
+if not self.left:
+    self.status = 'complete'
+    self.get_logger().info('완료')</code></pre>
+      <p><code>not self.left</code>는 리스트가 비어 있으면 참입니다. 완료 후 들어오는 스캔은 조용히 무시됩니다.</p>
+
+      <h3>5-7. scanner 1판: 사람이 품목을 입력하는 노드</h3>
+      <p>실제 스캐너 대신 키보드 입력을 토픽으로 발행합니다.</p>
+      <pre><code>class Scanner(Node):
+    def __init__(self):
+        super().__init__('scanner')
+        self.pub = self.create_publisher(String, 'scanned_item', 10)
+
+def main():
+    rclpy.init()
+    node = Scanner()
+    try:
+        while rclpy.ok():
+            msg = String()
+            msg.data = input('품목: ')
+            node.pub.publish(msg)
+    except (KeyboardInterrupt, EOFError, ExternalShutdownException):
+        pass
+    finally:
+        rclpy.try_shutdown()</code></pre>
+      <p><code>setup.py</code>의 <code>console_scripts</code>에 <code>'scanner = order_check.scanner:main',</code>를 추가하고 빌드합니다.</p>
+
+      <h3>5-8. scanner 2판: 진행판도 받기 (spin_once)</h3>
+      <div class="warn">
+        <strong>문제:</strong> scanner에 구독을 추가해도 <code>input()</code>이 블로킹이라 콜백이 처리되지 않습니다.<br/>
+        <strong>해결:</strong> 발행 후 <code>rclpy.spin_once(node, timeout_sec=1.0)</code>를 호출해 쌓인 콜백을 한 번 처리합니다.
+      </div>
+      <pre><code># __init__에 구독 추가
+self.create_subscription(String, 'order_board', self.on_board, 10)
+
+def on_board(self, msg):
+    print(msg.data)
+
+# main 루프 안: publish 후
+node.pub.publish(msg)
+rclpy.spin_once(node, timeout_sec=1.0)</code></pre>
+
+      <h3>5-9. checker 5판(7.1 마지막): 허용 횟수 초과 시 중단(aborted)</h3>
+      <pre><code># __init__
+self.max_wrong = 2
+
+# on_scan (틀린 경우)
+self.wrong += 1
+self.get_logger().info(f'틀림 {self.wrong}: {item}')
+if self.wrong > self.max_wrong:
+    self.status = 'aborted'
+    self.get_logger().info('중단: 사람을 부릅니다')</code></pre>
+      <p>확인: <code>cup, mug, mug, mug, box</code> 입력 시 셋째 <code>mug</code>에서 중단되고, 이후 <code>box</code>는 무시됩니다.</p>
+
+      <div class="ok">
+        <h4 style="margin-top:0;">7.1 핵심 포인트</h4>
+        <ul>
+          <li>상태(<code>order, left, wrong, status</code>)는 <code>self</code>에 보관한다.</li>
+          <li>상태 초기화는 <code>__init__</code>에서 한 번, 콜백은 갱신만 한다.</li>
+          <li>여러 화면이 같이 봐야 하는 정보는 토픽으로 발행한다.</li>
+          <li>입력을 받는 루프(<code>input</code>)에서는 <code>spin_once</code>로 콜백을 수동 처리한다.</li>
+          <li>끝난 상태(<code>complete/aborted</code>)에서는 입력을 무시한다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" id="step7-2">
+      <h2>6. 7.2 인터페이스 프로그래밍 실습</h2>
+      <p>7.1의 동작을 실제 운영에 맞게 다듬습니다: 설정은 파라미터로, 진행판은 구조화된 메시지로, 주문 한 건의 생명주기는 액션으로 표현합니다.</p>
+
+      <h3>6-1. checker 5판(실습): <code>max_wrong</code>를 파라미터로</h3>
+      <pre><code># __init__ (self.wrong = 0 아래)
+self.declare_parameter('max_wrong', 2)                       # 기본값 2
+self.max_wrong = self.get_parameter('max_wrong').value       # 값 읽기</code></pre>
+      <pre><code># 실행 시 값 바꾸기
+ros2 run order_check checker --ros-args -p max_wrong:=1
+
+# 현재 값 확인
+ros2 param get /checker max_wrong
+# Integer value is: 1</code></pre>
+      <p>코드를 고치지 않고 현장별 허용 횟수를 바꿀 수 있습니다.</p>
+
+      <h3>6-2. OrderBoard 메시지 정의</h3>
+      <p>글(String) 한 줄 대신 필드가 있는 메시지로 바꾸면, 받는 쪽이 파싱 없이 필요한 값만 읽을 수 있습니다.</p>
+      <pre><code># ~/ros2_ws/src/my_interfaces/msg/OrderBoard.msg
+string board
+int32 wrong_left
+string status</code></pre>
+      <ul>
+        <li><code>board</code>: 사람이 읽는 진행 문장</li>
+        <li><code>wrong_left</code>: 남은 허용 횟수 (<code>max(0, max_wrong - wrong)</code>)</li>
+        <li><code>status</code>: <code>waiting</code> / <code>checking</code> / <code>complete</code> / <code>aborted</code></li>
+      </ul>
+      <p><code>CMakeLists.txt</code>의 <code>rosidl_generate_interfaces</code>에 추가:</p>
+      <pre><code>rosidl_generate_interfaces(${PROJECT_NAME}
+  "msg/OrderBoard.msg"
+  "action/CheckOrder.action"
+  DEPENDENCIES
+)</code></pre>
+      <pre><code>cd ~/ros2_ws
+colcon build --packages-select my_interfaces
+source install/setup.bash
+ros2 interface show my_interfaces/msg/OrderBoard</code></pre>
+
+      <h3>6-3. checker 6판: OrderBoard로 발행</h3>
+      <pre><code>from my_interfaces.msg import OrderBoard
+
+# __init__
+self.pub = self.create_publisher(OrderBoard, 'order_board', 10)
+
+def board(self):
+    done = len(self.order) - len(self.left)
+    rest = ' '.join(self.left)
+    return f'진행: {done}/{len(self.order)} 남은 것: {rest}'
+
+def publish_board(self):
+    msg = OrderBoard()
+    msg.board = self.board()
+    msg.wrong_left = max(0, self.max_wrong - self.wrong)
+    msg.status = self.status
+    self.pub.publish(msg)
+    self.get_logger().info(msg.board)</code></pre>
+      <div class="note">
+        <strong>관제 화면에서 숫자만 보기:</strong> <code>ros2 topic echo --field wrong_left /order_board</code> → <code>2, 1, 0</code>처럼 필드 하나만 골라 받을 수 있습니다.
+      </div>
+
+      <h3>6-4. scanner 3판: OrderBoard 구독</h3>
+      <pre><code>from my_interfaces.msg import OrderBoard
+
+self.create_subscription(OrderBoard, 'order_board', self.on_board, 10)
+
+def on_board(self, msg):
+    print(f'{msg.board} | 남은 허용: {msg.wrong_left} | {msg.status}')</code></pre>
+
+      <h3>6-5. CheckOrder 액션 정의</h3>
+      <p>주문 한 건은 "시작(주문서) - 진행(채운 수) - 끝(완료/중단)"이 있으므로 액션이 적합합니다.</p>
+      <pre><code># ~/ros2_ws/src/my_interfaces/action/CheckOrder.action
+string order          # Goal: 주문서 ("cup pen pen box")
+---
+bool complete         # Result: 완료 여부
+int32 wrong           # Result: 틀린 횟수
+---
+int32 filled          # Feedback: 채운 개수
+int32 total           # Feedback: 전체 개수</code></pre>
+      <div class="flow">
+        <div class="box"><strong>Goal</strong>order (주문서)</div>
+        <div class="arrow">→</div>
+        <div class="box"><strong>Feedback</strong>filled / total (0.5초마다)</div>
+        <div class="arrow">→</div>
+        <div class="box"><strong>Result</strong>complete / wrong</div>
+      </div>
+      <pre><code>colcon build --packages-select my_interfaces
+source install/setup.bash
+ros2 interface show my_interfaces/action/CheckOrder</code></pre>
+
+      <h3>6-6. checker 7판: 액션 서버 추가 (진행 보고 + 완료)</h3>
+      <pre><code>import time
+from rclpy.action import ActionServer
+from my_interfaces.action import CheckOrder
+
+# __init__ (주문은 액션으로 받으므로 초기 상태는 waiting)
+self.order = []
+self.left = []
+self.wrong = 0
+self.declare_parameter('max_wrong', 2)
+self.status = 'waiting'
+# ... subscription/publisher ...
+ActionServer(self, CheckOrder, 'check_order', self.on_goal)</code></pre>
+      <pre><code>def on_goal(self, goal_handle):
+    self.order = goal_handle.request.order.split()  # "cup pen pen box" -> 리스트
+    self.left = list(self.order)
+    self.wrong = 0
+    self.status = 'checking'
+    self.max_wrong = self.get_parameter('max_wrong').value  # 주문 시작 시점에 읽음
+    self.publish_board()
+
+    feedback = CheckOrder.Feedback()
+    feedback.total = len(self.order)
+    while self.left:
+        time.sleep(0.5)
+        feedback.filled = len(self.order) - len(self.left)
+        goal_handle.publish_feedback(feedback)
+    goal_handle.succeed()
+    result = CheckOrder.Result()
+    result.complete = True
+    result.wrong = self.wrong
+    return result</code></pre>
+
+      <h3>6-7. checker 8판: 중단(abort) + MultiThreadedExecutor</h3>
+      <p>두 가지 중요한 보완이 들어갑니다.</p>
+      <div class="warn">
+        <p><strong>문제 1:</strong> <code>on_goal</code>이 <code>while</code> 루프를 도는 동안 <code>rclpy.spin()</code>(단일 스레드)이면 <code>on_scan</code> 콜백이 처리되지 않습니다. 즉, 스캔을 받아도 상태가 안 바뀝니다.</p>
+        <p><strong>해결:</strong> <code>MultiThreadedExecutor</code>를 사용해 액션 실행과 구독 콜백이 동시에 처리되게 합니다.</p>
+      </div>
+      <pre><code># while 루프 안에 중단 처리 추가
+while self.left:
+    if self.status == 'aborted':        # on_scan이 aborted로 바꿨으면
+        goal_handle.abort()
+        result = CheckOrder.Result()
+        result.complete = False
+        result.wrong = self.wrong
+        return result
+    time.sleep(0.5)
+    feedback.filled = len(self.order) - len(self.left)
+    goal_handle.publish_feedback(feedback)</code></pre>
+      <pre><code># main: MultiThreadedExecutor
+from rclpy.executors import ExternalShutdownException, MultiThreadedExecutor
+
+def main():
+    rclpy.init()
+    node = Checker()
+    executor = MultiThreadedExecutor()
+    executor.add_node(node)
+    try:
+        executor.spin()
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        rclpy.try_shutdown()</code></pre>
+
+      <h3>6-8. 빈 주문 처리 / 마지막 틀림 기록</h3>
+      <div class="two">
+        <div>
+          <h4>빈 주문은 곧바로 ABORT</h4>
+          <p><code>order: ''</code>이면 <code>split()</code> 결과가 빈 리스트입니다. 그대로 두면 "다 채운 것"처럼 성공 처리될 수 있으므로 즉시 중단합니다.</p>
+          <pre><code>self.max_wrong = self.get_parameter('max_wrong').value
+if not self.left:
+    self.status = 'aborted'
+    self.publish_board()
+    goal_handle.abort()
+    return CheckOrder.Result()</code></pre>
+        </div>
+        <div>
+          <h4>마지막 틀림 품목을 진행판에 남기기</h4>
+          <p>중단 시 무엇을 빼야 하는지 바로 보이게 합니다(인터페이스 변경 없음).</p>
+          <pre><code># on_goal
+self.last_wrong = ''
+
+# on_scan (틀림일 때)
+self.last_wrong = item
+
+# board()
+text = f'진행: {done}/{len(self.order)} 남은 것: {rest}'
+if self.status == 'aborted':
+    text += f' 마지막 틀림: {self.last_wrong}'
+return text</code></pre>
+        </div>
+      </div>
+
+      <h3>6-9. 중요한 타이밍 이슈 2가지</h3>
+      <table>
+        <thead>
+          <tr><th>질문</th><th>관찰</th><th>이유/원칙</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>새 주문 받을 때 <code>self.wrong = 0</code>을 빼면?</td>
+            <td>이전 주문의 틀린 횟수가 남아, 새 주문에서 첫 틀림에 바로 중단될 수 있음</td>
+            <td><strong>주문마다 0에서 시작하는 값은 <code>on_goal</code>에서 초기화</strong></td>
+          </tr>
+          <tr>
+            <td>주문 도중 <code>max_wrong</code>를 <code>param set</code>으로 바꾸면?</td>
+            <td>현재 진행 중인 주문에는 반영되지 않고, 다음 주문부터 반영됨</td>
+            <td><code>on_goal</code>이 주문 시작 시 <code>max_wrong</code>를 한 번 읽기 때문. (현재 주문에도 반영하려면 읽는 시점을 바꿔야 함)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="code">
+      <h2>7. 최종 코드 설명 (7.2 완성본)</h2>
+
+      <h3>7-1. <code>my_interfaces/msg/OrderBoard.msg</code></h3>
+      <pre><code>string board
+int32 wrong_left
+string status</code></pre>
+      <p>관제 화면이 글 전체를 파싱하지 않고 <code>wrong_left</code>, <code>status</code>를 바로 구독/필터링할 수 있게 합니다.</p>
+
+      <h3>7-2. <code>my_interfaces/action/CheckOrder.action</code></h3>
+      <pre><code>string order
+---
+bool complete
+int32 wrong
+---
+int32 filled
+int32 total</code></pre>
+      <p>목표(주문서), 결과(성공/실패+틀린횟수), 피드백(진행률)을 분리합니다.</p>
+
+      <h3>7-3. <code>order_check/order_check/checker.py</code> (핵심)</h3>
+      <p>핵심 역할을 한 줄씩 요약하면:</p>
+      <table>
+        <thead><tr><th>구성</th><th>코드</th><th>의미</th></tr></thead>
+        <tbody>
+          <tr><td>상태 보관</td><td><code>self.order/left/wrong/status/last_wrong</code></td><td>콜백 사이에 이어지는 주문 진행 상태</td></tr>
+          <tr><td>파라미터</td><td><code>declare_parameter('max_wrong', 2)</code></td><td>현장별 허용 횟수 설정</td></tr>
+          <tr><td>스캔 입력</td><td><code>create_subscription(String, 'scanned_item', ...)</code></td><td>품목이 들어올 때마다 <code>on_scan</code> 호출</td></tr>
+          <tr><td>진행판 출력</td><td><code>create_publisher(OrderBoard, 'order_board', ...)</code></td><td>여러 화면에 상태 브로드캐스트</td></tr>
+          <tr><td>액션 서버</td><td><code>ActionServer(..., 'check_order', self.on_goal)</code></td><td>주문 한 건의 목표/피드백/결과 처리</td></tr>
+          <tr><td>동시 처리</td><td><code>MultiThreadedExecutor</code></td><td>on_goal 루프 중에도 on_scan이 동작</td></tr>
+        </tbody>
+      </table>
+
+      <h4>on_scan 흐름 (스캔 1건 처리)</h4>
+      <ol>
+        <li><code>checking</code> 상태가 아니면 무시.</li>
+        <li>품목이 <code>left</code>에 있으면 제거(채움), 없으면 <code>wrong++</code> 및 <code>last_wrong</code> 기록.</li>
+        <li><code>wrong &gt; max_wrong</code>이면 <code>status='aborted'</code>.</li>
+        <li><code>left</code>가 비었으면 <code>status='complete'</code>.</li>
+        <li>진행판 발행.</li>
+      </ol>
+
+      <h4>on_goal 흐름 (주문 1건 처리)</h4>
+      <ol>
+        <li>목표 주문서를 파싱하고 상태를 초기화(<code>wrong=0, last_wrong='', status='checking'</code>).</li>
+        <li>시작 시점의 <code>max_wrong</code> 파라미터를 읽음.</li>
+        <li>빈 주문이면 즉시 <code>abort</code>.</li>
+        <li>남은 품목이 있는 동안 0.5초마다 피드백(<code>filled/total</code>) 발행.</li>
+        <li>도중 <code>aborted</code> 감지 시 <code>abort</code> 결과 반환.</li>
+        <li>모두 채워지면 <code>succeed</code> 결과 반환.</li>
+      </ol>
+
+      <h3>7-4. <code>order_check/order_check/scanner.py</code></h3>
+      <p>입력 노드. <code>input()</code>으로 품목을 받아 <code>/scanned_item</code>에 publish하고, <code>spin_once</code>로 <code>/order_board</code> 구독 콜백을 처리해 화면에 출력합니다.</p>
+      <div class="note">
+        <strong>왜 spin_once인가?</strong> <code>rclpy.spin(node)</code>는 블로킹 루프라 <code>input()</code>을 같이 쓸 수 없습니다. 그래서 "입력 1회 → publish → 콜백 1회 처리"를 직접 반복합니다.
+      </div>
+    </section>
+
+    <section class="card" id="run">
+      <h2>8. 빌드 / 실행 / 테스트 명령어</h2>
+
+      <h3>8-1. 빌드 (워크스페이스 루트에서)</h3>
+      <pre><code>cd ~/ros2_ws
+colcon build --packages-select my_interfaces
+source install/setup.bash
+
+colcon build --packages-select order_check
+source install/setup.bash</code></pre>
+      <p class="muted">※ <code>order_check</code>가 <code>my_interfaces</code>를 import하므로 인터페이스를 먼저 빌드하고 source해야 합니다. (이 저장소에서는 <code>~/study/src</code>에 패키지 소스가 준비되어 있으니, 실제 사용 시 <code>~/ros2_ws/src</code>로 복사/링크 후 빌드하세요.)</p>
+
+      <h3>8-2. 기본 실행 (완료 케이스)</h3>
+      <table>
+        <thead><tr><th>터미널</th><th>명령</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td><code>ros2 run order_check checker</code></td></tr>
+          <tr><td>B</td><td><code>ros2 run order_check scanner</code> (cup, pen, pen, box 입력)</td></tr>
+          <tr><td>C</td><td><code>ros2 action send_goal --feedback /check_order my_interfaces/action/CheckOrder "{order: \"cup pen pen box\"}"</code></td></tr>
+          <tr><td>D (선택)</td><td><code>ros2 topic echo /order_board</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>8-3. 파라미터로 허용 횟수 변경</h3>
+      <pre><code>ros2 run order_check checker --ros-args -p max_wrong:=1
+ros2 param get /checker max_wrong
+# 실행 중 변경 (다음 주문부터 반영)
+ros2 param set /checker max_wrong 4</code></pre>
+
+      <h3>8-4. 관제 화면에서 특정 필드만 보기</h3>
+      <pre><code>ros2 topic echo --field wrong_left /order_board
+# 2 / 1 / 0 ...</code></pre>
+
+      <h3>8-5. 중단 케이스</h3>
+      <pre><code># 주문 전송 후 scanner에서: cup, mug, mug, mug 입력
+# 결과: ABORTED, complete: false, wrong: 3
+# 진행판: status: aborted, 마지막 틀림: mug</code></pre>
+
+      <h3>8-6. 빈 주문 케이스</h3>
+      <pre><code>ros2 action send_goal /check_order my_interfaces/action/CheckOrder "{order: ''}"
+# 결과: ABORTED, complete: false, wrong: 0</code></pre>
+
+      <h3>8-7. 유용한 확인 명령</h3>
+      <pre><code>ros2 action list -t
+# /check_order [my_interfaces/action/CheckOrder]
+
+ros2 topic info /order_board
+# Publisher count / Subscription count 확인
+
+ros2 interface show my_interfaces/msg/OrderBoard
+ros2 interface show my_interfaces/action/CheckOrder</code></pre>
+    </section>
+
+    <section class="card" id="debug">
+      <h2>9. 막혔을 때 보는 표</h2>
+      <table>
+        <thead>
+          <tr><th>증상</th><th>원인</th><th>고칠 곳</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>진행이 늘지 않는다 (매번 1/4)</td>
+            <td>상태(<code>left</code>)를 콜백 안에서 새로 만들었다</td>
+            <td><code>self.left = list(self.order)</code>를 <code>__init__</code>(또는 on_goal)에서 한 번만 만든다</td>
+          </tr>
+          <tr>
+            <td>진행 보고/완료가 안 되고 스캔도 반응이 이상하다</td>
+            <td>액션 실행 콜백이 단일 스레드를 점유했다</td>
+            <td><code>main</code>을 <code>MultiThreadedExecutor</code>로 바꾼다</td>
+          </tr>
+          <tr>
+            <td>새 주문이 바로 중단된다</td>
+            <td>앞 주문의 <code>wrong</code> 값이 남아 있다</td>
+            <td><code>on_goal</code>에서 <code>self.wrong = 0</code> (그리고 <code>last_wrong</code>도 초기화)</td>
+          </tr>
+          <tr>
+            <td><code>param set</code>이 지금 주문에 안 먹는다</td>
+            <td><code>max_wrong</code>를 주문 시작 시 한 번만 읽는다</td>
+            <td>의도된 동작. 다음 주문부터 반영됨 (즉시 반영하려면 읽는 시점/로직 변경 필요)</td>
+          </tr>
+          <tr>
+            <td>새 인터페이스가 안 보인다</td>
+            <td>빌드 후 환경을 source하지 않았다</td>
+            <td><code>source install/setup.bash</code> (인터페이스 빌드 후, 노드 빌드/실행 전)</td>
+          </tr>
+          <tr>
+            <td>주문 도중 Ctrl+C 시 "Failed to publish feedback"이 나온다</td>
+            <td>종료 중에 피드백 publish를 시도했다</td>
+            <td>종료 과정의 표시일 수 있으며 보통 오류 아님</td>
+          </tr>
+          <tr>
+            <td>scanner 화면에 진행판이 안 나온다</td>
+            <td><code>input()</code>이 블로킹이라 콜백이 안 돈다</td>
+            <td>publish 후 <code>rclpy.spin_once(node, timeout_sec=1.0)</code> 호출</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+
+    <section class="card" id="annotated">
+      <h2>11. 주석으로 분석 (checker.py / scanner.py)</h2>
+      <p>아래는 <code>src/order_check/order_check/checker.py</code>, <code>scanner.py</code> 최종본(7.2)의 <strong>모든 줄</strong>에 대해 한 줄씩 의미를 붙인 해설입니다. (주석/설명은 코드 이해를 돕기 위한 것으로, 실제 파일 내용은 위 7절 코드와 동일합니다.)</p>
+
+      <h3>11-1. checker.py 줄별 주석</h3>
+      <pre><code>import time
+# time 모듈: 액션 실행 중 피드백을 주기적으로 보내기 위해 sleep(0.5) 사용.
+
+import rclpy
+# rclpy: ROS2 파이썬 클라이언트 라이브러리. init/spin/shutdown 등 ROS 기본 기능 제공.
+
+from rclpy.action import ActionServer
+# ActionServer: 액션 서버를 만드는 클래스. 목표 수신/피드백/결과 반환을 처리.
+
+from rclpy.executors import ExternalShutdownException, MultiThreadedExecutor
+# ExternalShutdownException: 외부 종료(shutdown) 시 발생할 수 있는 예외.
+# MultiThreadedExecutor: 여러 콜백을 여러 스레드에서 처리할 수 있는 실행기.
+
+from rclpy.node import Node
+# Node: ROS2 노드의 기본 클래스. checker는 이 클래스를 상속해 만든다.
+
+from std_msgs.msg import String
+# String: std_msgs의 기본 문자열 메시지 타입. /scanned_item 토픽에 사용.
+
+from my_interfaces.action import CheckOrder
+# CheckOrder: 직접 만든 액션 인터페이스(Goal/Result/Feedback). 주문 한 건 처리에 사용.
+
+from my_interfaces.msg import OrderBoard
+# OrderBoard: 직접 만든 메시지 인터페이스. 진행판(board/wrong_left/status) 발행에 사용.
+
+
+class Checker(Node):
+# Checker 클래스 정의. Node를 상속하므로 ROS2 노드로 동작한다.
+
+    def __init__(self):
+    # 생성자: 노드가 만들어질 때 한 번 실행. 상태/통신 객체를 여기서 초기화한다.
+
+        super().__init__('checker')
+        # 부모(Node) 생성자 호출. 노드 이름을 'checker'로 등록.
+
+        self.order = []
+        # 상태: 현재 주문서 전체 목록(예: ['cup','pen','pen','box']). 처음엔 빈 리스트.
+
+        self.left = []
+        # 상태: 아직 채우지 못한 남은 품목 목록. 스캔이 맞을 때마다 하나씩 줄어든다.
+
+        self.wrong = 0
+        # 상태: 지금 주문에서 틀린(주문에 없는) 품목을 스캔한 누적 횟수.
+
+        self.declare_parameter('max_wrong', 2)
+        # 파라미터 선언: max_wrong(허용 틀림 횟수) 기본값을 2로 등록.
+
+        self.status = 'waiting'
+        # 상태: 현재 노드 상태. waiting(대기) / checking(검수중) / complete(완료) / aborted(중단).
+
+        self.create_subscription(
+        # 구독자(Subscriber) 생성 시작.
+
+            String, 'scanned_item', self.on_scan, 10)
+            # String 타입, 토픽 이름 /scanned_item, 콜백 on_scan, 큐 깊이 10.
+
+        self.pub = self.create_publisher(
+        # 퍼블리셔(Publisher) 생성 시작. self.pub에 저장해 나중에 publish_board()에서 사용.
+
+            OrderBoard, 'order_board', 10)
+            # OrderBoard 타입, 토픽 이름 /order_board, 큐 깊이 10.
+
+        ActionServer(self, CheckOrder, 'check_order', self.on_goal)
+        # 액션 서버 생성: 이 노드(self)에 CheckOrder 타입, 액션 이름 check_order, 실행 콜백 on_goal 등록.
+
+    def on_scan(self, msg):
+    # 스캔 토픽(/scanned_item) 메시지를 받을 때마다 호출되는 콜백.
+
+        if self.status != 'checking':
+        # 현재 상태가 checking(검수 중)이 아니면(대기/완료/중단)이면...
+
+            return
+            # 아무 처리도 하지 않고 즉시 종료. 끝난 주문에 대한 스캔을 무시한다.
+
+        item = msg.data
+        # 수신한 String 메시지의 실제 문자열(스캔된 품목명)을 item에 꺼낸다.
+
+        if item in self.left:
+        # 스캔한 품목이 남은 품목 목록(left)에 있는지 확인(주문에 맞는 품목인지).
+
+            self.left.remove(item)
+            # 맞는 품목이면 left에서 해당 품목을 1개 제거(앞에서부터 첫 일치 1개).
+
+            self.get_logger().info(f'채움: {item}')
+            # 로그 출력: 어떤 품목이 채워졌는지 기록.
+
+        else:
+        # 남은 품목에 없으면(주문에 없는 품목이면) 오답 처리.
+
+            self.wrong += 1
+            # 틀린 횟수를 1 증가.
+
+            self.last_wrong = item
+            # 마지막으로 틀린 품목명을 저장(중단 시 진행판에 표시하기 위해).
+
+            self.get_logger().info(f'틀림 {self.wrong}: {item}')
+            # 로그 출력: 몇 번째 틀림인지와 품목명 기록.
+
+            if self.wrong > self.max_wrong:
+            # 누적 틀린 횟수가 허용 횟수(max_wrong)를 초과했는지 확인.
+
+                self.status = 'aborted'
+                # 초과하면 상태를 aborted(중단)로 변경.
+
+                self.get_logger().info('중단: 사람을 부릅니다')
+                # 사람 개입이 필요하다는 로그 출력.
+
+        if not self.left:
+        # 남은 품목이 비어 있는지 확인(주문을 전부 채웠는지).
+
+            self.status = 'complete'
+            # 다 채웠으면 상태를 complete(완료)로 변경.
+
+            self.get_logger().info('완료')
+            # 완료 로그 출력.
+
+        self.publish_board()
+        # 스캔 처리 후 현재 상태를 진행판 토픽(/order_board)으로 발행.
+
+    def on_goal(self, goal_handle):
+    # 액션 목표(주문)가 들어왔을 때 실행되는 콜백. 주문 한 건의 전체 생명주기를 담당.
+
+        self.order = goal_handle.request.order.split()
+        # 목표의 order 문자열을 공백 기준으로 나눠 리스트로 저장(예: "cup pen pen box").
+
+        self.left = list(self.order)
+        # 남은 품목을 주문서의 복사본으로 초기화(원본 order는 유지).
+
+        self.wrong = 0
+        # 새 주문이므로 틀린 횟수를 0으로 초기화.
+
+        self.last_wrong = ''
+        # 새 주문이므로 마지막 틀림 품목 기록을 빈 문자열로 초기화.
+
+        self.status = 'checking'
+        # 상태를 checking(검수 중)으로 변경.
+
+        self.max_wrong = self.get_parameter('max_wrong').value
+        # 주문 시작 시점의 max_wrong 파라미터 값을 읽어 이번 주문의 허용 횟수로 사용.
+
+        if not self.left:
+        # 주문서가 비어 있는 경우(빈 주문)인지 확인.
+
+            self.status = 'aborted'
+            # 빈 주문은 처리 불가이므로 상태를 aborted로 변경.
+
+            self.publish_board()
+            # 중단 상태를 진행판에 먼저 발행.
+
+            goal_handle.abort()
+            # 액션 목표를 중단(ABORTED) 처리.
+
+            return CheckOrder.Result()
+            # 빈 Result를 반환하며 종료(complete 기본 false, wrong 기본 0).
+
+        self.publish_board()
+        # 정상 주문 시작 상태를 진행판에 발행.
+
+        feedback = CheckOrder.Feedback()
+        # 피드백 메시지 객체 생성.
+
+        feedback.total = len(self.order)
+        # 피드백의 전체 개수(total)를 주문 품목 수로 설정.
+
+        while self.left:
+        # 남은 품목이 있는 동안 반복(주문이 완료되거나 중단될 때까지).
+
+            if self.status == 'aborted':
+            # 반복 중 상태가 aborted로 바뀌었는지 확인(on_scan이 바꿀 수 있음).
+
+                goal_handle.abort()
+                # 액션 목표를 중단 처리.
+
+                result = CheckOrder.Result()
+                # 결과 메시지 객체 생성.
+
+                result.complete = False
+                # 완료 실패 표시.
+
+                result.wrong = self.wrong
+                # 최종 틀린 횟수를 결과에 담음.
+
+                return result
+                # 결과를 반환하고 on_goal 종료.
+
+            time.sleep(0.5)
+            # 0.5초 대기. 피드백 발행 주기를 조절.
+
+            feedback.filled = len(self.order) - len(self.left)
+            # 현재까지 채운 개수 = 전체 개수 - 남은 개수.
+
+            goal_handle.publish_feedback(feedback)
+            # 액션 클라이언트에게 진행 피드백(filled/total) 전송.
+
+        goal_handle.succeed()
+        # while이 정상 종료되면(남은 품목 없음) 액션 목표를 성공(SUCCEEDED) 처리.
+
+        result = CheckOrder.Result()
+        # 결과 메시지 객체 생성.
+
+        result.complete = True
+        # 완료 성공 표시.
+
+        result.wrong = self.wrong
+        # 틀린 횟수를 결과에 담음(0일 수도 있음).
+
+        return result
+        # 결과를 반환하고 on_goal 종료.
+
+    def board(self):
+    # 현재 상태를 사람이 읽을 진행판 문자열로 만들어 반환하는 함수.
+
+        done = len(self.order) - len(self.left)
+        # 채운 개수 계산.
+
+        rest = ' '.join(self.left)
+        # 남은 품목 리스트를 공백으로 이어 하나의 문자열로 만듦.
+
+        text = f'진행: {done}/{len(self.order)} 남은 것: {rest}'
+        # 기본 진행판 문장 생성.
+
+        if self.status == 'aborted':
+        # 중단 상태일 때만 추가 정보 표시.
+
+            text += f' 마지막 틀림: {self.last_wrong}'
+            # 중단 원인 파악을 위해 마지막 틀린 품목을 문장 끝에 덧붙임.
+
+        return text
+        # 완성된 진행판 문자열 반환.
+
+    def publish_board(self):
+    # OrderBoard 메시지를 만들어 /order_board 토픽으로 발행하는 함수.
+
+        msg = OrderBoard()
+        # OrderBoard 메시지 객체 생성.
+
+        msg.board = self.board()
+        # board 필드에 진행판 문자열 저장.
+
+        msg.wrong_left = max(0, self.max_wrong - self.wrong)
+        # 남은 허용 횟수 계산. 음수가 되지 않도록 max(0, ...) 사용.
+
+        msg.status = self.status
+        # 현재 상태 문자열(waiting/checking/complete/aborted) 저장.
+
+        self.pub.publish(msg)
+        # /order_board 토픽으로 메시지 발행.
+
+        self.get_logger().info(msg.board)
+        # 발행한 진행판 내용을 로그에도 남김(디버깅/확인용).
+
+
+def main():
+# 프로그램 시작점(ros2 run이 호출하는 함수). setup.py의 console_scripts에 등록됨.
+
+    rclpy.init()
+    # ROS2 통신 초기화. 노드 생성 전에 반드시 필요.
+
+    node = Checker()
+    # Checker 노드 인스턴스 생성(__init__ 실행).
+
+    executor = MultiThreadedExecutor()
+    # 멀티스레드 실행기 생성. 액션 루프(on_goal)와 구독 콜백(on_scan)을 동시에 처리 가능.
+
+    executor.add_node(node)
+    # 실행기에 checker 노드를 등록.
+
+    try:
+    # 정상 실행 구간.
+
+        executor.spin()
+        # 콜백을 계속 처리하며 대기(프로그램이 종료될 때까지 블로킹).
+
+    except (KeyboardInterrupt, ExternalShutdownException):
+    # Ctrl+C 또는 외부 종료 시 예외를 잡아 깔끔하게 종료.
+
+        pass
+        # 특별한 처리 없이 종료 흐름으로 넘어감.
+
+    finally:
+    # 예외 발생 여부와 관계없이 항상 실행.
+
+        rclpy.try_shutdown()
+        # ROS2 종료 처리. 이미 종료된 경우에도 오류 없이 시도.</code></pre>
+
+
+      <h3>11-2. scanner.py 줄별 주석</h3>
+      <pre><code>import rclpy
+# rclpy: ROS2 파이썬 클라이언트 라이브러리.
+
+from rclpy.executors import ExternalShutdownException
+# ExternalShutdownException: 외부 종료 시 발생 가능한 예외를 처리하기 위해 import.
+
+from rclpy.node import Node
+# Node: ROS2 노드 기본 클래스.
+
+from std_msgs.msg import String
+# String: 스캔한 품목명을 보내는 데 사용하는 표준 문자열 메시지 타입.
+
+from my_interfaces.msg import OrderBoard
+# OrderBoard: checker가 발행하는 진행판 메시지 타입(구독에 사용).
+
+
+class Scanner(Node):
+# Scanner 클래스 정의. 사용자 입력을 받아 토픽으로 보내는 노드.
+
+    def __init__(self):
+    # 생성자: 퍼블리셔/구독자를 초기화.
+
+        super().__init__('scanner')
+        # 노드 이름을 'scanner'로 등록.
+
+        self.pub = self.create_publisher(
+        # 퍼블리셔 생성 시작. 입력한 품목을 checker로 보내는 용도.
+
+            String, 'scanned_item', 10)
+            # String 타입, 토픽 이름 /scanned_item, 큐 깊이 10.
+
+        self.create_subscription(
+        # 구독자 생성 시작. checker의 진행판을 받기 위한 구독.
+
+            OrderBoard, 'order_board', self.on_board, 10)
+            # OrderBoard 타입, 토픽 /order_board, 콜백 on_board, 큐 깊이 10.
+
+    def on_board(self, msg):
+    # /order_board 메시지를 받았을 때 호출되는 콜백.
+
+        print(f'{msg.board} | 남은 허용: {msg.wrong_left} '
+        # 진행판 문장과 남은 허용 횟수를 화면에 출력(첫 줄).
+
+              f'| {msg.status}')
+              # 상태(status)까지 이어서 출력하고 줄바꿈.
+
+
+def main():
+# scanner 노드의 시작점.
+
+    rclpy.init()
+    # ROS2 통신 초기화.
+
+    node = Scanner()
+    # Scanner 노드 생성.
+
+    try:
+    # 정상 실행 구간.
+
+        while rclpy.ok():
+        # ROS가 정상 동작 중인 동안 반복(종료 신호가 오면 false가 됨).
+
+            msg = String()
+            # 보낼 String 메시지 객체 생성.
+
+            msg.data = input('품목: ')
+            # 사용자 키보드 입력을 받아 msg.data에 저장(Enter까지 대기).
+
+            node.pub.publish(msg)
+            # 입력한 품목을 /scanned_item 토픽으로 발행.
+
+            rclpy.spin_once(node, timeout_sec=1.0)
+            # 콜백을 한 번 처리할 기회를 줌. (input 블로킹 구조 때문에 spin 대신 사용)
+            # 최대 1초 동안 들어온 /order_board 콜백(on_board)을 처리한다.
+
+    except (KeyboardInterrupt, EOFError, ExternalShutdownException):
+    # Ctrl+C(KeyboardInterrupt), 입력 종료 Ctrl+D(EOFError), 외부 종료를 처리.
+
+        pass
+        # 예외 시 조용히 종료.
+
+    finally:
+    # 항상 실행되는 정리 구간.
+
+        rclpy.try_shutdown()
+        # ROS2 종료 처리.</code></pre>
+
+      <h3>11-3. 같이 보면 좋은 포인트</h3>
+      <div class="note">
+        <ul>
+          <li><strong>상태 초기화 위치:</strong> <code>checker.__init__</code>는 노드 기본 상태를 만들고, <code>on_goal</code>은 "주문 1건"마다 다시 시작해야 하는 상태(<code>left/wrong/last_wrong/status</code>)를 초기화합니다.</li>
+          <li><strong>콜백 역할 분리:</strong> <code>on_scan</code>은 "스캔 1개"를 반영하고, <code>on_goal</code>은 "주문 1건의 완료/중단 판정"을 담당합니다.</li>
+          <li><strong>왜 Executor가 필요한가:</strong> <code>on_goal</code>이 <code>while</code>로 대기하는 동안에도 <code>on_scan</code>이 들어와야 하므로 <code>MultiThreadedExecutor</code>가 필요합니다.</li>
+          <li><strong>scanner의 spin_once:</strong> <code>input()</code>이 프로그램을 멈추기 때문에, 발행 직후 <code>spin_once</code>로 구독 콜백을 수동 처리합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" id="summary">
+      <h2>10. 차시 정리</h2>
+      <div class="grid">
+        <div class="note">
+          <h3 style="margin-top:0;">만든 것</h3>
+          <ul>
+            <li><code>order_check</code> 패키지: <code>checker</code>, <code>scanner</code> 노드</li>
+            <li><code>my_interfaces</code>: <code>OrderBoard.msg</code>, <code>CheckOrder.action</code></li>
+            <li>파라미터: <code>max_wrong</code> (기본 2)</li>
+          </ul>
+        </div>
+        <div class="ok">
+          <h3 style="margin-top:0;">기준 (외워둘 것)</h3>
+          <ul>
+            <li>다음 콜백까지 남아야 하는 값 → <strong>self에 두고 __init__에서 한 번 만든다</strong></li>
+            <li>주문마다 0에서 시작하는 값 → <strong>on_goal에서 비운다</strong></li>
+            <li>서버가 더 할 수 없는 일 → <strong>abort</strong> + 결과에 이유</li>
+            <li>클라이언트가 그만두라는 일 → <strong>cancel</strong></li>
+            <li>현장마다 다른 값 → <strong>파라미터</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>데이터 흐름 (완성 구조)</h3>
+      <div class="flow">
+        <div class="box"><strong>action client</strong>CheckOrder goal<br/><small>order="cup pen pen box"</small></div>
+        <div class="arrow">→</div>
+        <div class="box"><strong>checker</strong>상태 관리<br/><small>order/left/wrong/status</small></div>
+        <div class="arrow">→</div>
+        <div class="box"><strong>feedback/result</strong>filled/total<br/><small>complete/wrong</small></div>
+      </div>
+      <div class="flow">
+        <div class="box"><strong>scanner</strong>input() → publish</div>
+        <div class="arrow">→</div>
+        <div class="box"><strong>/scanned_item</strong><span class="pill topic">Topic</span> String</div>
+        <div class="arrow">→</div>
+        <div class="box"><strong>checker</strong>on_scan()</div>
+        <div class="arrow">→</div>
+        <div class="box"><strong>/order_board</strong><span class="pill msg">Topic</span> OrderBoard</div>
+        <div class="arrow">→</div>
+        <div class="box"><strong>scanner / 관제화면</strong>구독</div>
+      </div>
+
+      <div class="warn">
+        <strong>파일명 참고:</strong> 요청하신 PDF 파일명은 <code>TalkFile_강의_11기_ROS2_기초_1차시.pdf.pdf</code>이지만, 실제 내용은 <strong>입문 7차시 - 인터페이스 프로그래밍(응용_2), 주문 검수(hangman)</strong>입니다. 본 정리/패키지는 PDF의 실제 내용 기준으로 작성했습니다.
+      </div>
+    </section>
+
+    <footer>
+      <p>생성 위치: <code>/home/kimjeong/study/src/</code> (빌드/수정: <code>/home/kimjeong/study</code>) · 패키지: <code>order_check</code>, <code>my_interfaces</code> · 정리 문서: <code>ros2_lecture7_order_check.html</code></p>
+    </footer>
+  </div>
+</body>
+</html>

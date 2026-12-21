@@ -1,0 +1,292 @@
+[0.019s] Invoking command in '/home/kimjeong/study/build/my_interfaces': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/kimjeong/ros2_ws/install/warehouse_hangman:/home/kimjeong/ros2_ws/install/tmp_pkg:/home/kimjeong/ros2_ws/install/server_notify:/home/kimjeong/ros2_ws/install/my_third_pkg:/home/kimjeong/ros2_ws/install/my_pubsub:/home/kimjeong/ros2_ws/install/my_first_pkg:/home/kimjeong/ros2_ws/install/hello_pkg:/home/kimjeong/ros2_ws/install/factory_ros:/home/kimjeong/ros2_ws/install/factory_logistics:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/kimjeong/study/src/my_interfaces -DCMAKE_INSTALL_PREFIX=/home/kimjeong/study/install/my_interfaces
+[0.199s] -- The C compiler identification is GNU 13.3.0
+[0.354s] -- The CXX compiler identification is GNU 13.3.0
+[0.425s] -- Detecting C compiler ABI info
+[0.611s] -- Detecting C compiler ABI info - done
+[0.627s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.627s] -- Detecting C compile features
+[0.628s] -- Detecting C compile features - done
+[0.647s] -- Detecting CXX compiler ABI info
+[0.830s] -- Detecting CXX compiler ABI info - done
+[0.847s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.848s] -- Detecting CXX compile features
+[0.849s] -- Detecting CXX compile features - done
+[0.863s] -- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[1.135s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[1.379s] -- Found rosidl_default_generators: 1.6.1 (/opt/ros/jazzy/share/rosidl_default_generators/cmake)
+[1.396s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.525s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.625s] -- Found rosidl_adapter: 4.6.10 (/opt/ros/jazzy/share/rosidl_adapter/cmake)
+[2.894s] -- Found ament_cmake_ros: 0.12.2 (/opt/ros/jazzy/share/ament_cmake_ros/cmake)
+[3.795s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[4.960s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[4.970s] -- Found python_cmake_module: 0.11.1 (/opt/ros/jazzy/share/python_cmake_module/cmake)
+[5.227s] -- Found PythonExtra: /usr/bin/python3  
+[6.105s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter Development NumPy Development.Module Development.Embed 
+[6.238s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[6.268s] -- Configuring done (6.2s)
+[6.345s] -- Generating done (0.1s)
+[6.368s] -- Build files have been written to: /home/kimjeong/study/build/my_interfaces
+[6.385s] Invoked command in '/home/kimjeong/study/build/my_interfaces' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/kimjeong/ros2_ws/install/warehouse_hangman:/home/kimjeong/ros2_ws/install/tmp_pkg:/home/kimjeong/ros2_ws/install/server_notify:/home/kimjeong/ros2_ws/install/my_third_pkg:/home/kimjeong/ros2_ws/install/my_pubsub:/home/kimjeong/ros2_ws/install/my_first_pkg:/home/kimjeong/ros2_ws/install/hello_pkg:/home/kimjeong/ros2_ws/install/factory_ros:/home/kimjeong/ros2_ws/install/factory_logistics:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/kimjeong/study/src/my_interfaces -DCMAKE_INSTALL_PREFIX=/home/kimjeong/study/install/my_interfaces
+[6.389s] Invoking command in '/home/kimjeong/study/build/my_interfaces': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/kimjeong/ros2_ws/install/warehouse_hangman:/home/kimjeong/ros2_ws/install/tmp_pkg:/home/kimjeong/ros2_ws/install/server_notify:/home/kimjeong/ros2_ws/install/my_third_pkg:/home/kimjeong/ros2_ws/install/my_pubsub:/home/kimjeong/ros2_ws/install/my_first_pkg:/home/kimjeong/ros2_ws/install/hello_pkg:/home/kimjeong/ros2_ws/install/factory_ros:/home/kimjeong/ros2_ws/install/factory_logistics:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/kimjeong/study/build/my_interfaces -- -j8 -l8
+[6.482s] [  2%] [34m[1mGenerating Rust code for ROS interfaces[0m
+[6.483s] [  4%] [34m[1mGenerating type hashes for ROS interfaces[0m
+[6.499s] [  4%] Built target ament_cmake_python_copy_my_interfaces
+[6.935s] [  4%] Built target my_interfaces__rosidl_generator_type_description
+[6.957s] [  6%] [34m[1mGenerating C code for ROS interfaces[0m
+[6.960s] running egg_info
+[6.962s] creating my_interfaces.egg-info
+[6.978s] [  8%] [34m[1mGenerating C++ code for ROS interfaces[0m
+[7.011s] writing my_interfaces.egg-info/PKG-INFO
+[7.012s] writing dependency_links to my_interfaces.egg-info/dependency_links.txt
+[7.012s] writing top-level names to my_interfaces.egg-info/top_level.txt
+[7.012s] writing manifest file 'my_interfaces.egg-info/SOURCES.txt'
+[7.047s] [  8%] Built target my_interfaces__rs
+[7.154s] reading manifest file 'my_interfaces.egg-info/SOURCES.txt'
+[7.155s] writing manifest file 'my_interfaces.egg-info/SOURCES.txt'
+[7.220s] [  8%] Built target ament_cmake_python_build_my_interfaces_egg
+[7.785s] [  8%] Built target my_interfaces__cpp
+[7.890s] [ 13%] [32mBuilding C object CMakeFiles/my_interfaces__rosidl_generator_c.dir/rosidl_generator_c/my_interfaces/msg/detail/order_board__description.c.o[0m
+[7.890s] [ 13%] [32mBuilding C object CMakeFiles/my_interfaces__rosidl_generator_c.dir/rosidl_generator_c/my_interfaces/msg/detail/order_board__functions.c.o[0m
+[7.891s] [ 20%] [32mBuilding C object CMakeFiles/my_interfaces__rosidl_generator_c.dir/rosidl_generator_c/my_interfaces/action/detail/check_order__description.c.o[0m
+[7.892s] [ 20%] [32mBuilding C object CMakeFiles/my_interfaces__rosidl_generator_c.dir/rosidl_generator_c/my_interfaces/action/detail/check_order__functions.c.o[0m
+[7.892s] [ 20%] [32mBuilding C object CMakeFiles/my_interfaces__rosidl_generator_c.dir/rosidl_generator_c/my_interfaces/msg/detail/order_board__type_support.c.o[0m
+[7.895s] [ 22%] [32mBuilding C object CMakeFiles/my_interfaces__rosidl_generator_c.dir/rosidl_generator_c/my_interfaces/action/detail/check_order__type_support.c.o[0m
+[8.159s] [ 24%] [32m[1mLinking C shared library libmy_interfaces__rosidl_generator_c.so[0m
+[8.236s] [ 24%] Built target my_interfaces__rosidl_generator_c
+[8.258s] [ 28%] [34m[1mGenerating C type support dispatch for ROS interfaces[0m
+[8.258s] [ 28%] [34m[1mGenerating C type support for eProsima Fast-RTPS[0m
+[8.259s] [ 31%] [34m[1mGenerating C introspection for ROS interfaces[0m
+[8.262s] [ 33%] [34m[1mGenerating C++ introspection for ROS interfaces[0m
+[8.262s] [ 35%] [34m[1mGenerating C++ type support dispatch for ROS interfaces[0m
+[8.262s] [ 37%] [34m[1mGenerating C++ type support for eProsima Fast-RTPS[0m
+[9.047s] [ 40%] [32mBuilding CXX object CMakeFiles/my_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/my_interfaces/msg/detail/order_board__type_support.cpp.o[0m
+[9.061s] [ 42%] [32mBuilding CXX object CMakeFiles/my_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/my_interfaces/action/check_order__type_support.cpp.o[0m
+[9.061s] [ 44%] [32mBuilding CXX object CMakeFiles/my_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/my_interfaces/action/detail/check_order__type_support.cpp.o[0m
+[9.063s] [ 46%] [32mBuilding CXX object CMakeFiles/my_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/my_interfaces/msg/order_board__type_support.cpp.o[0m
+[9.140s] [ 48%] [32mBuilding CXX object CMakeFiles/my_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/my_interfaces/msg/order_board__type_support.cpp.o[0m
+[9.238s] [ 51%] [32mBuilding CXX object CMakeFiles/my_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/my_interfaces/action/check_order__type_support.cpp.o[0m
+[9.239s] [ 53%] [32m[1mLinking CXX shared library libmy_interfaces__rosidl_typesupport_c.so[0m
+[9.279s] [ 55%] [32mBuilding C object CMakeFiles/my_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/my_interfaces/msg/detail/order_board__type_support.c.o[0m
+[9.354s] [ 55%] Built target my_interfaces__rosidl_typesupport_c
+[9.376s] [ 57%] [32mBuilding C object CMakeFiles/my_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/my_interfaces/action/detail/check_order__type_support.c.o[0m
+[9.585s] [ 60%] [32m[1mLinking C shared library libmy_interfaces__rosidl_typesupport_introspection_c.so[0m
+[9.730s] [ 60%] Built target my_interfaces__rosidl_typesupport_introspection_c
+[9.760s] [ 62%] [32mBuilding CXX object CMakeFiles/my_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/my_interfaces/action/detail/dds_fastrtps/check_order__type_support.cpp.o[0m
+[9.774s] [ 64%] [32mBuilding CXX object CMakeFiles/my_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/my_interfaces/msg/detail/dds_fastrtps/order_board__type_support.cpp.o[0m
+[9.958s] [ 66%] [32mBuilding CXX object CMakeFiles/my_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/my_interfaces/msg/detail/order_board__type_support_c.cpp.o[0m
+[9.981s] [ 68%] [32mBuilding CXX object CMakeFiles/my_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/my_interfaces/action/detail/check_order__type_support_c.cpp.o[0m
+[11.052s] [ 71%] [32m[1mLinking CXX shared library libmy_interfaces__rosidl_typesupport_cpp.so[0m
+[11.132s] [ 73%] [32m[1mLinking CXX shared library libmy_interfaces__rosidl_typesupport_introspection_cpp.so[0m
+[11.305s] [ 73%] Built target my_interfaces__rosidl_typesupport_cpp
+[11.353s] [ 73%] Built target my_interfaces__rosidl_typesupport_introspection_cpp
+[11.375s] [ 75%] [32m[1mLinking CXX shared library libmy_interfaces__rosidl_typesupport_fastrtps_c.so[0m
+[11.539s] [ 75%] Built target my_interfaces__rosidl_typesupport_fastrtps_c
+[12.021s] [ 77%] [32m[1mLinking CXX shared library libmy_interfaces__rosidl_typesupport_fastrtps_cpp.so[0m
+[12.173s] [ 77%] Built target my_interfaces__rosidl_typesupport_fastrtps_cpp
+[12.214s] [ 77%] Built target my_interfaces
+[12.256s] [ 80%] [34m[1mGenerating Python code for ROS interfaces[0m
+[13.557s] [ 80%] Built target my_interfaces__py
+[13.598s] [ 84%] [32mBuilding C object CMakeFiles/my_interfaces__rosidl_generator_py.dir/rosidl_generator_py/my_interfaces/msg/_order_board_s.c.o[0m
+[13.599s] [ 84%] [32mBuilding C object CMakeFiles/my_interfaces__rosidl_generator_py.dir/rosidl_generator_py/my_interfaces/action/_check_order_s.c.o[0m
+[14.048s] [ 86%] [32m[1mLinking C shared library libmy_interfaces__rosidl_generator_py.so[0m
+[14.157s] [ 86%] Built target my_interfaces__rosidl_generator_py
+[14.197s] [ 88%] [32mBuilding C object CMakeFiles/my_interfaces_s__rosidl_typesupport_fastrtps_c.dir/rosidl_generator_py/my_interfaces/_my_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c.o[0m
+[14.198s] [ 91%] [32mBuilding C object CMakeFiles/my_interfaces_s__rosidl_typesupport_c.dir/rosidl_generator_py/my_interfaces/_my_interfaces_s.ep.rosidl_typesupport_c.c.o[0m
+[14.200s] [ 93%] [32mBuilding C object CMakeFiles/my_interfaces_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/my_interfaces/_my_interfaces_s.ep.rosidl_typesupport_introspection_c.c.o[0m
+[14.434s] [ 95%] [32m[1mLinking C shared module rosidl_generator_py/my_interfaces/my_interfaces_s__rosidl_typesupport_c.so[0m
+[14.463s] [ 97%] [32m[1mLinking C shared module rosidl_generator_py/my_interfaces/my_interfaces_s__rosidl_typesupport_introspection_c.so[0m
+[14.475s] [100%] [32m[1mLinking C shared module rosidl_generator_py/my_interfaces/my_interfaces_s__rosidl_typesupport_fastrtps_c.so[0m
+[14.496s] [100%] Built target my_interfaces_s__rosidl_typesupport_c
+[14.530s] [100%] Built target my_interfaces_s__rosidl_typesupport_introspection_c
+[14.541s] [100%] Built target my_interfaces_s__rosidl_typesupport_fastrtps_c
+[14.569s] Invoked command in '/home/kimjeong/study/build/my_interfaces' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/kimjeong/ros2_ws/install/warehouse_hangman:/home/kimjeong/ros2_ws/install/tmp_pkg:/home/kimjeong/ros2_ws/install/server_notify:/home/kimjeong/ros2_ws/install/my_third_pkg:/home/kimjeong/ros2_ws/install/my_pubsub:/home/kimjeong/ros2_ws/install/my_first_pkg:/home/kimjeong/ros2_ws/install/hello_pkg:/home/kimjeong/ros2_ws/install/factory_ros:/home/kimjeong/ros2_ws/install/factory_logistics:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/kimjeong/study/build/my_interfaces -- -j8 -l8
+[14.593s] Invoking command in '/home/kimjeong/study/build/my_interfaces': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/kimjeong/ros2_ws/install/warehouse_hangman:/home/kimjeong/ros2_ws/install/tmp_pkg:/home/kimjeong/ros2_ws/install/server_notify:/home/kimjeong/ros2_ws/install/my_third_pkg:/home/kimjeong/ros2_ws/install/my_pubsub:/home/kimjeong/ros2_ws/install/my_first_pkg:/home/kimjeong/ros2_ws/install/hello_pkg:/home/kimjeong/ros2_ws/install/factory_ros:/home/kimjeong/ros2_ws/install/factory_logistics:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/kimjeong/study/build/my_interfaces
+[14.605s] -- Install configuration: ""
+[14.605s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/ament_index/resource_index/rosidl_interfaces/my_interfaces
+[14.606s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/msg/OrderBoard.json
+[14.606s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/action/CheckOrder.json
+[14.607s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces
+[14.607s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action
+[14.607s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail
+[14.608s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/check_order__type_support.c
+[14.608s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/check_order__functions.c
+[14.608s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/check_order__type_support.h
+[14.609s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/check_order__description.c
+[14.609s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/check_order__functions.h
+[14.609s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/check_order__struct.h
+[14.609s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/check_order.h
+[14.610s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg
+[14.610s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail
+[14.610s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/order_board__type_support.h
+[14.611s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/order_board__type_support.c
+[14.611s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/order_board__functions.h
+[14.611s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/order_board__functions.c
+[14.611s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/order_board__struct.h
+[14.611s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/order_board__description.c
+[14.612s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/rosidl_generator_c__visibility_control.h
+[14.612s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/order_board.h
+[14.612s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/environment/library_path.sh
+[14.613s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/environment/library_path.dsv
+[14.613s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/libmy_interfaces__rosidl_generator_c.so
+[14.613s] -- Set non-toolchain portion of runtime path of "/home/kimjeong/study/install/my_interfaces/lib/libmy_interfaces__rosidl_generator_c.so" to ""
+[14.614s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces
+[14.614s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action
+[14.614s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail
+[14.615s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/check_order__rosidl_typesupport_fastrtps_c.h
+[14.615s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg
+[14.615s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail
+[14.615s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/order_board__rosidl_typesupport_fastrtps_c.h
+[14.616s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[14.616s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/libmy_interfaces__rosidl_typesupport_fastrtps_c.so
+[14.617s] -- Set non-toolchain portion of runtime path of "/home/kimjeong/study/install/my_interfaces/lib/libmy_interfaces__rosidl_typesupport_fastrtps_c.so" to ""
+[14.617s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces
+[14.617s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action
+[14.618s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail
+[14.618s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/check_order__type_support.c
+[14.618s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/check_order__rosidl_typesupport_introspection_c.h
+[14.619s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg
+[14.619s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail
+[14.619s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/order_board__type_support.c
+[14.619s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/order_board__rosidl_typesupport_introspection_c.h
+[14.620s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[14.620s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/libmy_interfaces__rosidl_typesupport_introspection_c.so
+[14.621s] -- Set non-toolchain portion of runtime path of "/home/kimjeong/study/install/my_interfaces/lib/libmy_interfaces__rosidl_typesupport_introspection_c.so" to ""
+[14.621s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/libmy_interfaces__rosidl_typesupport_c.so
+[14.621s] -- Set non-toolchain portion of runtime path of "/home/kimjeong/study/install/my_interfaces/lib/libmy_interfaces__rosidl_typesupport_c.so" to ""
+[14.621s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces
+[14.622s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action
+[14.622s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail
+[14.622s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/check_order__struct.hpp
+[14.622s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/check_order__builder.hpp
+[14.622s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/check_order__type_support.hpp
+[14.623s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/check_order__traits.hpp
+[14.623s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/check_order.hpp
+[14.623s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg
+[14.623s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail
+[14.623s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/order_board__traits.hpp
+[14.624s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/order_board__struct.hpp
+[14.624s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/order_board__type_support.hpp
+[14.625s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/order_board__builder.hpp
+[14.625s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/order_board.hpp
+[14.625s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp
+[14.625s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces
+[14.626s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action
+[14.626s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail
+[14.626s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/check_order__rosidl_typesupport_fastrtps_cpp.hpp
+[14.626s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/dds_fastrtps
+[14.627s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg
+[14.627s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail
+[14.627s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/order_board__rosidl_typesupport_fastrtps_cpp.hpp
+[14.627s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/dds_fastrtps
+[14.627s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[14.628s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/libmy_interfaces__rosidl_typesupport_fastrtps_cpp.so
+[14.628s] -- Set non-toolchain portion of runtime path of "/home/kimjeong/study/install/my_interfaces/lib/libmy_interfaces__rosidl_typesupport_fastrtps_cpp.so" to ""
+[14.629s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces
+[14.629s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action
+[14.629s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail
+[14.629s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/check_order__rosidl_typesupport_introspection_cpp.hpp
+[14.629s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/action/detail/check_order__type_support.cpp
+[14.630s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg
+[14.630s] -- Up-to-date: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail
+[14.630s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/order_board__rosidl_typesupport_introspection_cpp.hpp
+[14.630s] -- Installing: /home/kimjeong/study/install/my_interfaces/include/my_interfaces/my_interfaces/msg/detail/order_board__type_support.cpp
+[14.631s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/libmy_interfaces__rosidl_typesupport_introspection_cpp.so
+[14.631s] -- Set non-toolchain portion of runtime path of "/home/kimjeong/study/install/my_interfaces/lib/libmy_interfaces__rosidl_typesupport_introspection_cpp.so" to ""
+[14.631s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/libmy_interfaces__rosidl_typesupport_cpp.so
+[14.632s] -- Set non-toolchain portion of runtime path of "/home/kimjeong/study/install/my_interfaces/lib/libmy_interfaces__rosidl_typesupport_cpp.so" to ""
+[14.632s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/environment/pythonpath.sh
+[14.632s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/environment/pythonpath.dsv
+[14.633s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces-0.0.0-py3.12.egg-info
+[14.633s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces-0.0.0-py3.12.egg-info/dependency_links.txt
+[14.633s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces-0.0.0-py3.12.egg-info/SOURCES.txt
+[14.633s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces-0.0.0-py3.12.egg-info/top_level.txt
+[14.633s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces-0.0.0-py3.12.egg-info/PKG-INFO
+[14.634s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces
+[14.634s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/my_interfaces_s__rosidl_typesupport_c.so
+[14.634s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/my_interfaces_s__rosidl_typesupport_fastrtps_c.so
+[14.635s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/action
+[14.635s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/action/_check_order.py
+[14.635s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/action/__init__.py
+[14.635s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/action/_check_order_s.c
+[14.636s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/my_interfaces_s__rosidl_typesupport_introspection_c.so
+[14.636s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/_my_interfaces_s.ep.rosidl_typesupport_c.c
+[14.636s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/_my_interfaces_s.ep.rosidl_typesupport_introspection_c.c
+[14.637s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/__init__.py
+[14.637s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/msg
+[14.637s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/msg/_order_board.py
+[14.637s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/msg/__init__.py
+[14.637s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/msg/_order_board_s.c
+[14.637s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/_my_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c
+[14.728s] Listing '/home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces'...
+[14.728s] Compiling '/home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/__init__.py'...
+[14.729s] Listing '/home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/action'...
+[14.729s] Compiling '/home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/action/__init__.py'...
+[14.729s] Compiling '/home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/action/_check_order.py'...
+[14.729s] Listing '/home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/msg'...
+[14.729s] Compiling '/home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/msg/__init__.py'...
+[14.730s] Compiling '/home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/msg/_order_board.py'...
+[14.737s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/my_interfaces_s__rosidl_typesupport_fastrtps_c.so
+[14.739s] -- Set non-toolchain portion of runtime path of "/home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/my_interfaces_s__rosidl_typesupport_fastrtps_c.so" to ""
+[14.739s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/my_interfaces_s__rosidl_typesupport_introspection_c.so
+[14.740s] -- Set non-toolchain portion of runtime path of "/home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/my_interfaces_s__rosidl_typesupport_introspection_c.so" to ""
+[14.741s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/my_interfaces_s__rosidl_typesupport_c.so
+[14.742s] -- Set non-toolchain portion of runtime path of "/home/kimjeong/study/install/my_interfaces/lib/python3.12/site-packages/my_interfaces/my_interfaces_s__rosidl_typesupport_c.so" to ""
+[14.742s] -- Installing: /home/kimjeong/study/install/my_interfaces/lib/libmy_interfaces__rosidl_generator_py.so
+[14.743s] -- Set non-toolchain portion of runtime path of "/home/kimjeong/study/install/my_interfaces/lib/libmy_interfaces__rosidl_generator_py.so" to ""
+[14.744s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/rust
+[14.745s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/rust/src
+[14.745s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/rust/src/msg.rs
+[14.746s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/rust/src/action
+[14.746s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/rust/src/action/rmw.rs
+[14.747s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/rust/src/lib.rs
+[14.747s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/rust/src/action.rs
+[14.747s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/rust/src/msg
+[14.747s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/rust/src/msg/rmw.rs
+[14.747s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/rust/build.rs
+[14.748s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/rust/Cargo.toml
+[14.748s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/msg/OrderBoard.idl
+[14.748s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/action/CheckOrder.idl
+[14.749s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/msg/OrderBoard.msg
+[14.749s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/action/CheckOrder.action
+[14.749s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/ament_index/resource_index/package_run_dependencies/my_interfaces
+[14.749s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/ament_index/resource_index/parent_prefix_path/my_interfaces
+[14.750s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/environment/ament_prefix_path.sh
+[14.750s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/environment/ament_prefix_path.dsv
+[14.750s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/environment/path.sh
+[14.751s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/environment/path.dsv
+[14.752s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/local_setup.bash
+[14.753s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/local_setup.sh
+[14.754s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/local_setup.zsh
+[14.755s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/local_setup.dsv
+[14.756s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/package.dsv
+[14.756s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/ament_index/resource_index/packages/my_interfaces
+[14.757s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/export_my_interfaces__rosidl_generator_cExport.cmake
+[14.757s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/export_my_interfaces__rosidl_generator_cExport-noconfig.cmake
+[14.757s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/export_my_interfaces__rosidl_typesupport_fastrtps_cExport.cmake
+[14.758s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/export_my_interfaces__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[14.759s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/my_interfaces__rosidl_typesupport_introspection_cExport.cmake
+[14.759s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/my_interfaces__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[14.759s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/my_interfaces__rosidl_typesupport_cExport.cmake
+[14.760s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/my_interfaces__rosidl_typesupport_cExport-noconfig.cmake
+[14.760s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/export_my_interfaces__rosidl_generator_cppExport.cmake
+[14.761s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/export_my_interfaces__rosidl_typesupport_fastrtps_cppExport.cmake
+[14.761s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/export_my_interfaces__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[14.761s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/my_interfaces__rosidl_typesupport_introspection_cppExport.cmake
+[14.762s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/my_interfaces__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[14.762s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/my_interfaces__rosidl_typesupport_cppExport.cmake
+[14.763s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/my_interfaces__rosidl_typesupport_cppExport-noconfig.cmake
+[14.763s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/export_my_interfaces__rosidl_generator_pyExport.cmake
+[14.764s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/export_my_interfaces__rosidl_generator_pyExport-noconfig.cmake
+[14.764s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/rosidl_cmake-extras.cmake
+[14.764s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/ament_cmake_export_dependencies-extras.cmake
+[14.765s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/ament_cmake_export_include_directories-extras.cmake
+[14.765s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/ament_cmake_export_libraries-extras.cmake
+[14.765s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/ament_cmake_export_targets-extras.cmake
+[14.765s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[14.765s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[14.766s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/rosidl_cmake_aggregate_target-extras.cmake
+[14.766s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/my_interfacesConfig.cmake
+[14.766s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/cmake/my_interfacesConfig-version.cmake
+[14.767s] -- Installing: /home/kimjeong/study/install/my_interfaces/share/my_interfaces/package.xml
+[14.771s] Invoked command in '/home/kimjeong/study/build/my_interfaces' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/kimjeong/ros2_ws/install/warehouse_hangman:/home/kimjeong/ros2_ws/install/tmp_pkg:/home/kimjeong/ros2_ws/install/server_notify:/home/kimjeong/ros2_ws/install/my_third_pkg:/home/kimjeong/ros2_ws/install/my_pubsub:/home/kimjeong/ros2_ws/install/my_first_pkg:/home/kimjeong/ros2_ws/install/hello_pkg:/home/kimjeong/ros2_ws/install/factory_ros:/home/kimjeong/ros2_ws/install/factory_logistics:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/kimjeong/study/build/my_interfaces
