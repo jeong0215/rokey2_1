@@ -71,6 +71,13 @@
   },
   {
     "category": "ROS2",
+    "title": "ROS2 기초 7차시 - 인터페이스 프로그래밍(응용_2) 정리",
+    "path": "html모음집/ros2_lecture7_order_check.html",
+    "description": "ROS2 기초 7차시 - 인터페이스 프로그래밍(응용_2) 정리 학습 자료.",
+    "tags": []
+  },
+  {
+    "category": "ROS2",
     "title": "ROS2 응용편 스터디 노트",
     "path": "html모음집/ros2_app_study.html",
     "description": "ROS2 응용편 내용을 한 번에 몰아보는 스터디 노트.",
