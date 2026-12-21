@@ -21,12 +21,36 @@
     }
 
     .container {
-      max-width: 850px;
+      max-width: 980px;
       margin: auto;
       background: white;
       padding: 34px;
       border-radius: 16px;
       box-shadow: 0 4px 20px #0f172a14;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .top-nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .top-nav a:hover {
+      background: #e0e7ff;
+      text-decoration: none;
     }
 
     .page-header {
@@ -200,6 +224,172 @@
       line-height: 1.6;
     }
 
+    .resource-section {
+      margin-top: 38px;
+      padding-top: 28px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .resource-intro {
+      margin: 6px 0 0;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .resource-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .resource-search {
+      flex: 1 1 260px;
+      max-width: 420px;
+      margin-top: 0;
+    }
+
+    .category-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .filter-btn {
+      padding: 8px 12px;
+      border: 1px solid #dbe3f0;
+      border-radius: 999px;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .filter-btn.active {
+      border-color: #2563eb;
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .resource-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .resource-category {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .resource-title {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.4;
+      color: #1e293b;
+    }
+
+    .resource-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .resource-title a:hover {
+      color: #2563eb;
+      text-decoration: underline;
+    }
+
+    .resource-desc {
+      margin: 0;
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .resource-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .resource-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .resource-link {
+      margin-top: auto;
+      color: #2563eb;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .resource-link:hover {
+      text-decoration: underline;
+    }
+
+    .resource-empty {
+      margin: 0;
+      padding: 28px 0;
+      color: #64748b;
+      text-align: center;
+      border: 1px dashed #dbe3f0;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .admin-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #fff;
+      color: #475569;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .admin-note code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+
     .status {
       margin-top: 15px;
       font-size: 14px;
@@ -300,6 +490,56 @@
       text-align: center;
     }
 
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pagination-info {
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .page-btn {
+      padding: 8px 12px;
+      border: 1px solid #dbe3f0;
+      border-radius: 8px;
+      background: #fff;
+      color: #334155;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .page-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+
     @media (max-width: 700px) {
       body {
         padding: 16px 12px;
@@ -340,6 +580,15 @@
         margin-top: 4px;
         text-align: left;
       }
+
+      .resource-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .resource-search {
+        max-width: none;
+      }
     }
   </style>
 </head>
@@ -354,6 +603,12 @@
     <p class="subtitle">
       스터디 참여 현황과 활동 내용을 관리하는 페이지입니다.
     </p>
+    <nav class="top-nav" aria-label="페이지 이동">
+      <a href="#study-log">활동 기록</a>
+      <a href="#materials">학습 자료 모음</a>
+      <a href="html모음집/index.html">AI 개론 허브</a>
+      <a href="study_page_work_code_summary.html">Work Summary</a>
+    </nav>
   </header>
 
   <!-- 활동 통계 -->
@@ -474,13 +729,14 @@
   <p id="status" class="status" role="status" aria-live="polite"></p>
 
   <!-- 활동 기록 목록 -->
-  <section class="list-section">
+  <section class="list-section" id="study-log">
     <div class="section-head">
       <h2>📋 스터디 활동 기록 목록</h2>
       <span class="count-badge" id="recordCount">0건</span>
     </div>
 
     <div id="records" class="record-list"></div>
+    <div id="recordPagination" class="pagination" aria-label="활동 기록 페이지 이동"></div>
   </section>
 
   <p class="notice">
@@ -488,6 +744,40 @@
     다른 사용자와 공유하려면 JSON 파일을 다운로드하여
     GitHub 저장소에 반영해야 합니다.
   </p>
+
+  <!-- 학습 자료 모음 -->
+  <section class="resource-section" id="materials">
+    <div class="section-head">
+      <h2>📚 학습 자료 모음</h2>
+      <span class="count-badge" id="resourceCount">0개</span>
+    </div>
+    <p class="resource-intro">
+      <code>html모음집/</code> 폴더의 학습 자료를 한 곳에서 찾아볼 수 있습니다. 새 자료를 추가하면 목록 파일만 업데이트하면 됩니다.
+    </p>
+
+    <div class="resource-toolbar">
+      <input
+        type="text"
+        id="resourceSearch"
+        class="resource-search"
+        placeholder="자료 제목, 설명, 태그 검색"
+        aria-label="학습 자료 검색"
+      >
+      <span class="notice" id="resourceStatus" style="margin-top:0;">자료 목록을 불러오는 중입니다.</span>
+    </div>
+
+    <div id="resourceFilters" class="category-filters" aria-label="자료 분류 필터"></div>
+
+    <div id="resourceGrid" class="resource-grid" aria-live="polite"></div>
+
+    <div class="admin-note">
+      <strong>운영 관리 안내</strong><br>
+      • 학습 자료 파일: <code>html모음집/</code> 폴더에 HTML 파일을 추가/교체합니다.<br>
+      • 목록 자동 반영: 저장소에 GitHub Actions(<code>.github/workflows/sync-html-resources.yml</code>)가 설정되어 있어, <code>html모음집/*.html</code> 변경이 <code>main</code>에 반영되면 <code>html모음집/resources.json</code>이 자동 갱신됩니다.<br>
+      • 수동 갱신(로컬): <code>python3 scripts/sync_html_resources.py</code> 실행 후 <code>resources.json</code>을 함께 커밋하면 됩니다.<br>
+      • 활동 기록 관리: 아래 기존 방식대로 기록 추가 후 <code>activities.json</code>을 다운로드해 저장소에 반영합니다.
+    </div>
+  </section>
 
 </div>
 
@@ -505,6 +795,9 @@
   let records = [];
 
   let loaded = false;
+
+  const RECORDS_PER_PAGE = 5;
+  let recordPage = 1;
 
 
   // ====================================
@@ -628,6 +921,7 @@
 
       setReady(true);
 
+      recordPage = 1;
       renderRecords();
 
       status.textContent =
@@ -775,6 +1069,7 @@
 
 
     // 화면 갱신 (통계 + 목록)
+    recordPage = Math.ceil(records.length / RECORDS_PER_PAGE);
     renderRecords();
 
 
@@ -883,6 +1178,58 @@
   }
 
 
+  function renderRecordPagination(totalPages, totalRecords, start, end) {
+
+    const wrap = document.getElementById("recordPagination");
+    wrap.replaceChildren();
+
+    if (totalRecords === 0) {
+      return;
+    }
+
+    const info = document.createElement("div");
+    info.className = "pagination-info";
+    info.textContent = "총 " + totalRecords + "건 중 " + (start + 1) + "-" + end + "건 표시";
+    wrap.appendChild(info);
+
+    if (totalPages <= 1) {
+      return;
+    }
+
+    const controls = document.createElement("div");
+    controls.className = "pagination-controls";
+
+    function makeButton(label, disabled, onClick, active) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "page-btn" + (active ? " active" : "");
+      btn.textContent = label;
+      btn.disabled = disabled;
+      btn.addEventListener("click", onClick);
+      return btn;
+    }
+
+    controls.appendChild(makeButton("이전", recordPage <= 1, () => {
+      recordPage -= 1;
+      renderRecords();
+    }, false));
+
+    for (let i = 1; i <= totalPages; i += 1) {
+      controls.appendChild(makeButton(String(i), false, () => {
+        recordPage = i;
+        renderRecords();
+      }, i === recordPage));
+    }
+
+    controls.appendChild(makeButton("다음", recordPage >= totalPages, () => {
+      recordPage += 1;
+      renderRecords();
+    }, false));
+
+    wrap.appendChild(controls);
+  }
+
+
   function renderRecords() {
 
     updateStats();
@@ -892,8 +1239,12 @@
 
     list.replaceChildren();
 
+    const totalRecords = records.length;
+    const totalPages = Math.max(1, Math.ceil(totalRecords / RECORDS_PER_PAGE));
+    if (recordPage > totalPages) recordPage = totalPages;
+    if (recordPage < 1) recordPage = 1;
 
-    if (records.length === 0) {
+    if (totalRecords === 0) {
 
       const empty =
         document.createElement("p");
@@ -904,12 +1255,17 @@
         "등록된 활동 기록이 없습니다.";
 
       list.appendChild(empty);
+      renderRecordPagination(0, 0, 0, 0);
 
       return;
     }
 
+    const start = (recordPage - 1) * RECORDS_PER_PAGE;
+    const pageItems = records.slice(start, start + RECORDS_PER_PAGE);
+    const end = start + pageItems.length;
 
-    records.forEach(record => {
+
+    pageItems.forEach(record => {
 
       const item =
         document.createElement("article");
@@ -1034,6 +1390,8 @@
       list.appendChild(item);
 
     });
+
+    renderRecordPagination(totalPages, totalRecords, start, end);
   }
 
 
@@ -1092,13 +1450,173 @@
 
 
   // ====================================
-  // 9. 페이지 접속 시 자동 실행
+  // 9. 학습 자료 모음 (html모음집)
   // ====================================
 
-  document.addEventListener(
-    "DOMContentLoaded",
-    loadRecords
-  );
+  const RESOURCE_URL = "./html모음집/resources.json";
+  let allResources = [];
+  let activeCategory = "전체";
+
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function normalize(text) {
+    return String(text || "").toLowerCase().trim();
+  }
+
+  // Only allow relative links inside the html모음집 folder.
+  function safeResourcePath(raw) {
+    const path = String(raw || "").trim();
+    if (!path.startsWith("html모음집/")) return null;
+    if (path.includes("://")) return null;
+    if (path.includes("..")) return null;
+    return path;
+  }
+
+  function getCategories(items) {
+    const set = new Set();
+    items.forEach(item => {
+      if (item && item.category) set.add(item.category);
+    });
+    return ["전체", ...Array.from(set)];
+  }
+
+  function getFilteredResources() {
+    const q = normalize(document.getElementById("resourceSearch").value);
+    return allResources.filter(item => {
+      const categoryOk = activeCategory === "전체" || item.category === activeCategory;
+      if (!categoryOk) return false;
+      if (!q) return true;
+      const hay = [
+        item.title,
+        item.description,
+        item.category,
+        ...(Array.isArray(item.tags) ? item.tags : [])
+      ].join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  function renderResourceFilters() {
+    const wrap = document.getElementById("resourceFilters");
+    wrap.replaceChildren();
+    getCategories(allResources).forEach(category => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "filter-btn" + (category === activeCategory ? " active" : "");
+      btn.textContent = category;
+      btn.addEventListener("click", () => {
+        activeCategory = category;
+        renderResourceFilters();
+        renderResources();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderResources() {
+    const grid = document.getElementById("resourceGrid");
+    const count = document.getElementById("resourceCount");
+    const items = getFilteredResources();
+    grid.replaceChildren();
+    count.textContent = items.length + "개";
+
+    if (items.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "resource-empty";
+      empty.textContent = "조건에 맞는 학습 자료가 없습니다.";
+      grid.appendChild(empty);
+      return;
+    }
+
+    items.forEach(item => {
+      const safePath = safeResourcePath(item.path);
+      if (!safePath) return;
+
+      const card = document.createElement("article");
+      card.className = "resource-card";
+
+      const category = document.createElement("span");
+      category.className = "resource-category";
+      category.textContent = item.category || "기타";
+      card.appendChild(category);
+
+      const title = document.createElement("h3");
+      title.className = "resource-title";
+      const link = document.createElement("a");
+      link.href = safePath;
+      link.textContent = item.title || item.path;
+      title.appendChild(link);
+      card.appendChild(title);
+
+      const desc = document.createElement("p");
+      desc.className = "resource-desc";
+      desc.textContent = item.description || "";
+      card.appendChild(desc);
+
+      if (Array.isArray(item.tags) && item.tags.length > 0) {
+        const tags = document.createElement("div");
+        tags.className = "resource-tags";
+        item.tags.forEach(tag => {
+          const t = document.createElement("span");
+          t.className = "resource-tag";
+          t.textContent = "#" + tag;
+          tags.appendChild(t);
+        });
+        card.appendChild(tags);
+      }
+
+      const open = document.createElement("a");
+      open.className = "resource-link";
+      open.href = safePath;
+      open.textContent = "자료 열기 →";
+      card.appendChild(open);
+
+      grid.appendChild(card);
+    });
+  }
+
+  async function loadResources() {
+    const status = document.getElementById("resourceStatus");
+    try {
+      const url = new URL(RESOURCE_URL, window.location.href);
+      url.searchParams.set("t", Date.now());
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error("resources.json 형식은 배열이어야 합니다.");
+      allResources = data.filter(item => item && item.title && safeResourcePath(item.path));
+      activeCategory = "전체";
+      renderResourceFilters();
+      renderResources();
+      status.textContent = "총 " + allResources.length + "개 자료를 불러왔습니다. (html모음집/resources.json)";
+    } catch (error) {
+      console.error(error);
+      allResources = [];
+      renderResourceFilters();
+      renderResources();
+      status.textContent = "자료 목록을 불러오지 못했습니다: " + error.message + ". html모음집/resources.json을 확인하세요.";
+    }
+  }
+
+  function initPage() {
+    const search = document.getElementById("resourceSearch");
+    search.addEventListener("input", renderResources);
+    loadRecords();
+    loadResources();
+  }
+
+  // ====================================
+  // 10. 페이지 접속 시 자동 실행
+  // ====================================
+
+  document.addEventListener("DOMContentLoaded", initPage);
 
 </script>
 

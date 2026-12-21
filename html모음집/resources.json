@@ -1,0 +1,132 @@
+[
+  {
+    "category": "AI 개론 스터디",
+    "title": "AI 개론 스터디 · 면접 복습 키트",
+    "path": "html모음집/index.html",
+    "description": "34주 AI 개론 복습 키트 허브. 키워드 복습, 전체 내용 트리, VLA×YOLO 의사결정 보드로 연결됩니다.",
+    "tags": [
+      "AI",
+      "복습",
+      "허브"
+    ]
+  },
+  {
+    "category": "AI 개론 스터디",
+    "title": "VLA + YOLO 프로젝트 의사결정 보드",
+    "path": "html모음집/03_VLA_YOLO_의사결정.html",
+    "description": "프로젝트 설계 선택지를 비교하고 근거를 정리하는 의사결정 보드.",
+    "tags": [
+      "AI",
+      "VLA",
+      "YOLO",
+      "프로젝트"
+    ]
+  },
+  {
+    "category": "AI 개론 스터디",
+    "title": "전체 내용 트리",
+    "path": "html모음집/02_전체내용_트리.html",
+    "description": "기초/응용 34주 흐름을 주차-섹션-슬라이드 계층으로 탐색하는 전체 목차.",
+    "tags": [
+      "AI",
+      "목차",
+      "트리"
+    ]
+  },
+  {
+    "category": "AI 개론 스터디",
+    "title": "주차별 핵심 키워드",
+    "path": "html모음집/01_주차별_핵심키워드.html",
+    "description": "34주 핵심 키워드와 면접 Q&A, 함정 포인트를 빠르게 복습하는 페이지.",
+    "tags": [
+      "AI",
+      "키워드",
+      "면접"
+    ]
+  },
+  {
+    "category": "ROS2",
+    "title": "ROS2 R2R 실전편 학습 정리 (영상 32)",
+    "path": "html모음집/ros2_r2r_practical_32.html",
+    "description": "ROS2 R2R 실전편 영상 32 기준 핵심 개념과 흐름 정리.",
+    "tags": [
+      "ROS2",
+      "R2R",
+      "실전"
+    ]
+  },
+  {
+    "category": "ROS2",
+    "title": "ROS2 응용편 스터디 노트",
+    "path": "html모음집/ros2_app_study.html",
+    "description": "ROS2 응용편 내용을 한 번에 몰아보는 스터디 노트.",
+    "tags": [
+      "ROS2",
+      "응용",
+      "스터디"
+    ]
+  },
+  {
+    "category": "ROS2",
+    "title": "ROS2 입문 3~7차시 | 요구사항 · 구조도 · 테스트 · 출력예시",
+    "path": "html모음집/ROS2_입문3_7시_복습.html",
+    "description": "ROS2 입문 3~7차시 | 요구사항 · 구조도 · 테스트 · 출력예시 학습 자료.",
+    "tags": []
+  },
+  {
+    "category": "Git/GitHub",
+    "title": "GitHub 실무 가이드",
+    "path": "html모음집/github_guide.html",
+    "description": "GitHub의 큰 흐름부터 실무 팁까지 정리한 가이드.",
+    "tags": [
+      "GitHub",
+      "가이드",
+      "협업"
+    ]
+  },
+  {
+    "category": "Git/GitHub",
+    "title": "ROS2 로봇 제어 패키지 - 3인 GitHub 협업 실습 프로젝트",
+    "path": "html모음집/github_ros2_team_project.html",
+    "description": "3인 팀 기준 ROS2 패키지 협업 흐름을 실습하는 프로젝트 문서.",
+    "tags": [
+      "GitHub",
+      "ROS2",
+      "팀프로젝트"
+    ]
+  },
+  {
+    "category": "실습/참고",
+    "title": "Ubuntu × ROS 2 × Python 치트시트",
+    "path": "html모음집/cheatsheet.html",
+    "description": "Ubuntu, ROS 2, Python 명령/패턴을 빠르게 찾는 치트시트.",
+    "tags": [
+      "Ubuntu",
+      "ROS2",
+      "Python",
+      "치트시트"
+    ]
+  },
+  {
+    "category": "실습/참고",
+    "title": "Ubuntu × ROS 2 퀴즈",
+    "path": "html모음집/quiz.html",
+    "description": "Ubuntu와 ROS 2 개념을 점검하는 퀴즈 페이지.",
+    "tags": [
+      "Ubuntu",
+      "ROS2",
+      "퀴즈"
+    ]
+  },
+  {
+    "category": "GitHub 실습",
+    "title": "GitHub 실전 따라하기 워크북",
+    "path": "html모음집/github_practice.html",
+    "description": "따라 하면서 익히는 GitHub 실전 워크북.",
+    "tags": [
+      "GitHub",
+      "실습",
+      "워크북"
+    ]
+  }
+]

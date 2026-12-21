@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Page Work Code Summary</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 30px 18px 60px;
+      background: #f4f6f9;
+      color: #1f2937;
+      font-family: "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 1040px;
+      margin: auto;
+      background: #fff;
+      padding: 34px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px #0f172a14;
+    }
+    a { color: #2563eb; overflow-wrap: anywhere; }
+    h1, h2, h3 { color: #253858; line-height: 1.35; }
+    h1 { margin: 10px 0 8px; font-size: 30px; }
+    h2 { margin-top: 38px; font-size: 21px; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; }
+    h3 { margin-top: 24px; font-size: 17px; }
+    p { margin: 9px 0; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+    code { padding: 2px 6px; border-radius: 5px; background: #f1f5f9; }
+    pre {
+      margin: 10px 0 16px;
+      padding: 15px;
+      border: 1px solid #dbe3f0;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #e2e8f0;
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+    pre code { background: transparent; padding: 0; color: inherit; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 4px 0; }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .nav a {
+      display: inline-flex; align-items: center; padding: 8px 13px;
+      border-radius: 999px; background: #eef2ff; color: #3730a3;
+      font-size: 13px; font-weight: 700; text-decoration: none;
+    }
+    .nav a:hover { background: #e0e7ff; }
+    .callout {
+      margin: 14px 0;
+      padding: 13px 15px;
+      border: 1px solid #f1ddb9;
+      border-radius: 10px;
+      background: #fff5e5;
+      color: #7a5209;
+    }
+    .ok {
+      margin: 14px 0;
+      padding: 13px 15px;
+      border: 1px solid #c7ead9;
+      border-radius: 10px;
+      background: #e7f8f2;
+      color: #0f6b52;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+    th, td { padding: 10px 12px; border: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; color: #334155; }
+    .small { color: #64748b; font-size: 13px; }
+    .step {
+      margin: 18px 0 8px;
+      padding: 10px 14px;
+      border-left: 4px solid #2563eb;
+      background: #f8fafc;
+      border-radius: 0 8px 8px 0;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    @media (max-width: 700px) {
+      body { padding: 16px 12px 40px; }
+      .container { padding: 22px 18px; border-radius: 12px; }
+      h1 { font-size: 25px; }
+      table, thead, tbody, th, td, tr { display: block; }
+      th { display: none; }
+      td { border: 0; border-bottom: 1px solid #e2e8f0; padding: 8px 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <span class="badge">CODE-CENTERED WORK LOG</span>
+    <h1>Study Page Work Code Summary</h1>
+    <p class="small">스터디 페이지 작업 코드 정리 · GitHub Actions 보안 강화 반영</p>
+    <p class="small">저장소: <a href="https://github.com/mjy7255/rokey2_1">mjy7255/rokey2_1</a> · 기준 브랜치: <code>main</code></p>
+    <nav class="nav" aria-label="문서 이동">
+      <a href="index.html">메인 페이지</a>
+      <a href="index.html#study-log">활동 기록</a>
+      <a href="index.html#materials">학습 자료 모음</a>
+      <a href="html모음집/index.html">AI 개론 허브</a>
+    </nav>
+  </header>
+
+  <h2>0. 결론: GitHub Pages 반영 위치</h2>
+  <div class="ok">
+    <strong>이 HTML 파일을 저장소 루트에 두면 됩니다.</strong><br>
+    현재 위치: <code>/home/rokey/update_study_page/study_page_work_code_summary.html</code><br>
+    GitHub에 올라갈 경로: <code>study_page_work_code_summary.html</code> (저장소 최상위 루트)<br>
+    Pages 주소: <code>https://mjy7255.github.io/rokey2_1/study_page_work_code_summary.html</code>
+  </div>
+  <p>GitHub Pages는 <strong>Settings &gt; Pages &gt; Build and deployment</strong>에서 지정한 브랜치의 루트(<code>/ (root)</code>)를 웹으로 배포합니다. 따라서 이 문서를 루트에 커밋/푸시하면 해당 브랜치의 Pages 주소에서 바로 열립니다.</p>
+
+  <pre><code># 저장소 루트에서 확인
+pwd
+# /home/rokey/update_study_page
+
+ls study_page_work_code_summary.html
+# study_page_work_code_summary.html
+
+# 커밋 대상에 포함
+git add study_page_work_code_summary.html
+git commit -m "docs: add work summary page"
+git push origin &lt;브랜치명&gt;</code></pre>
+
+  <p class="small">파일명을 영문 기능 식별형으로 변경했습니다: <code>study_page_work_code_summary.html</code>. 영문 파일명이라 URL 인코딩이 필요 없습니다.</p>
+
+  <h2>1. 시작 상태 확인 코드</h2>
+  <pre><code>cd /home/rokey/update_study_page
+
+git status --short --branch
+git remote -v
+git log --oneline -n 5</code></pre>
+  <p>확인 결과: <code>main...origin/main</code>, 원격은 <code>https://github.com/mjy7255/rokey2_1.git</code>, 변경 파일은 아직 커밋 전 상태였습니다.</p>
+
+  <h2>2. 로컬 확인용 서버 실행 코드</h2>
+  <pre><code>cd /home/rokey/update_study_page
+python3 -m http.server 8765 --bind 127.0.0.1</code></pre>
+  <p>접속 주소:</p>
+  <pre><code>http://127.0.0.1:8765/index.html
+http://127.0.0.1:8765/index.html#study-log
+http://127.0.0.1:8765/index.html#materials
+http://127.0.0.1:8765/study_page_work_code_summary.html</code></pre>
+  <div class="callout">이미 사용 중인 포트 오류가 나면 <code>kill &lt;PID&gt;</code>로 기존 서버를 종료하거나 <code>8765</code> 대신 <code>8777</code> 같은 다른 포트를 사용하세요.</div>
+
+  <h2>3. 메인 페이지(index.html) 작업 코드</h2>
+
+  <div class="step">STEP 3-1. 기존 기능 유지 + 컨테이너/네비게이션 스타일 추가</div>
+  <pre><code>/* 기존 .container는 max-width 850px → 980px로 확장 */
+.container {
+  max-width: 980px;
+  margin: auto;
+  background: white;
+  padding: 34px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px #0f172a14;
+}
+
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.top-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}</code></pre>
+
+  <div class="step">STEP 3-2. 학습 자료 모음 섹션 HTML 삽입</div>
+  <pre><code>&lt;section class="resource-section" id="materials"&gt;
+  &lt;div class="section-head"&gt;
+    &lt;h2&gt;📚 학습 자료 모음&lt;/h2&gt;
+    &lt;span class="count-badge" id="resourceCount"&gt;0개&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class="resource-toolbar"&gt;
+    &lt;input type="text" id="resourceSearch" class="resource-search"
+           placeholder="자료 제목, 설명, 태그 검색"&gt;
+    &lt;span class="notice" id="resourceStatus"&gt;자료 목록을 불러오는 중입니다.&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div id="resourceFilters" class="category-filters"&gt;&lt;/div&gt;
+  &lt;div id="resourceGrid" class="resource-grid" aria-live="polite"&gt;&lt;/div&gt;
+
+  &lt;div class="admin-note"&gt;
+    &lt;strong&gt;운영 관리 안내&lt;/strong&gt;&lt;br&gt;
+    • HTML 추가: html모음집/ 폴더&lt;br&gt;
+    • 자동 갱신: .github/workflows/sync-html-resources.yml&lt;br&gt;
+    • 수동 갱신: python3 scripts/sync_html_resources.py
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+
+  <div class="step">STEP 3-3. 활동 기록 5개 단위 페이지네이션 변수/HTML</div>
+  <pre><code>const RECORDS_PER_PAGE = 5;
+let recordPage = 1;</code></pre>
+  <pre><code>&lt;div id="records" class="record-list"&gt;&lt;/div&gt;
+&lt;div id="recordPagination" class="pagination" aria-label="활동 기록 페이지 이동"&gt;&lt;/div&gt;</code></pre>
+
+  <div class="step">STEP 3-4. 활동 기록 로드/추가 시 페이지 초기화</div>
+  <pre><code>// loadRecords() 내부
+setReady(true);
+recordPage = 1;
+renderRecords();</code></pre>
+  <pre><code>// addRecord() 내부
+recordPage = Math.ceil(records.length / RECORDS_PER_PAGE);
+renderRecords();</code></pre>
+
+  <div class="step">STEP 3-5. 페이지네이션 렌더 함수 추가</div>
+  <pre><code>function renderRecordPagination(totalPages, totalRecords, start, end) {
+  const wrap = document.getElementById("recordPagination");
+  wrap.replaceChildren();
+
+  if (totalRecords === 0) return;
+
+  const info = document.createElement("div");
+  info.className = "pagination-info";
+  info.textContent =
+    "총 " + totalRecords + "건 중 " + (start + 1) + "-" + end + "건 표시";
+  wrap.appendChild(info);
+
+  if (totalPages &lt;= 1) return;
+
+  const controls = document.createElement("div");
+  controls.className = "pagination-controls";
+
+  function makeButton(label, disabled, onClick, active) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "page-btn" + (active ? " active" : "");
+    btn.textContent = label;
+    btn.disabled = disabled;
+    btn.addEventListener("click", onClick);
+    return btn;
+  }
+
+  controls.appendChild(makeButton("이전", recordPage &lt;= 1, () =&gt; {
+    recordPage -= 1;
+    renderRecords();
+  }, false));
+
+  for (let i = 1; i &lt;= totalPages; i += 1) {
+    controls.appendChild(makeButton(String(i), false, () =&gt; {
+      recordPage = i;
+      renderRecords();
+    }, i === recordPage));
+  }
+
+  controls.appendChild(makeButton("다음", recordPage &gt;= totalPages, () =&gt; {
+    recordPage += 1;
+    renderRecords();
+  }, false));
+
+  wrap.appendChild(controls);
+}</code></pre>
+
+  <div class="step">STEP 3-6. renderRecords()에서 5개씩 잘라서 표시</div>
+  <pre><code>const totalRecords = records.length;
+const totalPages = Math.max(1, Math.ceil(totalRecords / RECORDS_PER_PAGE));
+if (recordPage &gt; totalPages) recordPage = totalPages;
+if (recordPage &lt; 1) recordPage = 1;
+
+if (totalRecords === 0) {
+  const empty = document.createElement("p");
+  empty.className = "empty-state";
+  empty.textContent = "등록된 활동 기록이 없습니다.";
+  list.appendChild(empty);
+  renderRecordPagination(0, 0, 0, 0);
+  return;
+}
+
+const start = (recordPage - 1) * RECORDS_PER_PAGE;
+const pageItems = records.slice(start, start + RECORDS_PER_PAGE);
+const end = start + pageItems.length;
+
+pageItems.forEach(record =&gt; {
+  // 기존 record 카드 생성 코드 그대로 유지
+});
+
+renderRecordPagination(totalPages, totalRecords, start, end);</code></pre>
+
+  <div class="step">STEP 3-7. 학습 자료 목록 로더 추가</div>
+  <pre><code>const RESOURCE_URL = "./html모음집/resources.json";
+let allResources = [];
+let activeCategory = "전체";
+
+async function loadResources() {
+  const status = document.getElementById("resourceStatus");
+  try {
+    const url = new URL(RESOURCE_URL, window.location.href);
+    url.searchParams.set("t", Date.now());
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+
+    const data = await response.json();
+    if (!Array.isArray(data)) {
+      throw new Error("resources.json 형식은 배열이어야 합니다.");
+    }
+
+    allResources = data.filter(item =&gt; item &amp;&amp; item.title &amp;&amp; item.path);
+    activeCategory = "전체";
+    renderResourceFilters();
+    renderResources();
+
+    status.textContent =
+      "총 " + allResources.length +
+      "개 자료를 불러왔습니다. (html모음집/resources.json)";
+  } catch (error) {
+    console.error(error);
+    allResources = [];
+    renderResourceFilters();
+    renderResources();
+    status.textContent =
+      "자료 목록을 불러오지 못했습니다: " + error.message;
+  }
+}</code></pre>
+
+  <div class="step">STEP 3-7-1. 안전한 상대경로 검증 함수 추가 (보안 강화)</div>
+  <pre><code>// Only allow relative links inside the html모음집 folder.
+function safeResourcePath(raw) {
+  const path = String(raw || "").trim();
+  if (!path.startsWith("html모음집/")) return null;
+  if (path.includes("://")) return null;
+  if (path.includes("..")) return null;
+  return path;
+}</code></pre>
+  <pre><code>// loadResources() 필터도 안전 경로만 통과시킴
+allResources = data.filter(
+  item =&gt; item &amp;&amp; item.title &amp;&amp; safeResourcePath(item.path)
+);</code></pre>
+
+  <div class="step">STEP 3-8. 검색/필터/카드 렌더 함수 추가</div>
+  <pre><code>function getFilteredResources() {
+  const q = normalize(document.getElementById("resourceSearch").value);
+  return allResources.filter(item =&gt; {
+    const categoryOk =
+      activeCategory === "전체" || item.category === activeCategory;
+    if (!categoryOk) return false;
+    if (!q) return true;
+
+    const hay = [
+      item.title,
+      item.description,
+      item.category,
+      ...(Array.isArray(item.tags) ? item.tags : [])
+    ].join(" ").toLowerCase();
+
+    return hay.includes(q);
+  });
+}</code></pre>
+  <pre><code>function renderResources() {
+  const grid = document.getElementById("resourceGrid");
+  const count = document.getElementById("resourceCount");
+  const items = getFilteredResources();
+
+  grid.replaceChildren();
+  count.textContent = items.length + "개";
+
+  if (items.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "resource-empty";
+    empty.textContent = "조건에 맞는 학습 자료가 없습니다.";
+    grid.appendChild(empty);
+    return;
+  }
+
+  items.forEach(item =&gt; {
+    const safePath = safeResourcePath(item.path);
+    if (!safePath) return;
+
+    const card = document.createElement("article");
+    card.className = "resource-card";
+
+    const category = document.createElement("span");
+    category.className = "resource-category";
+    category.textContent = item.category || "기타";
+    card.appendChild(category);
+
+    const title = document.createElement("h3");
+    title.className = "resource-title";
+    const link = document.createElement("a");
+    link.href = safePath;
+    link.textContent = item.title || item.path;
+    title.appendChild(link);
+    card.appendChild(title);
+
+    const desc = document.createElement("p");
+    desc.className = "resource-desc";
+    desc.textContent = item.description || "";
+    card.appendChild(desc);
+
+    if (Array.isArray(item.tags) &amp;&amp; item.tags.length &gt; 0) {
+      const tags = document.createElement("div");
+      tags.className = "resource-tags";
+      item.tags.forEach(tag =&gt; {
+        const t = document.createElement("span");
+        t.className = "resource-tag";
+        t.textContent = "#" + tag;
+        tags.appendChild(t);
+      });
+      card.appendChild(tags);
+    }
+
+    const open = document.createElement("a");
+    open.className = "resource-link";
+    open.href = safePath;
+    open.textContent = "자료 열기 →";
+    card.appendChild(open);
+
+    grid.appendChild(card);
+  });
+}</code></pre>
+
+  <div class="step">STEP 3-9. 초기 실행 함수 정리</div>
+  <pre><code>function initPage() {
+  const search = document.getElementById("resourceSearch");
+  search.addEventListener("input", renderResources);
+
+  loadRecords();
+  loadResources();
+}
+
+document.addEventListener("DOMContentLoaded", initPage);</code></pre>
+
+  <h2>4. html모음집/resources.json 작업 코드</h2>
+  <pre><code>[
+  {
+    "category": "AI 개론 스터디",
+    "title": "AI 개론 스터디 · 면접 복습 키트",
+    "path": "html모음집/index.html",
+    "description": "34주 AI 개론 복습 키트 허브.",
+    "tags": ["AI", "복습", "허브"]
+  },
+  {
+    "category": "ROS2",
+    "title": "ROS2 R2R 실전편 학습 정리 (영상 32)",
+    "path": "html모음집/ros2_r2r_practical_32.html",
+    "description": "ROS2 R2R 실전편 영상 32 기준 핵심 개념과 흐름 정리.",
+    "tags": ["ROS2", "R2R", "실전"]
+  }
+]</code></pre>
+  <p class="small">현재 파일에는 <code>html모음집/*.html</code> 11개가 모두 등록되어 있습니다. 경로는 저장소 루트 기준으로 <code>html모음집/파일명.html</code> 형식입니다.</p>
+
+  <h2>5. 자동 동기화 스크립트 코드</h2>
+  <p>파일 위치: <code>scripts/sync_html_resources.py</code></p>
+  <pre><code>#!/usr/bin/env python3
+"""Scan html모음집/*.html and sync html모음집/resources.json."""
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HTML_DIR = ROOT / "html모음집"
+RESOURCES = HTML_DIR / "resources.json"
+
+CATEGORY_RULES = [
+    ("AI 개론 스터디", ["01_", "02_", "03_", "vla", "yolo", "의사결정", "키워드", "트리"]),
+    ("ROS2", ["ros2", "r2r"]),
+    ("Git/GitHub", ["github", "git_"]),
+    ("실습/참고", ["cheat", "quiz", "practice"]),
+]
+
+def read_title(path: Path) -&gt; str:
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    m = re.search(r"&lt;title&gt;(.*?)&lt;/title&gt;", text, re.IGNORECASE | re.DOTALL)
+    if m:
+        title = re.sub(r"\s+", " ", m.group(1)).strip()
+        if title:
+            return title
+    return path.stem
+
+def infer_category(name: str, title: str) -&gt; str:
+    hay = f"{name} {title}".lower()
+    for category, keywords in CATEGORY_RULES:
+        if any(k.lower() in hay for k in keywords):
+            return category
+    return "기타"
+
+def load_existing() -&gt; dict[str, dict]:
+    if not RESOURCES.exists():
+        return {}
+    data = json.loads(RESOURCES.read_text(encoding="utf-8"))
+    return {
+        item["path"]: item
+        for item in data
+        if isinstance(item, dict) and item.get("path")
+    }
+
+def main() -&gt; None:
+    existing = load_existing()
+    items = []
+
+    for path in sorted(HTML_DIR.glob("*.html")):
+        rel = f"html모음집/{path.name}"
+        title = read_title(path)
+        prev = existing.get(rel, {})
+
+        item = {
+            "category": prev.get("category") or infer_category(path.name, title),
+            "title": prev.get("title") or title,
+            "path": rel,
+            "description": prev.get("description") or f"{title} 학습 자료.",
+            "tags": prev.get("tags")
+                    if isinstance(prev.get("tags"), list) and prev.get("tags")
+                    else [],
+        }
+
+        for k, v in prev.items():
+            if k not in item:
+                item[k] = v
+
+        items.append(item)
+
+    cat_order = ["AI 개론 스터디", "ROS2", "Git/GitHub", "실습/참고", "기타"]
+
+    def sort_key(it: dict):
+        cat = it.get("category", "기타")
+        idx = cat_order.index(cat) if cat in cat_order else len(cat_order)
+        return (idx, it.get("title", "").lower())
+
+    items.sort(key=sort_key)
+    RESOURCES.write_text(
+        json.dumps(items, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8"
+    )
+    print(f"synced {len(items)} items -&gt; {RESOURCES}")
+
+if __name__ == "__main__":
+    main()</code></pre>
+
+  <pre><code># 로컬 실행 코드
+python3 scripts/sync_html_resources.py</code></pre>
+
+  <h2>6. GitHub Actions 워크플로 코드</h2>
+  <p>파일 위치: <code>.github/workflows/sync-html-resources.yml</code></p>
+  <pre><code>name: Sync html resources
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'html모음집/*.html'
+      - 'scripts/sync_html_resources.py'
+      - '.github/workflows/sync-html-resources.yml'
+      - '.github/CODEOWNERS'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.x'
+
+      - name: Sync resources.json
+        run: python3 scripts/sync_html_resources.py
+
+      - name: Commit updated resources.json
+        run: |
+          if git diff --quiet -- html모음집/resources.json; then
+            echo "No changes to resources.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add html모음집/resources.json
+          git commit -m "chore: sync html모음집 resources list"
+          git push</code></pre>
+
+  <h2>7. README 코드</h2>
+  <p>파일 위치: <code>README.md</code> (저장소 루트)</p>
+  <pre><code># rokey2_1
+
+스터디 활동 기록과 학습 자료 모음을 함께 관리하는 저장소입니다.
+
+## 구성
+
+- index.html: 메인 페이지 (스터디 활동 기록 + 학습 자료 모음)
+- activities.json: 스터디 활동 기록 데이터
+- html모음집/: 학습용 HTML 자료 모음
+- html모음집/resources.json: 메인 페이지의 "학습 자료 모음" 목록 데이터
+- Report/: 스터디 보고서 파일
+- Practice/: 실습 자료
+
+## 운영 방법
+
+### 1) 스터디 활동 기록 추가
+1. index.html을 열어 날짜/인원/내용/보고서 링크를 입력합니다.
+2. 기록 추가 후 JSON 다운로드를 누릅니다.
+3. 다운로드한 activities.json을 저장소 루트에 반영(커밋)합니다.
+
+### 2) 학습 자료(HTML) 추가
+1. 새 HTML 파일을 html모음집/ 폴더에 추가합니다.
+2. main에 push되면 GitHub Actions가 resources.json을 자동 갱신합니다.
+3. 로컬에서 바로 갱신하려면 python3 scripts/sync_html_resources.py 실행 후 커밋합니다.
+
+## 참고
+- GitHub Pages로 배포하면 폴더 내 HTML 자료를 바로 웹에서 열 수 있습니다.</code></pre>
+
+  <h2>8. html모음집/index.html에 추가한 링크 코드</h2>
+  <pre><code>&lt;div style="margin-bottom:14px"&gt;
+  &lt;a href="../index.html"
+     style="display:inline-flex;align-items:center;gap:6px;
+            padding:7px 12px;border:1px solid #e4e6f0;
+            border-radius:999px;background:#fff;color:#5457d6;
+            font-size:12px;font-weight:700;text-decoration:none;
+            box-shadow:0 1px 2px rgba(20,23,40,.05)"&gt;
+    ← 스터디 메인으로
+  &lt;/a&gt;
+&lt;/div&gt;</code></pre>
+
+  <h2>9. 브랜치 → Pages 확인 → main 머지 코드</h2>
+
+  <div class="step">STEP 9-1. 작업 브랜치 생성 및 푸시</div>
+  <pre><code>cd /home/rokey/update_study_page
+git status
+
+git checkout -b feat/study-materials-page
+
+git add index.html README.md .gitignore \
+  "html모음집/README.md" "html모음집/index.html" "html모음집/resources.json" \
+  scripts/sync_html_resources.py \
+  .github/workflows/sync-html-resources.yml \
+  .github/CODEOWNERS \
+  study_page_work_code_summary.html
+
+git commit -m "feat: 학습자료 모음 섹션 추가 및 resources 자동 동기화 설정"
+git push -u origin feat/study-materials-page</code></pre>
+
+  <div class="step">STEP 9-2. GitHub Pages 브랜치 소스 변경</div>
+  <pre><code>1. GitHub 저장소 접속
+   https://github.com/mjy7255/rokey2_1
+
+2. Settings &gt; Pages 이동
+
+3. Build and deployment
+   - Source: Deploy from a branch
+   - Branch: feat/study-materials-page
+   - Folder: / (root)
+   - Save
+
+4. 배포 완료 후 확인
+   https://mjy7255.github.io/rokey2_1/
+   https://mjy7255.github.io/rokey2_1/#study-log
+   https://mjy7255.github.io/rokey2_1/#materials
+   https://mjy7255.github.io/rokey2_1/study_page_work_code_summary.html</code></pre>
+  <div class="callout">Pages 소스를 작업 브랜치로 바꾸면 라이브 사이트가 잠시 해당 브랜치 내용으로 보입니다. 확인 후 <code>main</code>으로 다시 바꾸거나 머지 후 정리하세요.</div>
+
+  <div class="step">STEP 9-3. main으로 머지 (GitHub PR 권장)</div>
+  <pre><code>1. GitHub에서 feat/study-materials-page → main PR 생성
+2. base: main / compare: feat/study-materials-page 확인
+3. Merge pull request 클릭
+4. 로컬 동기화:
+
+git checkout main
+git pull origin main</code></pre>
+
+  <div class="step">STEP 9-4. 로컬에서 직접 머지할 때</div>
+  <pre><code>git checkout main
+git pull origin main
+git merge --no-ff feat/study-materials-page
+git push origin main</code></pre>
+
+  <div class="step">STEP 9-5. 머지 후 Pages 원복 및 브랜치 정리</div>
+  <pre><code># GitHub Settings &gt; Pages에서 Branch: main / Folder: / (root)로 변경
+
+# (선택) 작업 브랜치 삭제
+git branch -d feat/study-materials-page
+git push origin --delete feat/study-materials-page</code></pre>
+
+  <h2>10. GitHub Actions 보안 강화 반영 사항</h2>
+  <div class="ok">
+    <strong>반영 완료</strong><br>
+    1) write 권한을 <code>jobs.sync</code>에만 부여<br>
+    2) 공식 액션을 커밋 SHA로 고정<br>
+    3) <code>resources.json</code> 경로를 <code>html모음집/</code> 상대경로로만 제한<br>
+    4) <code>.github/CODEOWNERS</code> 추가로 워크플로/스크립트 변경 리뷰 강제
+  </div>
+
+  <table>
+    <thead><tr><th>보안 항목</th><th>반영 내용</th><th>효과</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>최소 권한</td>
+        <td><code>permissions: contents: read</code> + <code>jobs.sync.permissions: contents: write</code></td>
+        <td>다른 job/액션에 write 권한이 안 생김</td>
+      </tr>
+      <tr>
+        <td>Supply chain</td>
+        <td><code>actions/checkout@11d5960...</code>, <code>actions/setup-python@a26af69...</code></td>
+        <td>태그 이동 위험 제거, 커밋 고정</td>
+      </tr>
+      <tr>
+        <td>경로 검증</td>
+        <td><code>safeResourcePath()</code> 추가</td>
+        <td><code>javascript:</code>, <code>http://</code>, <code>..</code> 경로 차단</td>
+      </tr>
+      <tr>
+        <td>리뷰 강제</td>
+        <td><code>.github/CODEOWNERS</code> 추가</td>
+        <td>워크플로/스크립트/resource 목록 변경 시 지정 사용자 리뷰</td>
+      </tr>
+      <tr>
+        <td>시크릿</td>
+        <td>이 워크플로에 시크릿 미사용</td>
+        <td>유출 대상 없음</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <pre><code># 저장소에서 시크릿/토큰 직접 참조가 없는지 확인
+grep -n "secrets\|token" .github/workflows/sync-html-resources.yml
+# 출력 없음 → 정상 (GITHUB_TOKEN은 자동 주입)</code></pre>
+
+  <pre><code># .github/CODEOWNERS
+/.github/workflows/ @mjy7255
+/scripts/ @mjy7255
+/html모음집/resources.json @mjy7255</code></pre>
+
+  <h3>10-1. GitHub 저장소에서 함께 설정할 항목</h3>
+  <ol>
+    <li><strong>Settings &gt; Actions &gt; General</strong>
+      <ul>
+        <li>Actions permissions: <code>GitHub에서 만든 액션만 허용</code> 또는 <code>actions/checkout</code>, <code>actions/setup-python</code>만 허용</li>
+        <li>Workflow permissions: 기본 <code>Read repository contents and packages permissions</code> 유지 + 워크플로에서만 <code>contents: write</code></li>
+      </ul>
+    </li>
+    <li><strong>Fork pull request workflows</strong>
+      <ul>
+        <li><code>Require approval for first-time contributors</code>: 켜기</li>
+        <li><code>Send write tokens to workflows from fork pull requests</code>: 끄기</li>
+        <li><code>Allow GitHub Actions to create and approve pull requests</code>: 끄기</li>
+      </ul>
+    </li>
+    <li><strong>Settings &gt; Branches</strong>
+      <ul>
+        <li><code>main</code>에 브랜치 보호가 있다면 <code>github-actions[bot]</code>의 푸시 예외를 허용하거나, 자동 커밋 대신 PR 생성 방식으로 전환</li>
+      </ul>
+    </li>
+    <li><code>pull_request_target</code>은 이 워크플로에 쓰지 않음 (현재 트리거는 <code>push</code> + <code>workflow_dispatch</code>만)</li>
+  </ol>
+
+  <div class="callout">GitHub Actions를 켜도 이 워크플로 자체는 시크릿을 쓰지 않고, <code>main</code> push만 감지하므로 위험은 낮습니다. 다만 write 토큰을 쓰는 구조이므로 위 설정을 함께 적용하는 것을 권장합니다.</div>
+
+  <h2>11. CLI 진행 및 최종 상태 (최신화)</h2>
+  <div class="ok">
+    <strong>최종 확인 상태</strong><br>
+    PR #6 머지 완료 (<code>6b007bb Merge pull request #6 from mjy7255/feat/study-materials-page</code>)<br>
+    로컬/원격 모두 <code>main = origin/main = 6b007bb</code><br>
+    작업 브랜치 <code>feat/study-materials-page</code>는 로컬/원격 모두 삭제됨<br>
+    작업 트리 깨끗함 (<code>git status</code> 변경 없음)
+  </div>
+
+  <h3>11-1. 푸시 시 PAT 오류와 해결</h3>
+  <pre><code>! [remote rejected] feat/study-materials-page -&gt; feat/study-materials-page
+(refusing to allow a Personal Access Token to create or update workflow
+.github/workflows/sync-html-resources.yml without workflow scope)
+error: failed to push some refs to 'https://github.com/mjy7255/rokey2_1.git'</code></pre>
+  <ul>
+    <li>원인: <code>.github/workflows/*.yml</code> 변경은 PAT에 <code>workflow</code> scope이 필요함</li>
+    <li>Classic PAT: <code>repo</code> (또는 <code>public_repo</code>) + <code>workflow</code></li>
+    <li>Fine-grained PAT: <code>Contents: Read and write</code> + <code>Workflows: Read and write</code></li>
+    <li>해결 후 자격증명 갱신 및 재푸시:</li>
+  </ul>
+  <pre><code>printf "protocol=https\nhost=github.com\n" | git credential reject
+git push -u origin feat/study-materials-page</code></pre>
+
+  <h3>11-2. CLI 전체 진행 흐름</h3>
+  <pre><code>cd /home/rokey/update_study_page
+
+# PR 생성
+gh pr create --base main --head feat/study-materials-page \
+  --title "feat: study materials page and GitHub Actions hardening" \
+  --body "Add study materials section, pagination, auto-sync, and Actions hardening."
+
+# (선택) Pages 브랜치 미리보기
+gh api -X PUT repos/mjy7255/rokey2_1/pages --input - &lt;&lt;'JSON'
+{
+  "build_type": "legacy",
+  "source": { "branch": "feat/study-materials-page", "path": "/" }
+}
+JSON
+
+# PR 머지
+gh pr merge 6 --merge
+
+# 로컬 동기화
+git checkout main
+git pull origin main
+
+# Pages main 원복
+gh api -X PUT repos/mjy7255/rokey2_1/pages --input - &lt;&lt;'JSON'
+{
+  "build_type": "legacy",
+  "source": { "branch": "main", "path": "/" }
+}
+JSON
+
+# Actions 확인 (main push 후)
+gh run list --workflow "Sync html resources" --limit 5
+
+# 브랜치 정리
+git branch -d feat/study-materials-page
+git push origin --delete feat/study-materials-page
+git fetch -p</code></pre>
+
+  <h3>11-3. 브랜치 삭제 후 결과</h3>
+  <ul>
+    <li>PR #6 기록은 유지됨: <code>https://github.com/mjy7255/rokey2_1/pull/6</code></li>
+    <li>커밋 <code>8ee4ac6 html_itegration</code>은 <code>main</code>에 포함되어 있어 삭제되지 않음</li>
+    <li><code>study_page_work_code_summary.html</code>, <code>html모음집/resources.json</code>, 워크플로는 <code>main</code>에 그대로 남음</li>
+    <li>Pages 소スを 작업 브랜치로 바꿔뒀다면 반드시 <code>main</code>으로 원복해야 함</li>
+  </ul>
+
+  <h3>11-4. 현재 로컬 최신화 확인</h3>
+  <pre><code>git status --short --branch
+git fetch -p
+git pull --ff-only
+git log --oneline -n 5
+git ls-remote --heads origin</code></pre>
+  <pre><code>## main...origin/main
+6b007bb Merge pull request #6 from mjy7255/feat/study-materials-page
+8ee4ac6 html_itegration
+3599d60 index.html_restore
+
+refs/heads/main
+refs/heads/study/test</code></pre>
+  <p class="small">위 결과는 현재 로컬/원격 상태와 동일합니다. 추가로 반영할 변경사항 없이 최신 상태입니다.</p>
+
+  <h2>12. 배포 위치 최종 정리</h2>
+  <table>
+    <thead><tr><th>파일</th><th>저장소 내 위치</th><th>Pages 접근 경로</th></tr></thead>
+    <tbody>
+      <tr><td><code>index.html</code></td><td>저장소 루트</td><td><code>/index.html</code> 또는 <code>/</code></td></tr>
+      <tr><td><code>study_page_work_code_summary.html</code></td><td>저장소 루트</td><td><code>/study_page_work_code_summary.html</code></td></tr>
+      <tr><td><code>html모음집/index.html</code></td><td><code>html모음집/</code></td><td><code>/html모음집/index.html</code></td></tr>
+      <tr><td><code>html모음집/resources.json</code></td><td><code>html모음집/</code></td><td>메인 페이지가 fetch로 읽음</td></tr>
+      <tr><td><code>scripts/sync_html_resources.py</code></td><td><code>scripts/</code></td><td>웹에서 직접 열지 않음(Actions/로컬 실행용)</td></tr>
+      <tr><td><code>.github/workflows/sync-html-resources.yml</code></td><td><code>.github/workflows/</code></td><td>GitHub Actions 설정 파일</td></tr>
+      <tr><td><code>.github/CODEOWNERS</code></td><td><code>.github/</code></td><td>리뷰 강제 설정 파일</td></tr>
+      <tr><td><code>.gitignore</code></td><td>저장소 루트</td><td><code>__pycache__/*.pyc</code> 등 커밋 제외</td></tr>
+    </tbody>
+  </table>
+
+  <p class="small">※ 이 문서는 설명문보다는 실제 작업에 사용된 코드와 명령을 순서대로 모아둔 버전입니다.</p>
+
+</div>
+</body>
+</html>
