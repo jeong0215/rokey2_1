@@ -46,6 +46,13 @@
   },
   {
     "category": "ROS2",
+    "title": "ROS2 factory_interface / factory_logistics 코드 설명",
+    "path": "html모음집/factory_logistics_explained.html",
+    "description": "ROS2 factory_interface / factory_logistics 코드 설명 학습 자료.",
+    "tags": []
+  },
+  {
+    "category": "ROS2",
     "title": "ROS2 R2R 실전편 학습 정리 (영상 32)",
     "path": "html모음집/ros2_r2r_practical_32.html",
     "description": "ROS2 R2R 실전편 영상 32 기준 핵심 개념과 흐름 정리.",
@@ -54,6 +61,13 @@
       "R2R",
       "실전"
     ]
+  },
+  {
+    "category": "ROS2",
+    "title": "ROS2 warehouse_hangman / factory_interface 코드 설명",
+    "path": "html모음집/warehouse_hangman_explained.html",
+    "description": "ROS2 warehouse_hangman / factory_interface 코드 설명 학습 자료.",
+    "tags": []
   },
   {
     "category": "ROS2",
